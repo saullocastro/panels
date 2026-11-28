@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Speed of the cohesive coupons: the defaults against 0.17.0 and the options for speed &#8212; panels 0.18.3 documentation</title>
+    <title>Speed of the cohesive coupons: the defaults against a reference checkout and the options for speed &#8212; panels 0.18.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=8dd6f163"></script>
+    <script src="../_static/documentation_options.js?v=465f61ae"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.3" />
+  <meta name="docsearch:version" content="0.18.4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.3 documentation</p>
+    <p class="title logo__title">panels 0.18.4 documentation</p>
   
 </a></div>
     
@@ -781,7 +781,7 @@
 
 <li class=" current active">
   <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
-    Speed of the cohesive coupons: the defaults against 0.17.0 and the options for speed
+    Speed of the cohesive coupons: the defaults against a reference checkout and the options for speed
   </a>
 </li>
 
@@ -1556,7 +1556,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    Speed of the cohesive coupons: the defaults against 0.17.0 and the options for speed
+    Speed of the cohesive coupons: the defaults against a reference checkout and the options for speed
   </a>
 </li>
 
@@ -1690,7 +1690,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Speed of the cohesive coupons: the defaults against 0.17.0 and the options for speed</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Speed of the cohesive coupons: the defaults against a reference checkout and the options for speed</span></li>
   </ul>
 </nav>
 </div>
@@ -1707,9 +1707,9 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="Speed-of-the-cohesive-coupons:-the-defaults-against-0.17.0-and-the-options-for-speed">
-<h1>Speed of the cohesive coupons: the defaults against 0.17.0 and the options for speed<a class="headerlink" href="#Speed-of-the-cohesive-coupons:-the-defaults-against-0.17.0-and-the-options-for-speed" title="Link to this heading">#</a></h1>
-<p>The coupons of <code class="docutils literal notranslate"><span class="pre">`delamination.create_coupon</span></code> &lt;../cohesive_zone_mixed_mode.rst&gt;`__ assemble and factorize the tangent stiffness matrix at every Newton-Raphson iteration. After panels 0.17.0 two changes, on by default, make the assembly faster and change the results at round-off level only:</p>
+  <section id="Speed-of-the-cohesive-coupons:-the-defaults-against-a-reference-checkout-and-the-options-for-speed">
+<h1>Speed of the cohesive coupons: the defaults against a reference checkout and the options for speed<a class="headerlink" href="#Speed-of-the-cohesive-coupons:-the-defaults-against-a-reference-checkout-and-the-options-for-speed" title="Link to this heading">#</a></h1>
+<p>The coupons of <code class="docutils literal notranslate"><span class="pre">`delamination.create_coupon</span></code> &lt;../cohesive_zone_mixed_mode.rst&gt;`__ assemble and factorize the tangent stiffness matrix at every Newton-Raphson iteration. Two changes, on by default, make the assembly faster than in the reference checkout without them, described at the end of this cell, and change the results at round-off level only:</p>
 <ul class="simple">
 <li><p>the kernels keep the tables of the approximation functions at the integration points on the shell from one call to the next, see <a class="reference internal" href="../tabulation.html"><span class="doc">Approximation functions tabulated at the integration points</span></a>;</p></li>
 <li><p>Bardell’s functions are evaluated by Horner’s rule instead of with <code class="docutils literal notranslate"><span class="pre">pow()</span></code>, see <a class="reference internal" href="../bardell.html"><span class="doc">Bardell’s hierarchical functions</span></a>.</p></li>
