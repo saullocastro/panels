@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.18.3 (2026-11-28)
+## 0.18.4 (2026-11-28)
+
+### Fixed: upload of a release to PyPI
+
+- `.github/workflows/pythonpublish.yml`: `fail-fast: false` for the matrix
+  of the wheels and `twine upload --skip-existing` for every upload, so
+  that a failed job does not cancel the others and can be run again
+  without failing on the files already on PyPI (the upload of 0.18.3 could
+  not be completed for that reason).
 
 ### Added: a case of the stabilized Newton-Raphson method of structsolve
 
