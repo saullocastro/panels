@@ -522,7 +522,8 @@ class StiffPanelBay(object):
     def add_bladestiff2d(self, ys, rho=None, bb=None, bstack=None,
             bplyts=None, bplyt=None, blaminaprops=None, blaminaprop=None,
             bf=None, fstack=None, fplyts=None, fplyt=None, flaminaprops=None,
-            flaminaprop=None, mf=14, nf=11, model=None, **kwargs):
+            flaminaprop=None, mf=14, nf=11, model=None, face=None,
+            kinematics=None, **kwargs):
         r"""Add a new BladeStiff2D to the current panel bay
 
         The panels must be added before. The panel ``panel1`` of the
@@ -587,6 +588,16 @@ class StiffPanelBay(object):
             Default ``None``, ``'bladestiff2d_clt_sanders'`` on a curved
             skin whose model is not ``'cylshell_clpt_donnell'``,
             ``'bladestiff2d_clt_donnell'`` otherwise.
+        face : str or None, optional
+            Face of the base, or of the skin without base, to which the
+            edge of the flange is connected: ``'lower'``, the face on the
+            side of the flange, with ``bf`` the height of the flange from
+            that face, or ``None``, the middle surface of the skin, see
+            :class:`.BladeStiff2D`. Default ``None``.
+        kinematics : str or None, optional
+            Kinematics of the face on a curved bay, ``'sanders'`` or
+            ``'model'``, only with ``face='lower'``, see
+            :class:`.BladeStiff2D`. Default ``None``, ``'sanders'``.
         **kwargs : dict, optional
             Additional parameters, set as attributes of the new stiffener
             after it is created.
@@ -604,7 +615,8 @@ class StiffPanelBay(object):
             without ``fplyts`` or ``fplyt``, or without ``flaminaprops`` or
             ``flaminaprop``; when ``model`` is not a model of
             :class:`.BladeStiff2D`, or is ``'bladestiff2d_clt_sanders'`` on
-            a flat bay.
+            a flat bay; when ``face`` or ``kinematics`` is not valid, see
+            :class:`.BladeStiff2D`.
         RuntimeError
             When no panel was added; when ``panel1`` or ``panel2`` is not
             found.
@@ -665,7 +677,8 @@ class StiffPanelBay(object):
         s = BladeStiff2D(bay=self, rho=rho, panel1=panel1, panel2=panel2, ys=ys,
                 bb=bb, bf=bf, bstack=bstack, bplyts=bplyts,
                 blaminaprops=blaminaprops, fstack=fstack, fplyts=fplyts,
-                flaminaprops=flaminaprops, mf=mf, nf=nf, model=model)
+                flaminaprops=flaminaprops, mf=mf, nf=nf, model=model,
+                face=face, kinematics=kinematics)
 
         for k, v in kwargs.items():
             setattr(s, k, v)

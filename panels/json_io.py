@@ -141,12 +141,13 @@ _BLADESTIFF1D_ATTRS = (
     )
 _BLADESTIFF2D_ATTRS = (
     'model', 'rho', 'ys', 'bb', 'forces_flange', 'bstack', 'bplyts',
-    'blaminaprops', 'dpb',
+    'blaminaprops', 'dpb', 'face', 'kinematics',
     )
 _MULTIDOMAIN_ATTRS = ('name', 'conn_method', 'pd_method', 'size', 'dmg_index',
                       'fint', 'fext')
 # NOTE attributes whose strings are never non-finite floats
-_STR_ATTRS = ('name', 'model', 'group', 'flow', 'conn_method', 'pd_method')
+_STR_ATTRS = ('name', 'model', 'group', 'flow', 'conn_method', 'pd_method',
+              'face', 'kinematics')
 
 
 def _encode_float(value):
@@ -441,8 +442,11 @@ def _bladestiff2d_from_data(data, bay, r):
     s.kC = s.kM = s.kG = None
     s.base = s.flange = None
     s.forces_flange = []
-    #NOTE without the key 'model' the model is selected from the skin
+    #NOTE without the key 'model' the model is selected from the skin, and
+    #     without the keys 'face' and 'kinematics' the flange is connected to
+    #     the middle surface of the skin
     s.model = None
+    s.face = s.kinematics = None
     _decode_attrs(s, data, _BLADESTIFF2D_ATTRS, r)
     for name in ('base', 'flange'):
         if data.get(name) is not None:

@@ -10,13 +10,24 @@ kernels of the stiffener model, ``bladestiff2d_clt_donnell`` or
 
 """
 
+import warnings
+
 from composites import laminated_plate
 from structsolve.sparseutils import finalize_symmetric_matrix
 
 from panels.shell import Shell
 from panels.logger import msg
 from panels.multidomain.connections import calc_kt_kr
+from panels.multidomain.connections.kCBFxcte_face import FACES, KINEMATICS
 from .modelDB import db
+from .models import bladestiff2d_clt_face
+
+#: Section of the documentation named by the warning of the option
+#: ``kinematics='model'`` of :class:`.BladeStiff2D`
+FACE_SECTION = ("the section 'Flange at the face of the base' of the page "
+        "'Stiffened panels' of the documentation, "
+        "https://saullocastro.github.io/panels/stiffened_panels.html"
+        "#flange-at-the-face-of-the-base")
 
 class BladeStiff2D(object):
     r"""Blade Stiffener using 2D Formulation for Flange
@@ -119,13 +130,36 @@ class BladeStiff2D(object):
         :meth:`.Shell.is_curved`, and its model is not
         ``'cylshell_clpt_donnell'``, ``'bladestiff2d_clt_donnell'``
         otherwise.
+    face : str or None, optional
+        Surface to which the edge `y_f = 0` of the flange is connected,
+        stored in the attribute ``face``: ``None``, the middle surface of
+        the skin, or ``'lower'``, the face of the base, or of the skin
+        without base, on the side of the flange, `z_f = -(h/2 + h_b)` or
+        `z_f = -h/2`, the height ``bf`` of the flange being then measured
+        from that face, see Notes. The name and the values are those of
+        the key ``'face'`` of the connection ``'BFycte'`` of
+        :class:`.MultiDomain`, see
+        :mod:`panels.multidomain.connections.kCBFycte_face`; the flange lies
+        on the side of negative `z` of the skin, and ``'upper'`` is not
+        accepted. Default ``None``.
+    kinematics : str or None, optional
+        Kinematics of the face on a curved bay, only with ``face='lower'``,
+        stored in the attribute ``kinematics``: ``'sanders'``, the
+        Sanders-Koiter kinematics, with the term `z_f v/r` in the
+        displacement of the face and `v/r` in the rotation of its normal,
+        whatever the model; ``'model'``, the kinematics of the model,
+        without these terms for ``'bladestiff2d_clt_donnell'``. As the key
+        ``'kinematics'`` of ``'BFycte'``. Default ``None``, ``'sanders'``.
 
     Raises
     ------
     ValueError
         When ``model`` is not a model of :class:`.BladeStiff2D` in
         :mod:`panels.stiffener.modelDB`, or is
-        ``'bladestiff2d_clt_sanders'`` on a flat bay.
+        ``'bladestiff2d_clt_sanders'`` on a flat bay; when ``face`` is not
+        ``None`` or ``'lower'``, when ``kinematics`` is not ``None``,
+        ``'sanders'`` or ``'model'``, or when ``kinematics`` is given with
+        ``face=None``.
 
     Notes
     -----
@@ -172,6 +206,23 @@ class BladeStiff2D(object):
     `w = 0`, turns the flange by `\alpha`: it leaves the connection
     unstrained with Sanders' rotation, `w_{,y} - v/r = -\alpha`, but not
     with Donnell's, `w_{,y} = 0`.
+
+    By default, ``face=None``, the edge of the flange is connected to the
+    middle surface of the skin: the flange overlaps the skin over `h/2`,
+    and the base over its thickness, its height ``bf`` being measured from
+    the middle surface of the skin. With ``face='lower'`` the edge of the
+    flange is connected to the face `z_f` of the base, or of the skin
+    without base, on the side of the flange, as the connection ``'BFycte'``
+    with the key ``'face'`` of :class:`.MultiDomain`, and ``bf`` is the
+    height from that face: the flange and the base, or the skin, do not
+    overlap. The points of the face follow the Kirchhoff-Love kinematics of
+    the skin, `u(z_f) = u - z_f w_{,x}` and `v(z_f) = (1 + z_f/r) v - z_f
+    w_{,y}`, with the term `z_f v/r` of the Sanders-Koiter kinematics, and
+    the rotation of the normal `-\phi_y = w_{,y} - v/r`, also with the model
+    ``'bladestiff2d_clt_donnell'`` on a curved bay unless
+    ``kinematics='model'``, see :meth:`.calc_kC`: a rigid rotation of the
+    cylinder about its axis moves the face by `(r + z_f) \alpha` and leaves
+    the connection unstrained. On a flat bay `1/r = 0`.
 
     References
     ----------
@@ -228,7 +279,7 @@ class BladeStiff2D(object):
     """
     def __init__(self, bay, rho, panel1, panel2, ys, bb, bf, bstack, bplyts,
             blaminaprops, fstack, fplyts, flaminaprops, mf=14, nf=11,
-            model=None):
+            model=None, face=None, kinematics=None):
         self.bay = bay
         self.panel1 = panel1
         self.panel2 = panel2
@@ -245,6 +296,8 @@ class BladeStiff2D(object):
         self.kM = None
         self.kG = None
         self.model = model
+        self.face = face
+        self.kinematics = kinematics
         base_model = self._base_model()
 
         self.base = None
@@ -278,6 +331,7 @@ class BladeStiff2D(object):
                     y1w=1., y1wr=1., y2w=1., y2wr=1.)
 
         self._rebuild()
+        self._face_geometry(warn=False)
 
 
     def _base_model(self):
@@ -321,6 +375,86 @@ class BladeStiff2D(object):
         return base_model
 
 
+    def _face_geometry(self, warn=True):
+        r"""Coordinate and kinematics of the face connected to the flange
+
+        Parameters
+        ----------
+        warn : bool, optional
+            Whether the ``UserWarning`` below is issued. Default ``True``.
+
+        Returns
+        -------
+        zf, rinv : float or None
+            With ``face='lower'``, the coordinate `z_f` of the face of the
+            base, or of the skin without base, on the side of the flange,
+            measured from the middle surface of the skin, `-(h/2 + h_b)` or
+            `-h/2`, length, and the factor `1/r` of the terms `z_f v/r` and
+            `v/r` of the kinematics of the face, ``1/r`` on a curved bay
+            with the Sanders-Koiter kinematics, ``0.`` on a flat bay or with
+            the Donnell kinematics of ``kinematics='model'``, 1/length.
+            ``None, None`` with ``face=None``.
+
+        Raises
+        ------
+        ValueError
+            When ``face`` is not ``None`` or ``'lower'``, when
+            ``kinematics`` is not ``None``, ``'sanders'`` or ``'model'``, or
+            when ``kinematics`` is given with ``face=None``.
+
+        Warns
+        -----
+        UserWarning
+            With ``kinematics='model'`` and the model
+            ``'bladestiff2d_clt_donnell'`` on a curved bay: the Donnell
+            kinematics at the face leave a residual of a rigid rotation
+            about the axis of the cylinder.
+
+        """
+        #NOTE getattr: stiffeners read from files written without the keys
+        face = getattr(self, 'face', None)
+        kinematics = getattr(self, 'kinematics', None)
+        if face is None:
+            if kinematics is not None:
+                raise ValueError("The option 'kinematics' of BladeStiff2D "
+                        "requires the option 'face': without it the flange "
+                        "is connected to the middle surface of the skin, got "
+                        "kinematics={0!r}".format(kinematics))
+            return None, None
+        if face != 'lower':
+            if face in FACES:
+                raise ValueError("The flange of BladeStiff2D lies on the "
+                        "side of negative z of the skin and is connected to "
+                        "the lower face of the base, or of the skin, "
+                        "face='lower', got face={0!r}".format(face))
+            raise ValueError("The option 'face' of BladeStiff2D must be "
+                    "'lower' or None, got {0!r}".format(face))
+        if kinematics is None:
+            kinematics = KINEMATICS[0]
+        if kinematics not in KINEMATICS:
+            raise ValueError("The option 'kinematics' of BladeStiff2D must "
+                    "be one of {0} or None, got {1!r}".format(KINEMATICS,
+                    kinematics))
+        h = 0.5*sum(self.panel1.plyts) + 0.5*sum(self.panel2.plyts)
+        zf = -h/2.
+        if self.base is not None:
+            zf -= sum(self.bplyts)
+        rinv = 0.
+        if self.panel1.is_curved():
+            if (kinematics == 'sanders'
+                    or self.model == 'bladestiff2d_clt_sanders'):
+                rinv = 1./self.panel1.r
+            elif warn:
+                warnings.warn("The flange of BladeStiff2D at the lower face "
+                        "of the curved bay, model '{0}', uses the Donnell "
+                        "kinematics of the model (kinematics='model'), "
+                        "without the term z*v/r: a rigid rotation about the "
+                        "axis leaves a residual of the order of h/r at the "
+                        "face, see {1}".format(self.model, FACE_SECTION),
+                        UserWarning, stacklevel=3)
+        return zf, rinv
+
+
     def _rebuild(self):
         assert self.panel1.model == self.panel2.model
         assert self.panel1.m == self.panel2.m
@@ -356,8 +490,11 @@ class BladeStiff2D(object):
         the skin ``panel1`` without base, computed by the kernels of the
         stiffener model ``model``, ``fkCss`` (at row and column ``0``),
         ``fkCsf`` (at row ``0`` and column ``col0``) and ``fkCff`` (at
-        ``row0`` and ``col0``) with the penalty constants of
-        :func:`.calc_kt_kr` of type ``'ycte'``. The result is
+        ``row0`` and ``col0``), with ``face='lower'`` by ``fkCss_face`` and
+        ``fkCsf_face`` of
+        :mod:`panels.stiffener.models.bladestiff2d_clt_face` in place of the
+        first two, with the penalty constants of :func:`.calc_kt_kr` of type
+        ``'ycte'``. The result is
         stored in the attribute ``kC``; nothing is returned. Messages are
         printed unless ``silent=True``.
 
@@ -378,6 +515,12 @@ class BladeStiff2D(object):
             :func:`structsolve.sparseutils.finalize_symmetric_matrix`; with
             ``False`` the sum of the upper triangles is stored. Default
             ``True``.
+
+        Warns
+        -----
+        UserWarning
+            With ``face='lower'``, ``kinematics='model'`` and the model
+            ``'bladestiff2d_clt_donnell'`` on a curved bay, see Notes.
 
         Notes
         -----
@@ -406,9 +549,37 @@ class BladeStiff2D(object):
         base, and of the flange.
 
         The connection uses the approximation functions of the skin at `y =
-        y_s`: the edge of the flange follows the mid-surface of the skin, and
-        the offset of the base, `h/2 + h_b/2`, is not considered in the
-        position of the flange.
+        y_s`. With ``face=None`` the edge of the flange follows the middle
+        surface of the skin, and the offset of the base, `h/2 + h_b/2`, is
+        not considered in the position of the flange. With ``face='lower'``
+        it follows the face `z_f = -(h/2 + h_b)` of the base, or `z_f =
+        -h/2` of the skin without base, `h` being the mean of the
+        thicknesses of ``panel1`` and ``panel2``, and the energy is
+
+        .. math::
+
+            U = \frac{1}{2} \int_0^a k_t \left[ (u(z_f) - u_f)^2 + (v(z_f)
+                - w_f)^2 + (w + v_f)^2 \right] + k_r \left( w_{,y} -
+                \frac{v}{r} - w_{f,y} \right)^2 dx
+
+        with `u(z_f) = u - z_f w_{,x}` and `v(z_f) = (1 + z_f/r) v - z_f
+        w_{,y}`, the Kirchhoff-Love kinematics of the skin, as the
+        connection ``'BFycte'`` at a face, see
+        :mod:`panels.multidomain.connections.kCBFycte_face`. The factor
+        `1/r` of `z_f v/r` and `v/r` is that of the Sanders-Koiter
+        kinematics on a curved bay, ``kinematics='sanders'`` (the default),
+        also with the model ``'bladestiff2d_clt_donnell'``, and `0` on a
+        flat bay or with ``kinematics='model'`` and the model
+        ``'bladestiff2d_clt_donnell'``, which issues a ``UserWarning``: a
+        rigid rotation `\alpha` of the cylinder about its axis then leaves
+        the residuals `-z_f \alpha` of `v(z_f) = w_f` and `\alpha` of the
+        rotation. The kernels ``fkCss_face`` and ``fkCsf_face`` of
+        :mod:`panels.stiffener.models.bladestiff2d_clt_face` give the blocks
+        of the skin and of the coupling, for both models, and ``fkCff`` of
+        the model the block of the flange, which does not depend on the
+        face. The base is connected to the skin through the shared Ritz
+        constants; the face only changes the line of the base to which the
+        flange is tied.
 
         """
         self._rebuild()
@@ -438,7 +609,15 @@ class BladeStiff2D(object):
             #NOTE the kernels of the Sanders kinematics take the radius
             geom = ((a, b, self.panel1.r)
                     if self.model == 'bladestiff2d_clt_sanders' else (a, b))
-            kC += mod.fkCss(ktbf, krbf, self.ys, *geom, m, n,
+            fkCss, fkCsf, fkCff = mod.fkCss, mod.fkCsf, mod.fkCff
+            zf, rinv = self._face_geometry()
+            if zf is not None:
+                #NOTE at the face one set of kernels serves both models, with
+                #     the factor 1/r of the kinematics of the face
+                fkCss = bladestiff2d_clt_face.fkCss_face
+                fkCsf = bladestiff2d_clt_face.fkCsf_face
+                geom = (a, b, rinv, zf)
+            kC += fkCss(ktbf, krbf, self.ys, *geom, m, n,
                             bay.x1u, bay.x1ur, bay.x2u, bay.x2ur,
                             bay.x1v, bay.x1vr, bay.x2v, bay.x2vr,
                             bay.x1w, bay.x1wr, bay.x2w, bay.x2wr,
@@ -447,7 +626,7 @@ class BladeStiff2D(object):
                             bay.y1w, bay.y1wr, bay.y2w, bay.y2wr,
                             size, 0, 0)
             bf = self.flange.b
-            kC += mod.fkCsf(ktbf, krbf, self.ys, *geom, bf, m, n, self.flange.m, self.flange.n,
+            kC += fkCsf(ktbf, krbf, self.ys, *geom, bf, m, n, self.flange.m, self.flange.n,
                             bay.x1u, bay.x1ur, bay.x2u, bay.x2ur,
                             bay.x1v, bay.x1vr, bay.x2v, bay.x2vr,
                             bay.x1w, bay.x1wr, bay.x2w, bay.x2wr,
@@ -461,7 +640,7 @@ class BladeStiff2D(object):
                             self.flange.y1v, self.flange.y1vr, self.flange.y2v, self.flange.y2vr,
                             self.flange.y1w, self.flange.y1wr, self.flange.y2w, self.flange.y2wr,
                             size, 0, col0)
-            kC += mod.fkCff(ktbf, krbf, a, bf, self.flange.m, self.flange.n,
+            kC += fkCff(ktbf, krbf, a, bf, self.flange.m, self.flange.n,
                             self.flange.x1u, self.flange.x1ur, self.flange.x2u, self.flange.x2ur,
                             self.flange.x1v, self.flange.x1vr, self.flange.x2v, self.flange.x2vr,
                             self.flange.x1w, self.flange.x1wr, self.flange.x2w, self.flange.x2wr,
