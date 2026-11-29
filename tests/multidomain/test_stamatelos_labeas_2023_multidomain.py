@@ -329,7 +329,7 @@ def test_tables4_and_5_blade_as_a_plate(table, load, variant):
     With the scale factor of Table 3 and nothing re-fitted, all eight cases
     are within 5 % of the published Rayleigh-Ritz values, as the beam model
     of the StiffPanelBay test is. The two models of the blade agree within
-    4 %, the plate being the stiffer one.
+    2.5 %, the plate blade between 2.1 % softer and 0.5 % stiffer.
 
     """
     scale, _ = spb.table3_scale()
@@ -344,7 +344,7 @@ def test_tables4_and_5_blade_as_a_plate(table, load, variant):
     ref, _ = spb.buckling(skin, sts, phi=phi, loaded_stiffeners=loaded,
                           Et_skin=spb.Et_reduced(STACK_312, PLY_T,
                                                  LAMINAPROP_312))
-    assert np.isclose(eigvals[0], ref[0], rtol=4.5e-2)
+    assert np.isclose(eigvals[0], ref[0], rtol=2.5e-2)
 
 
 @pytest.mark.parametrize('phi, load_blade', [(0., False), (1., False),
