@@ -77,7 +77,7 @@ power computed with ``pow()``, or by Horner's rule, `a_0 + \xi (a_1 + \xi
   against one call of ``pow()`` per monomial; the terms `i \ge 4` and their
   derivatives, even or odd in `\xi`, are evaluated in `\xi^2`, which halves
   the operations;
-- a known error bound, proportional to the unit round-off and to `\sum_k
+- a known error bound, proportional to the machine epsilon and to `\sum_k
   |a_k| |\xi|^k`, see the Notes of :mod:`panels.bardell`, whereas the sum
   of monomials adds the rounding of each power to the cancellation;
 - coefficients correctly rounded from the exact rationals of the
@@ -89,9 +89,10 @@ rational coefficients in rational arithmetic at the same double-precision
 `\xi` and rounded at the end, at 401 points of `-1 \le \xi \le 1` (201
 equally spaced and 200 random), for the 30 terms and their first and
 second derivatives. For every term and derivative the largest error of
-Horner's rule is within `2u \sum_k |a_k|`, with `u` the unit round-off,
+Horner's rule is within `2 \epsilon \sum_k |a_k|`, with `\epsilon = 2^{-52}` the
+machine epsilon of double precision,
 and it is not larger than that of the sum of monomials with ``pow()`` and
-coefficients of 15 significant digits, or than `u \sum_k |a_k|`, the scale
+coefficients of 15 significant digits, or than `\epsilon \sum_k |a_k|`, the scale
 of the round-off of any evaluation of the monomial form. Over all the
 terms, the largest error of Horner's rule is smaller than that of the sum
 of monomials, both in absolute value and relative to the largest absolute
