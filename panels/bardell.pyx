@@ -79,11 +79,11 @@ and of coefficients written with fewer digits, to the same cancellation.
 Against the exact value, i.e. the rational coefficients evaluated in
 rational arithmetic at the same double-precision `\xi` and rounded at the
 end, the largest error of Horner's rule over `-1 \le \xi \le 1` is within
-`2 \epsilon \sum_k |a_k|` for every term and derivative, and not larger than that
-of the sum of monomials with coefficients of 15 significant digits, or
-than `\epsilon \sum_k |a_k|`; relative to the largest absolute value of the
-term, it reaches about `7 \times 10^{-7}` for `P_{29}`, and the errors of
-the sum of monomials reach `1.6 \times 10^{-5}`.
+`2 \epsilon \sum_k |a_k|` for every term and derivative, and not larger
+than that of the sum of monomials with coefficients of 15 significant
+digits, or than `\epsilon \sum_k |a_k|`. Relative to the largest absolute
+value of the term, it reaches about `8 \times 10^{-7}` for `P_{29}`; that
+of the sum of monomials reaches `1.6 \times 10^{-5}`, for `P_{29}'`.
 
 References
 ----------
