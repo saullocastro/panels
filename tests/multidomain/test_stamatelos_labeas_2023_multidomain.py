@@ -12,8 +12,9 @@ model of that module models every blade with the beam formulation of
 - ``'SSycte'`` and ``'SSxcte'``: the skin is split in strips, along `y` and
   along `x`, and must recover the single-domain skin.
 - ``'BFycte'``: the blade is a plate domain standing on the skin, attached
-  either at the common edge of two skin strips or along an interior line of
-  a single skin domain. Tables 4 and 5 and Figure 7 are reproduced.
+  to its lower face (key ``'face'``) either at the common edge of two skin
+  strips or along an interior line of a single skin domain. Tables 4 and 5
+  and Figure 7 are reproduced.
 - ``'BFxcte'``: the same stiffened plate, rotated by 90 degrees, must give
   the ``'BFycte'`` result to machine precision.
 - ``'SB'`` and ``'SB_TSL'``: the unsymmetric skin of Section 3.1.2 is split
@@ -49,7 +50,7 @@ from structsolve import lb
 #      that the folders of tests/ import as namespace packages
 import tests_stiffpanelbay.test_stamatelos_labeas_2023 as spb
 from tests_stiffpanelbay.test_stamatelos_labeas_2023 import (PAPER, LAMINATES, PLY_T,
-        LAMINAPROP_311, A_311, B_311, LAMINAPROP_312, STACK_312, T_312, A_312,
+        LAMINAPROP_311, A_311, B_311, LAMINAPROP_312, STACK_312, A_312,
         B_312, H_321, A_322, B_322, N_STIFF_322, STIFF_STACK_322)
 
 PENALTY_FACTOR = 100.
@@ -153,19 +154,17 @@ def strips(a, b, stack, nstrip, m, n, along, factor, laminaprop=LAMINAPROP_312):
     return skins, conn
 
 
-def blade(length, height, stack, m, n, along, laminaprop=LAMINAPROP_312,
-          t_skin=T_312):
+def blade(length, height, stack, m, n, along, laminaprop=LAMINAPROP_312):
     r"""Blade stiffener as a plate domain
 
     With ``along='x'`` the blade is parallel to `x` and is attached by its
     edge ``y = 0`` with ``'BFycte'``, with ``along='y'`` it is parallel to
     `y` and attached by its edge ``x = 0`` with ``'BFxcte'``.
 
-    The connections tie the blade root to the skin mid-surface, so the
-    domain is extended by ``t_skin/2``: it then reaches the same tip as a
-    blade of height ``height`` standing on the skin surface, which is the
-    geometry of the paper and of :class:`.BladeStiff1D`, and has practically
-    the same second moment of area about the skin mid-surface.
+    The connections tie the blade root to the lower face of the skin
+    (``face='lower'``), so the domain has the height ``height`` of a blade
+    standing on the skin surface, which is the geometry of the paper and of
+    :class:`.BladeStiff1D`.
 
     Every edge along the blade is free. The ends are simply supported like
     the skin, but free to move along the blade axis: forcing that axial
@@ -173,7 +172,7 @@ def blade(length, height, stack, m, n, along, laminaprop=LAMINAPROP_312,
     bending, which the skin does not do.
 
     """
-    h = height + t_skin/2
+    h = height
     if along == 'x':
         f = plate(length, h, stack, m, n, laminaprop, x0=0., y0=0.,
                   group='blade')
@@ -195,7 +194,7 @@ def blade_axial_load(load_blade):
     """Blade ``Nxx`` per unit skin ``Nxx``, the paper's Eq. (8)
 
     Same as ``spb.buckling(loaded_stiffeners=True)``: the axial force of the
-    beam, ``E1*H_321``, spread over the height of the plate domain.
+    beam, ``E1*H_321``, spread over the height ``H_321`` of the plate domain.
 
     """
     if not load_blade:
@@ -204,7 +203,7 @@ def blade_axial_load(load_blade):
     st = spb.add_stiffeners(skin, 1, H_321, STACK_312, PLY_T,
                             LAMINAPROP_312)[0]
     Et_skin = spb.Et_reduced(STACK_312, PLY_T, LAMINAPROP_312)
-    return -st.E1*H_321/Et_skin/(H_321 + T_312/2)
+    return -st.E1*H_321/Et_skin/H_321
 
 
 def single_blade(variant, phi, load_blade, factor=1.):
@@ -225,7 +224,8 @@ def single_blade(variant, phi, load_blade, factor=1.):
                              along='x', factor=factor)
         f = blade(A_312, H_321, rotate(STACK_312), 6, 12, along='y')
         conn.append(dict(p1=skins[0], p2=f, func='BFxcte', xcte1=skins[0].a,
-                         xcte2=0., **penalties(skins[0], f, 'xcte', factor)))
+                         xcte2=0., face='lower',
+                         **penalties(skins[0], f, 'xcte', factor)))
         f.Nyy = blade_axial_load(load_blade)
     else:
         if variant == 'edge':
@@ -239,7 +239,8 @@ def single_blade(variant, phi, load_blade, factor=1.):
             ycte1 = B_312/2
         f = blade(A_312, H_321, STACK_312, 12, 6, along='x')
         conn.append(dict(p1=skins[0], p2=f, func='BFycte', ycte1=ycte1,
-                         ycte2=0., **penalties(skins[0], f, 'ycte', factor)))
+                         ycte2=0., face='lower',
+                         **penalties(skins[0], f, 'ycte', factor)))
         f.Nxx = blade_axial_load(load_blade)
     md = MultiDomain(skins + [f], conn, conn_method='penalty')
     size = md.get_size()
@@ -362,15 +363,15 @@ def test_bfxcte_is_bfycte_rotated(phi, load_blade):
 def figure7_multidomain(height, m=12, n=6, mf=12, nf=4):
     """Ten blades on the 500 mm plate, eleven skin strips, returns P_cr in N"""
     stack = LAMINATES['[0_3/90_3]s']
-    t_skin = len(stack)*PLY_T
     skins, conn = strips(A_322, B_322, stack, N_STIFF_322 + 1, m, n, 'y', 1.,
                          laminaprop=LAMINAPROP_311)
     blades = []
     if height > 0:
         for p in skins[:-1]:
             f = blade(A_322, height, STIFF_STACK_322, mf, nf, 'x',
-                      laminaprop=LAMINAPROP_311, t_skin=t_skin)
-            conn.append(dict(p1=p, p2=f, func='BFycte', ycte1=p.b, ycte2=0.))
+                      laminaprop=LAMINAPROP_311)
+            conn.append(dict(p1=p, p2=f, func='BFycte', ycte1=p.b, ycte2=0.,
+                             face='lower'))
             blades.append(f)
     md = MultiDomain(skins + blades, conn, conn_method='penalty')
     size = md.get_size()
