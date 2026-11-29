@@ -10,7 +10,9 @@ Every part of a stiffener is a :class:`panels.shell.Shell` domain: the skin
 is split into strips along the circumference, each foot is a cylindrical
 shell (``'cylshell_clpt_sanders'``) with its own laminate and offset, bonded
 to the skin strip under it with the connection ``'SB'``, and each blade is a
-flat plate standing on the edge of a foot with ``'BFycte'``. A blade is
+flat plate standing on the inner face of a foot, at its edge, with
+``'BFycte'`` and ``face='lower'`` (``blade_root='face'``, the default), or on
+the reference surface of the foot (``blade_root='reference'``). A blade is
 loaded in its own plane, so its geometric stiffness needs the term `N_{xx}
 v_{,x}^2` of the Green-Lagrange strains: the blades are
 ``'plate_clpt_gl'`` plates.
@@ -64,6 +66,19 @@ def _n_terms(width, n_per_mm, n_min=4, n_max=30):
     return int(min(n_max, max(n_min, round(width*n_per_mm))))
 
 
+def _blade_conn(base, blade, ycte1, blade_root):
+    """Connection ``'BFycte'`` of a blade pointing inwards (`-z`) to its
+    base along ``ycte1``, at the inner face of the base (``blade_root=
+    'face'``) or at its reference surface (``'reference'``)"""
+    conn = dict(p1=base, p2=blade, func='BFycte', ycte1=ycte1, ycte2=0.)
+    if blade_root == 'face':
+        conn['face'] = 'lower'
+    elif blade_root != 'reference':
+        raise ValueError("blade_root must be 'face' or 'reference', got %r"
+                         % (blade_root, ))
+    return conn
+
+
 # ----------------------------------------------------------------------------
 # Curved panel with blade stringers (Abramovich and Weller 2009, PSC panels)
 # ----------------------------------------------------------------------------
@@ -71,7 +86,7 @@ def _n_terms(width, n_per_mm, n_min=4, n_max=30):
 def blade_panel(R, L, arc, y_stringers, skin_stack, blade_stack, blade_width,
                 foot_steps, plyt, laminaprop, m, n_bay, n_strip=4,
                 n_blade=6, unloaded='ss', foot_reference='foot',
-                blade_model=None):
+                blade_model=None, blade_root='face'):
     r"""Curved panel stiffened by blade stringers with stepped feet
 
     Parameters
@@ -84,8 +99,8 @@ def blade_panel(R, L, arc, y_stringers, skin_stack, blade_stack, blade_width,
     skin_stack, blade_stack : list of float
         Ply angles from the inner (`-z`) to the outer (`+z`) face.
     blade_width : float
-        Width of the blade domain, from the reference surface of the feet
-        (of the skin without feet) to the blade tip.
+        Width of the blade domain, from its root to the blade tip, see
+        ``blade_root``.
     foot_steps : list of (float, list)
         From the blade outwards, the width of each step of each half of the
         foot and its ply angles from the inner face of the foot to the face
@@ -111,6 +126,12 @@ def blade_panel(R, L, arc, y_stringers, skin_stack, blade_stack, blade_width,
         follows the skin through ``'SB'``, which makes them continuous.
     blade_model : str or None
         Model of the blades, ``FLAT_MODEL`` when ``None``.
+    blade_root : str
+        ``'face'``: the blade stands on the inner face of the central step
+        of the foot (of the skin without feet), ``'BFycte'`` with
+        ``face='lower'``, the same surface for both ``foot_reference``;
+        ``'reference'``: on the reference surface of the foot domains (of
+        the skin without feet), overlapping the foot.
 
     Returns
     -------
@@ -190,8 +211,7 @@ def blade_panel(R, L, arc, y_stringers, skin_stack, blade_stack, blade_width,
             blade.add_distr_pd_fixed_x(L, ku=1., funcu=lambda y: -1.,
                                        cte=False)
             # blade normal to its base, towards -z (inside the panel)
-            conn.append(dict(p1=base, p2=blade, func='BFycte', ycte1=0.,
-                             ycte2=0.))
+            conn.append(_blade_conn(base, blade, 0., blade_root))
             blades.append(blade)
     # unloaded edges supported by the fixture plates
     for s, e in ((skins[0], 'y1'), (skins[-1], 'y2')):
@@ -214,7 +234,8 @@ def l_cylinder(R, L, nstringers, skin_stack, reinf_stack, reinf_width,
                reinf_left, foot_stack, foot_width, blade_stack, blade_width,
                plyt, laminaprop, m, n_bay, n_reinf=4, n_foot=6, n_blade=6,
                load='torsion', bottom='pinned', blade_side='y1',
-               theta=1.e-3, foot_reference='foot', blade_model=None):
+               theta=1.e-3, foot_reference='foot', blade_model=None,
+               blade_root='face'):
     r"""Closed cylinder stiffened by L-shaped stringers
 
     Each stringer pitch, starting at the stringer, is split into a
@@ -238,9 +259,11 @@ def l_cylinder(R, L, nstringers, skin_stack, reinf_stack, reinf_width,
     The reference surface of the foot is its mid-surface
     (``foot_reference='foot'``) or, with an offset laminate, the mid-surface
     of the skin (``'skin'``, as a foot whose elements share the nodes of the
-    skin); the blade stands on it, ``blade_width`` being measured from it.
-    The blades are of the model ``blade_model``, ``FLAT_MODEL`` when
-    ``None``.
+    skin). The blade stands on the inner face of the foot, ``'BFycte'`` with
+    ``face='lower'`` (``blade_root='face'``), or on the reference surface of
+    the foot (``blade_root='reference'``); ``blade_width`` is measured from
+    that surface. The blades are of the model ``blade_model``,
+    ``FLAT_MODEL`` when ``None``.
 
     Returns
     -------
@@ -267,6 +290,8 @@ def l_cylinder(R, L, nstringers, skin_stack, reinf_stack, reinf_width,
     z2 = offset_foot + t_foot/2.
     v_skin = theta*R
     v_foot = v_skin*(1 + z1/R)/(1 + z2/R)
+    # root of the blade in the foot: its inner face or its reference surface
+    z_root = offset_foot - t_foot/2. if blade_root == 'face' else 0.
 
     skins, feet, blades, conn = [], [], [], []
     y = 0.
@@ -311,12 +336,14 @@ def l_cylinder(R, L, nstringers, skin_stack, reinf_stack, reinf_width,
                 else:
                     set_end(blade, 'x2', w=1)
                     # rigid rotation of the blade about the cylinder axis,
-                    # consistent with the foot at the root, w_b,y = -v_f/R
+                    # consistent with the foot at the root, z_root, with the
+                    # Sanders kinematics of the connection: w_b = (1 +
+                    # z_root/R) v_f at the root and w_b,y = -v_f/R
                     blade.add_distr_pd_fixed_x(L, kw=1.,
-                        funcw=lambda s: v_foot*(1 - s/R), cte=False)
+                        funcw=lambda s: v_foot*(1 + (z_root - s)/R),
+                        cte=False)
                 ycte1 = 0. if blade_side == 'y1' else foot.b
-                conn.append(dict(p1=foot, p2=blade, func='BFycte',
-                                 ycte1=ycte1, ycte2=0.))
+                conn.append(_blade_conn(foot, blade, ycte1, blade_root))
                 blades.append(blade)
             y += b
     conn.append(dict(p1=skins[-1], p2=skins[0], func='SSycte',
