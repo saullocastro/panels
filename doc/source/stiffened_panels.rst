@@ -59,7 +59,10 @@ constants of the skin, and a flange:
   flange following `v`, i.e. the rib that supports the skin also holds the
   blade over its height; a stiffener that the rib does not hold, e.g.
   ending at the bay or running through a mouse hole of the rib, gets free
-  end conditions of the flange where the rib does not hold it.
+  end conditions of the flange where the rib does not hold it. The edge
+  of the flange is connected to the middle surface of the skin, or, with
+  ``face='lower'``, to the face of the base or of the skin, see
+  :ref:`bladestiff2d_face`.
 
 The matrices :meth:`.StiffPanelBay.calc_kC`,
 :meth:`.StiffPanelBay.calc_kG`, :meth:`.StiffPanelBay.calc_kM`,
@@ -71,3 +74,58 @@ displacements of the skin and of the stiffeners are calculated with
 and plotted with :meth:`.StiffPanelBay.plot_skin` and
 :meth:`.StiffPanelBay.plot_stiffener`. The flutter of the bay with the
 piston theory is described in :ref:`aeroelasticity`.
+
+
+.. _bladestiff2d_face:
+
+Flange at the face of the base
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The flange of a :class:`.BladeStiff2D` lies on the side of negative `z` of
+the skin, inside a cylinder, below the base when there is one. By default,
+``face=None``, its edge is connected to the middle surface of the skin at
+`y = y_s`, and its height ``bf`` is measured from that surface: the flange
+overlaps the skin over `h/2` and the base over its thickness `h_b`. With
+``face='lower'`` (:meth:`.StiffPanelBay.add_bladestiff2d`) the edge is
+connected to the face of the base on the side of the flange, `z_f = -(h/2
++ h_b)`, or to the lower face of the skin without base, `z_f = -h/2`, and
+``bf`` is the height from that face, as a blade whose height is given from
+the surface of the skin or of its base. The option follows the key
+``'face'`` of the connection ``'BFycte'`` of :class:`.MultiDomain`, see
+:mod:`panels.multidomain.connections.kCBFycte_face`.
+
+The points of the face follow the Kirchhoff-Love kinematics of the skin,
+whose Ritz constants the base shares,
+
+.. math::
+
+    u(z_f) = u - z_f w_{,x}, \qquad v(z_f) = \left(1 + \frac{z_f}{r}\right)
+    v - z_f w_{,y}, \qquad -\phi_y = w_{,y} - \frac{v}{r}
+
+and the penalty energy of the connection is
+
+.. math::
+
+    U = \frac{1}{2} \int_0^a k_t \left[ (u(z_f) - u_f)^2 + (v(z_f) - w_f)^2
+        + (w + v_f)^2 \right] + k_r \left( w_{,y} - \frac{v}{r} - w_{f,y}
+        \right)^2 dx
+
+with the penalty constants of :func:`.calc_kt_kr` of type ``'ycte'``. On
+a curved bay the terms `z_f v/r` and `v/r` are those of the Sanders-Koiter
+kinematics, with both stiffener models by default
+(``kinematics='sanders'``): a rigid rotation `\alpha` of the cylinder about
+its axis moves the face by `(r + z_f) \alpha`, the root of the flange,
+rotating with the cylinder, by the same amount, and the connection stores
+no energy. With ``kinematics='model'`` the model
+``'bladestiff2d_clt_donnell'`` drops both terms, as its connection at the
+middle surface does: the rigid rotation then leaves the residuals `-z_f
+\alpha` of `v(z_f) = w_f` and `\alpha` of the rotation, and a
+``UserWarning`` is issued. On a flat bay `1/r = 0`. The kernels are those
+of :mod:`panels.stiffener.models.bladestiff2d_clt_face`, derived in
+``theory/multidomain_panels/bladestiff2d_clt_face``; the block of the
+flange does not depend on the face.
+
+On a bay without base the connection at the face equals that of a
+:class:`.MultiDomain` model of the same skin and flange with ``'BFycte'``
+and ``face='lower'``: with the penalty method the two give the same
+stiffness matrix to round-off.
