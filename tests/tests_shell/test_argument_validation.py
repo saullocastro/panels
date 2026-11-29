@@ -194,7 +194,8 @@ def test_fkG_num_has_no_NLgeom_parameter():
 
 
 def test_fkG_num_rejects_NLgeom():
-    """Passing the removed argument must raise, not be silently swallowed"""
+    """``fkG_num`` has no argument ``NLgeom``: passing it must raise, not be
+    silently swallowed"""
     from panels import modelDB
     s = make_shell()
     size = s.get_size()
@@ -206,7 +207,8 @@ def test_fkG_num_rejects_NLgeom():
 
 
 def test_legacy_model_names_are_gone():
-    """The _bardell aliases were dropped, an unknown model must raise"""
+    """Names with the suffix ``_bardell`` are not models, and an unknown
+    model must raise"""
     from panels import modelDB
     for legacy in ('plate_clpt_donnell_bardell', 'cylshell_clpt_donnell_bardell'):
         assert legacy not in modelDB.db
