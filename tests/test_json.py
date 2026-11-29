@@ -322,19 +322,6 @@ def test_multidomain_conn_used():
     _assert_same_matrices(md2.calc_kC(), md.calc_kC())
 
 
-def test_multidomain_T_tol_of_older_files():
-    r"""The tolerance of the null-space basis saved under the key ``'T_tol'``
-    is read into ``MultiDomain._Z_tol``"""
-    md = _multidomain('null-space')
-    md.get_Z(tol=1.e-8)
-    data = _save(md)
-    model = _model_json(data)
-    assert model['data']['Z_tol'] == 1.e-8
-    model['data']['T_tol'] = model['data'].pop('Z_tol')
-    md2 = load_md(_rewrite(data, model=model))
-    assert md2._Z_tol == 1.e-8
-
-
 def test_multidomain_panel_not_in_assembly():
     md = _multidomain('penalty')
     md.conn[0] = dict(md.conn[0], p2=_shell())

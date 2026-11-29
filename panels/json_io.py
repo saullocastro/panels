@@ -126,9 +126,6 @@ _SHELL_ATTRS = (
     'num_eigvalues', 'num_eigvalues_print',
     'increments', 'results', 'fields', 'plot_mesh',
     )
-#NOTE may be stored in a file; Shell.ABD is calculated from
-#     Shell.lam, so it is read, for the checks of the arrays, and discarded
-_SHELL_LEGACY_ATTRS = ('ABD', )
 _STIFFPANELBAY_ATTRS = (
     'name', 'forces_skin', 'flow', 'bc', 'model',
     'stack', 'laminaprop', 'laminaprops', 'plyt', 'plyts', 'rho',
@@ -364,8 +361,7 @@ def _shell_to_data(s, path, w):
 
 def _shell_from_data(data, r):
     from .shell import Shell
-    _check_keys(data, _SHELL_ATTRS + _SHELL_LEGACY_ATTRS
-                + ('lam', 'derived_lists'), 'Shell')
+    _check_keys(data, _SHELL_ATTRS + ('lam', 'derived_lists'), 'Shell')
     s = Shell()
     _decode_attrs(s, data, _SHELL_ATTRS, r)
     # NOTE the lists of a file without 'derived_lists' are kept as given by
@@ -387,9 +383,6 @@ def _shell_from_data(data, r):
         for pd in getattr(s, name):
             if len(pd) == length - 1:
                 pd.append(0.)
-    for name in _SHELL_LEGACY_ATTRS:
-        if name in data:
-            _decode(data[name], r)
     if 'lam' in data:
         s.lam = _decode_lam(data['lam'])
     return s
@@ -561,7 +554,7 @@ def _multidomain_to_data(md, path, w):
 def _multidomain_from_data(data, r):
     from .multidomain import MultiDomain
     _check_keys(data, _MULTIDOMAIN_ATTRS + ('panels', 'conn', 'conn_used',
-                'Z_tol', 'T_tol', 'rhs_tol'), 'MultiDomain')
+                'Z_tol', 'rhs_tol'), 'MultiDomain')
     panels = [_shell_from_data(p, r) for p in _list(data, 'panels')]
     conn = _conn_from_data(data.get('conn'), panels, r)
     conn_method = data.get('conn_method', 'null-space')
@@ -574,12 +567,8 @@ def _multidomain_from_data(data, r):
                      pd_method=pd_method)
     _decode_attrs(md, data, _MULTIDOMAIN_ATTRS, r)
     md._conn_used = _conn_from_data(data.get('conn_used'), panels, r)
-    # NOTE 'T_tol' is also read as the key of the tolerance of the
-    #      null-space basis Z
-    for key in ('Z_tol', 'T_tol'):
-        if key in data:
-            md._Z_tol = _decode(data[key], r)
-            break
+    if 'Z_tol' in data:
+        md._Z_tol = _decode(data['Z_tol'], r)
     if 'rhs_tol' in data:
         md._rhs_tol = _decode(data['rhs_tol'], r)
     return md
@@ -729,11 +718,10 @@ def _load(fname, suffixes=(), max_size=MAX_SIZE):
         with open(fname, 'rb') as f:
             return _load(f, max_size=max_size)
     if not zipfile.is_zipfile(fname):
-        raise ValueError('Not a zip file saved by panels. The pickle files of '
-                         'older versions of panels are not loaded, since they '
-                         'can execute arbitrary code; one from a trusted '
-                         'source can be loaded with pickle.load() and saved '
-                         'again')
+        raise ValueError('Not a zip file saved by panels. Pickle files are '
+                         'not loaded, since they can execute arbitrary code; '
+                         'one from a trusted source can be loaded with '
+                         'pickle.load() and saved again')
     fname.seek(0)
     return _load_zip(fname, max_size)
 

@@ -1592,7 +1592,7 @@ class MultiDomain(object):
             if lbd is None:
                 raise ValueError('With the prescribed displacements of '
                     'pd_method="null-space", calc_fext(c=c) requires the '
-                    'load factor "lbd", passed by structsolve>=0.7.0 in the '
+                    'load factor "lbd", passed by structsolve in the '
                     'non-linear analyses; the linear static analysis '
                     'Analysis.static(NLgeom=False) is not available, use '
                     'MultiDomain.linear_static()')

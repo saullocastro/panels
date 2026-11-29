@@ -472,15 +472,6 @@ def test_bonded_sublaminates_recover_the_laminate(func, order):
     assert np.allclose(eigvals[:3], ref[:3], rtol=1e-3)
 
 
-def test_sb_old_hardcoded_penalty_was_far_too_soft():
-    """``'SB'`` with ``kt = 2e5``, a value in N/mm**3, instead of the
-    stiffness of :func:`.calc_kt_kr`: in SI units the sub-laminates are
-    practically disconnected and the buckling load is 84 % too low"""
-    ref = sb_monolithic()
-    eigvals = sb_split('SB', 'top first', kt=2e5)
-    assert eigvals[0]/ref[0] < 0.2
-
-
 def test_sb_panels_must_share_the_area():
     top = plate(A_312, B_312, STACK_312[N_BOTTOM:], 6, 6)
     bot = plate(A_312/2, B_312, STACK_312[:N_BOTTOM], 6, 6)
