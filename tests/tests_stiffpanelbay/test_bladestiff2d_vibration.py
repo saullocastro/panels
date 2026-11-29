@@ -24,13 +24,14 @@ axial displacement varies linearly over the height, `u_f = u_0 - y_f
 v_{f,x}`, so a flag ``0`` of `u_{f,y}` at an edge would impose a shear
 strain `\gamma_{xy} = v_{f,x}` there, which more terms only confine to a
 thinner layer. With the flags ``0`` of `u_{f,y}` and `v_{f,y}` at both
-edges, the sector of Sewall and Naumann below gives 746 Hz with 10 by 8
-terms of the skin and 10 by 5 of each flange and 484 Hz with 14 by 12 and
+edges, the sector of Sewall and Naumann below gives 738 Hz with 10 by 8
+terms of the skin and 10 by 5 of each flange and 479 Hz with 14 by 12 and
 14 by 7, and the :class:`.MultiDomain` sector with the same flags of its
-blades 744, 484 and 367 Hz with 12, 14 and 16 terms along `x`, against 138
-and 139 Hz with free edges (the count of the eigenvalues of `\mathbf{K} -
-\omega^2 \mathbf{M}` below 400 Hz is zero with the flags ``0``, apart from
-the rigid axial translation).
+blades 736, 479 and 363 Hz with 4, 6 and 8 terms across each blade (12,
+14 and 16 along `x`), against 138 and 139 Hz with free edges (the count of
+the eigenvalues of `\mathbf{K} - \omega^2 \mathbf{M}` of the
+:class:`.BladeStiff2D` sector below 400 Hz is zero with the flags ``0``,
+apart from the rigid axial translation).
 
 """
 import numpy as np
@@ -119,7 +120,7 @@ def _sewall_sector(blades, m, n, mf, nf, blade_x=None):
     R = 9.535*IN
     h = 0.0266*IN
     tb = 0.100*IN
-    hb = (0.0266/2 + 0.2754)*IN
+    hb = 0.2754*IN
     L = 24.00*IN
     rho = 2.54e-4*LBF/IN**4
     lam = _isotropic(1.e7*LBF/IN**2, 0.315)
@@ -141,7 +142,8 @@ def _sewall_sector(blades, m, n, mf, nf, blade_x=None):
             bay.add_panel(y1, y2)
         for y in ys:
             s = bay.add_bladestiff2d(ys=y, bf=hb, fstack=[0.], fplyt=tb,
-                                     flaminaprop=lam, mf=mf, nf=nf)
+                                     flaminaprop=lam, mf=mf, nf=nf,
+                                     face='lower')
             if blade_x is not None:
                 _flags(s.flange, ('x1', 'x2'), blade_x)
         return _f1(bay.calc_kC(silent=True), bay.calc_kM(silent=True))
@@ -166,7 +168,7 @@ def _sewall_sector(blades, m, n, mf, nf, blade_x=None):
         _flags(bl, ('y1', 'y2'), (1.,)*6)
         panels.append(bl)
         conns.append(dict(p1=skin[k + 1], p2=bl, func='BFycte', ycte1=0.,
-                          ycte2=0.))
+                          ycte2=0., face='lower'))
     md = MultiDomain(panels, conns, conn_method='null-space')
     return _f1(md.reduce(md.calc_kC(silent=True)),
                md.reduce(md.calc_kM(silent=True)))
@@ -184,7 +186,9 @@ def test_sewall1968_internally_stiffened_sector():
     the blades as plate domains, ``'BFycte'``, with the same end flags of
     the blades, within 1.5 %: with the default end flags of the flanges,
     those of the bay, and with their circumferential displacement `w_f`
-    freed by the user.
+    freed by the user. In both models the blades stand on the inner face of
+    the skin, ``face='lower'`` of :class:`.BladeStiff2D` and of
+    ``'BFycte'``.
 
     Notes
     -----
@@ -192,8 +196,9 @@ def test_sewall1968_internally_stiffened_sector():
     stringers 0.100 in wide and 0.2754 in high from the skin surface, 1.00
     in apart, length between the supports 24.00 in, `E = 10^7` psi, `\nu =
     0.315`, density `2.54 \times 10^{-4}` lb-s^2/in^4. The flange is a
-    plate of thickness 0.100 in from the middle surface of the skin to the
-    tip of the stringer, `h/2 + 0.2754` in, inside the skin. The planes of
+    plate of thickness 0.100 in and height 0.2754 in, from the inner face of
+    the skin, to which it is connected, to the tip of the stringer. The
+    planes of
     symmetry `\theta = 0` and `\pi/6` have `v = w_{,y} = 0`, which keeps the
     modes with `n` a multiple of 6. The ends `x = 0, L` of the skin have `v
     = w = 0` with `u` free (knife-edge rings). The ends of the flanges take
@@ -203,14 +208,14 @@ def test_sewall1968_internally_stiffened_sector():
     circumferentially, `w_f = 0`; the second model frees `w_f`. The table
     gives the dual resonance of the mode `(1, 6)` as 137.0 and 147.0 Hz
     (p. 31); the models, without the fillets, which stiffen the skin around
-    the circumference, lie between them. With the default flags: 140.0 Hz
-    with the terms of the test and 139.98 Hz with 14 by 12 terms of the
-    skin and 14 by 7 of each flange, against 139.7 Hz for the
+    the circumference, lie between them. With the default flags: 139.8 Hz
+    with the terms of the test and 139.78 Hz with 14 by 12 terms of the
+    skin and 14 by 7 of each flange, against 139.5 Hz for the
     :class:`.MultiDomain` sector with the same flags of the blades. With
-    `w_f` free: 138.0 Hz with the terms of the test and 137.96 Hz with 14
-    by 12 and 14 by 7, against 139.3 Hz for the :class:`.MultiDomain`
+    `w_f` free: 137.9 Hz with the terms of the test and 137.85 Hz with 14
+    by 12 and 14 by 7, against 139.2 Hz for the :class:`.MultiDomain`
     sector, whose connections are exact (null space), with the terms of the
-    test and 139.1 Hz with 16 terms along `x`, 10 across a bay and 8 across
+    test and 139.0 Hz with 16 terms along `x`, 10 across a bay and 8 across
     a blade. With the end flags `u_f = u_{f,x} = v_f = v_{f,x} = w_f = 0`,
     `w_{f,x}` free, which do not follow the bay, the :class:`.BladeStiff2D`
     sector gives 234.2 Hz with the terms of the test.
