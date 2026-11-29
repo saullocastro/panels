@@ -62,6 +62,7 @@ D = 30.08
 R = D/2.
 RING = 0.5
 TZ = 0.032
+DEPTH = 0.64
 #: Donnell's formula against the model, specimen 16, `u` free at `x = L`
 DONNELL_RTOL = 0.03
 
@@ -124,13 +125,16 @@ def _cylinder(t, bays, layout, m_per_in, m_min=6, m_ring=6, u_end=0,
             row.append(p)
             y0 += b
             if kind == 'strip':
-                Hw = t/2 + 0.64 - TZ/2
+                # from the outer face of the laminate skin + base to the
+                # middle plane of the lip, see the module ``Notes``
+                Hw = DEPTH - 3*TZ/2
                 for ycte1, ycte2_lip in ((0., 0.), (p.b, lip)):
                     web = _free(Shell(model='plate_clpt_donnell', a=a, b=Hw,
                                       m=m, n=n_web, stack=[0], plyt=TZ,
                                       laminaprop=(E, NU), x0=x0))
                     conn.append(dict(p1=p, p2=web, func='BFycte',
-                                     ycte1=ycte1, ycte2=web.b))
+                                     ycte1=ycte1, ycte2=web.b,
+                                     face='upper'))
                     lp = _free(Shell(model='plate_clpt_donnell', a=a, b=lip,
                                      m=m, n=n_lip, stack=[0], plyt=TZ,
                                      laminaprop=(E, NU), x0=x0))
