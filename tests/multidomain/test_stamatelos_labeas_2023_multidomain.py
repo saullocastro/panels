@@ -385,7 +385,7 @@ def test_figure7_ten_blades_match_bladestiff1d(height):
     """Ten plate-domain blades against ten :class:`.BladeStiff1D` beams
 
     In this global mode the blades bend with the skin, and the two blade
-    models agree within 1.1 %, while the load grows four times from the
+    models agree within 1.0 %, while the load grows four times from the
     unstiffened plate to the 8 mm blades.
 
     """
