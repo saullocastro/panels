@@ -29,7 +29,7 @@ The structural matrices are solved with
 Citing this library
 ===================
 
-Saullo G. P. Castro, Nathan D'Souza. (2026). Semi-analytical methods for plates, shells and stiffened panels (Version 0.18.4). Zenodo. DOI: https://doi.org/10.5281/zenodo.2541522.
+Saullo G. P. Castro, Nathan D'Souza. (2026). Semi-analytical methods for plates, shells and stiffened panels (Version 0.18.5). Zenodo. DOI: https://doi.org/10.5281/zenodo.2541522.
 
 
 Documentation
@@ -138,7 +138,7 @@ History
 =======
 
 See [CHANGELOG.md](CHANGELOG.md) for the details of each version.
-* version 0.18.4 (2026-11-28)
+* version 0.18.5 (2026-11-30)
     - The tables of the approximation functions of all the numerically integrated kernels (`*_num`) are kept on each shell across calls, with the same results bit for bit, and the Bardell functions are evaluated with Horner's rule instead of `pow`, which changes the results at the round-off; the nonlinear analyses of the cohesive coupons were 1.34-1.35 times faster on a cluster node (Xeon E5-2640 v4)
     - New opt-in `MultiDomain(..., plate_kernels='blas')`: the nonlinear plate kernels of `plate_clpt_donnell` and `plate_fsdt_donnell` as matrix products, equal to the Cython kernels to the round-off
     - New opt-in `reuse_kT=True` of `get_reduced_functions` and `solve_coupon`, and `linear_solver` of `solve_coupon`, e.g. `'pardiso_lu'` of structsolve 0.13.0
@@ -146,6 +146,9 @@ See [CHANGELOG.md](CHANGELOG.md) for the details of each version.
     - New case of the stabilized Newton-Raphson method of structsolve 0.14.0, `NL_method='stabilized_NR'`: mode jump of a compressed plate from one to two half-waves, which `'NR'` cannot pass under load control (test `tests/tests_shell/test_stabilized_nr_mode_jump.py`, notebook `ex_stabilized_newton_raphson`, section of the documentation page `shell_overview`)
     - Requires `structsolve>=0.14.0`
     - The jobs that upload a release to PyPI do not cancel each other when one fails and skip the files already uploaded, so that a failed upload can be run again
+    - New opt-in `BladeStiff2D(..., face='lower')`: the flange tied to the face of the base, or of the skin, its height measured from that face
+    - The blades and webs built on a foot, a base or a skin in the notebooks and tests of Egle and Sewall, Abramovich et al., Lanzi, Stamatelos and Labeas, Sewall and Naumann, and Moore and Wescoat are tied to its face, with the heights of the sources measured from it; new coarse test of Moore and Wescoat specimen 19
+    - Files of earlier versions with the keys `'ABD'` (`Shell`) or `'T_tol'` (`MultiDomain`) are no longer loaded
 * version 0.17.0 (2026-11-24)
     - New connection `'CZM'`, a mixed-mode multilinear cohesive interface: a superposition of bilinear laws with a mode-dependent penalty stiffness, each with its own Benzeggagh-Kenane exponent and damage, with contact and a consistent tangent, for the CLPT, FSDT and TSDT models; the history is updated with the converged states through `structsolve.Analysis.on_converged`
     - New `MultiDomain.add_linear_constraint`, linear constraints between panels imposed exactly with the null-space method, and `panels.multidomain.delamination`, DCB, ENF and MMB coupons with the lever of the MMB apparatus as a linear constraint

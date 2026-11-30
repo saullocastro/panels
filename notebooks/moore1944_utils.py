@@ -22,12 +22,14 @@ The model is a closed cylinder of :class:`panels.shell.Shell` domains:
 - the base of a stringer is a layer of the laminate of the strip under it,
   on the outer face of the skin (offset `+t_s/2`, the reference surface of
   the strip remaining the middle surface of the skin); each web is a flat
-  plate standing outside on an edge of the strip with ``'BFycte'``, from the
-  middle surface of the skin to the middle plane of the lip, and each lip a
+  plate standing outside on an edge of the strip, connected with
+  ``'BFycte'`` and ``face='upper'`` to the outer face of the laminate skin
+  + base, from that face to the middle plane of the lip, and each lip a
   flat plate on the free edge of its web with ``'BFycte'``, bent away from
   the channel; the curls of the lips are not represented, the lip width
-  being chosen so that the section has the measured area. The webs and lips
-  are split at the ring stations as the skin.
+  being chosen so that the section has the measured area, see
+  :func:`stringer_section`. The webs and lips are split at the ring
+  stations as the skin.
 
 The connections are imposed exactly, with the default ``conn_method`` of
 :class:`.MultiDomain`. The torsion is the constant shear flow `N_{xy}` of
@@ -126,36 +128,42 @@ def torque_ftlb(tau, t, d=D):
     return tau*np.pi*d**2*t/2./12.
 
 
-def stringer_section(t, tz=T_STR, area=A_STR):
+def stringer_section(tz=T_STR, area=A_STR):
     r"""Middle-line dimensions of the channel stringer as modelled
 
-    The strip under the base spans the middle planes of the two webs,
-    `b_s = 1/2 - t_z`; each web goes from the middle surface of the skin to
-    the middle plane of its lip, `H_w = t/2 + 0.64 - t_z/2`; the width of
-    each lip, `b_l`, gives the section of the plates (base, two webs, two
-    lips) the measured area ``area``, the curls and the bends not being
-    represented. Returns a dict with ``bs``, ``Hw``, ``bl``, ``tz`` and the
-    properties of the modelled section about its centroid, without the skin:
-    ``A``, ``Ixx`` (about the axis parallel to the skin) and ``Iyy`` (about
-    the axis normal to it), in and in^4.
+    The overall depth of the section, 0.64 in in [1]_ Fig. 30, goes from
+    the face of the base on the skin to the top of the curls of the lips;
+    the flat lips of the model lie at the middle plane `t_z/2` below it.
+    The strip under the base spans the middle planes of the two webs, `b_s
+    = 1/2 - t_z` (the 1/2 in of [1]_ Fig. 1 read as the outer width of the
+    base); each web goes from the outer face of the base, `t_z` above the
+    skin, to the middle plane of its lip, `H_w = 0.64 - 3 t_z/2`; the
+    width of each lip, `b_l`, gives the section of the plates (base, two
+    webs, two lips), `t_z (b_s + 2 H_w + 2 b_l)`, the measured area
+    ``area``, `b_l = (A/t_z - b_s - 2 H_w)/2`, the curls and the bends not
+    being represented. Returns a dict
+    with ``bs``, ``Hw``, ``bl``, ``tz`` and the properties of the modelled
+    section about its centroid, without the skin: ``A``, ``Ixx`` (about the
+    axis parallel to the skin) and ``Iyy`` (about the axis normal to it), in
+    and in^4, and ``zc_from_skin_face``, the height of the centroid above
+    the outer face of the skin, in.
 
     """
     bs = BASE - tz
-    Hw = t/2 + DEPTH - tz/2
+    Hw = DEPTH - 3*tz/2
     bl = (area/tz - bs - 2*Hw)/2
-    # rectangles (width along s, height along r, centroid s, centroid r);
-    # base on the outer face of the skin
-    z0 = t/2
-    rects = [(bs, tz, 0., z0 + tz/2)]
+    # rectangles (width along s, height along r, centroid s, centroid r),
+    # r from the outer face of the skin: base on the skin, webs on the base
+    rects = [(bs, tz, 0., tz/2)]
     for sgn in (-1, 1):
-        rects.append((tz, Hw - t/2, sgn*bs/2, z0 + (Hw - t/2)/2))
-        rects.append((bl, tz, sgn*(bs/2 + bl/2), Hw))
+        rects.append((tz, Hw, sgn*bs/2, tz + Hw/2))
+        rects.append((bl, tz, sgn*(bs/2 + bl/2), tz + Hw))
     A = sum(w*h for w, h, _, _ in rects)
     zc = sum(w*h*z for w, h, _, z in rects)/A
     Ixx = sum(w*h**3/12 + w*h*(z - zc)**2 for w, h, _, z in rects)
     Iyy = sum(h*w**3/12 + w*h*s**2 for w, h, s, _ in rects)
     return dict(bs=bs, Hw=Hw, bl=bl, tz=tz, A=A, Ixx=Ixx, Iyy=Iyy,
-                zc_from_skin_face=zc - t/2)
+                zc_from_skin_face=zc)
 
 
 def _free(s):
@@ -232,7 +240,7 @@ def build(spec, nsec=12, m_per_in=1.2, m_min=6, n=14, m_ring=6,
     nstr = data['nstr'] if stringers else 0
     if nstr and end_rotation is not None:
         raise NotImplementedError('end_rotation only without stringers')
-    sec =stringer_section(t) if nstr else None
+    sec = stringer_section() if nstr else None
     if sec is not None and lip_width is not None:
         sec = dict(sec, bl=lip_width)
     # circumferential layout: (width, kind, terms)
@@ -302,9 +310,11 @@ def build(spec, nsec=12, m_per_in=1.2, m_min=6, n=14, m_ring=6,
                                       m=m, n=n_web, stack=[0],
                                       plyt=sec['tz'], laminaprop=(E, NU),
                                       x0=x0, group='web'))
-                    # the web stands outside: its edge y = Hw on the strip
+                    # the web stands outside: its edge y = Hw on the
+                    # outer face of the laminate skin + base of the strip
                     conn.append(dict(p1=p, p2=web, func='BFycte',
-                                     ycte1=ycte1, ycte2=web.b))
+                                     ycte1=ycte1, ycte2=web.b,
+                                     face='upper'))
                     lip = _free(Shell(model=PLATE_MODEL, a=a, b=sec['bl'],
                                       m=m, n=n_lip, stack=[0],
                                       plyt=sec['tz'], laminaprop=(E, NU),

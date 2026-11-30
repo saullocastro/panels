@@ -806,7 +806,7 @@ def test_interface_input_errors_and_warnings():
         CohesiveInterface(top, bot, [], 4, 2, size)
     bad = BilinearLaw(0.969, 1.719, 80., 100., 1e5, 2., KII=1e5)
     assert bad.consistency_error() > 1e-6
-    with pytest.warns(UserWarning, match='violates Eq. \\(1\\)'):
+    with pytest.warns(UserWarning, match='violates GIc/GoI = GIIc/GoII'):
         CohesiveInterface(top, bot, [bad], 4, 2, size)
     with pytest.warns(UserWarning, match="mode_ratio='summed' with different"):
         CohesiveInterface(top, bot, laws_A() + [laws_B()[0]], 4, 2, size,

@@ -309,7 +309,11 @@ then that of ``'cylshell_tsdt_sanders'``, `\kappa^{(3)}_{xx} = -c_1
 w_{,yy})`, `\kappa^{(3)}_{xy} = -c_1 (\phi_{x,y} + \phi_{y,x} + 2
 w_{,xy})`, and the linear parts of ``'plate_tsdt_tl'`` and
 ``'cylshell_tsdt_tl'`` are those of ``'plate_tsdt_donnell'`` and
-``'cylshell_tsdt_sanders'``.
+``'cylshell_tsdt_sanders'``. The normalized normal `\mathbf{N}/|\mathbf{N}|`
+would not need this term, but it would make the strains non-polynomial
+functions of the generalized derivatives, which the Gauss-Legendre points
+of the tangent stiffness matrix, below, would no longer integrate exactly;
+`\mathbf{N}` keeps them polynomials.
 
 Rigid rotations
 ^^^^^^^^^^^^^^^

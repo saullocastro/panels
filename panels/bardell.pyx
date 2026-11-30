@@ -65,7 +65,8 @@ terms `i \ge 4` and their derivatives are even or odd in `\xi`, and are
 evaluated in `t = \xi^2`, as `q(t)` or `\xi \, q(t)`, with half the
 operations. The computed value `\hat{p}` satisfies
 `|p(\xi) - \hat{p}(\xi)| \le \gamma_{2d} \sum_k |a_k| |\xi|^k`, with
-`\gamma_{2d} = 2du/(1 - 2du)` and `u` the unit round-off [3]_: the error
+`\gamma_{2d} = d \epsilon/(1 - d \epsilon)` [3]_, `\epsilon = 2^{-52}` being
+the machine epsilon of double precision: the error
 is small relative to `\sum_k |a_k| |\xi|^k`, but not to `|p(\xi)|` when the
 coefficients, of alternating sign and growing with the degree, cancel, as
 for the terms of high degree.
@@ -78,11 +79,11 @@ and of coefficients written with fewer digits, to the same cancellation.
 Against the exact value, i.e. the rational coefficients evaluated in
 rational arithmetic at the same double-precision `\xi` and rounded at the
 end, the largest error of Horner's rule over `-1 \le \xi \le 1` is within
-`2u \sum_k |a_k|` for every term and derivative, and not larger than that
-of the sum of monomials with coefficients of 15 significant digits, or
-than `u \sum_k |a_k|`; relative to the largest absolute value of the
-term, it reaches about `7 \times 10^{-7}` for `P_{29}`, and the errors of
-the sum of monomials reach `1.6 \times 10^{-5}`.
+`2 \epsilon \sum_k |a_k|` for every term and derivative, and not larger
+than that of the sum of monomials with coefficients of 15 significant
+digits, or than `\epsilon \sum_k |a_k|`. Relative to the largest absolute
+value of the term, it reaches about `8 \times 10^{-7}` for `P_{29}`; that
+of the sum of monomials reaches `1.6 \times 10^{-5}`, for `P_{29}'`.
 
 References
 ----------

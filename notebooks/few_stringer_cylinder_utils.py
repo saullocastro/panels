@@ -13,7 +13,7 @@ Sewall and Naumann (1968, Fig. 12), modelled as a
   to the strip of skin under it with ``'SB'`` (``base='plate'``), or added
   to the laminate of that strip (``base='laminate'``);
 - the two webs, flat plates ``plate_clpt_gl`` standing normal to the base
-  (``'BFycte'``), and the two lips, flat plates ``plate_clpt_gl`` normal to
+  on its inner face (``'BFycte'`` with ``face='lower'``), and the two lips, flat plates ``plate_clpt_gl`` normal to
   the webs at their free edges (``'BFycte'``), pointing away from the
   channel.
 
@@ -73,24 +73,28 @@ def channel_midlines(t, base_width, height, lip, height_from='base_inner'):
     -------
     dict
         ``t``, ``base`` (distance between the midlines of the webs),
-        ``web`` (from the midline of the base to the midline of the lips)
-        and ``lip`` (from the midline of the web to the free edge).
+        ``web`` (from the inner face of the base, the face away from the
+        skin, to the midline of the lips) and ``lip`` (from the midline of
+        the web to the free edge).
 
     """
     total = height + (t if height_from == 'base_inner' else 0.)
-    return dict(t=t, base=base_width - t, web=total - t, lip=lip + t/2)
+    return dict(t=t, base=base_width - t, web=total - 3*t/2, lip=lip + t/2)
 
 
-def section_properties(sec, h, base='plate'):
+def section_properties(sec, h):
     r"""Section properties of the stringer as modelled
 
     The section is the union of the rectangles of the plates of the model,
     each of thickness ``t`` along its midline: the base, centred at the
-    distance `h/2 + t/2` from the middle surface of the skin, two webs and
-    two lips. With ``base='laminate'`` the base is part of the laminate of
-    the skin strip and each web starts at the middle surface of the skin, as
-    connected in the model, so that it overlaps the skin and the base over
-    `h/2 + t/2`.
+    distance `h/2 + t/2` from the middle surface of the skin, two webs from
+    the inner face of the base, `h/2 + t`, as connected in the model, and
+    two lips. The webs do not overlap the base; each lip overlaps its web
+    over `t/2` at the corner, where the web ends at the midline of the lip
+    and the lip at the midline of the web, as the plates of the model. The
+    section is the same with the base as a plate and as part of the
+    laminate of the skin strip (``base`` of :func:`build_cylinder`), whose
+    webs also start at the inner face of the base.
 
     Returns a dict with the area ``A``, the distance of the centroid from
     the middle surface of the skin ``z``, the radius of gyration about the
@@ -104,8 +108,8 @@ def section_properties(sec, h, base='plate'):
     """
     t = sec['t']
     zb = h/2 + t/2
-    zl = zb + sec['web']
-    z0w = zb if base == 'plate' else 0.
+    z0w = h/2 + t
+    zl = z0w + sec['web']
     yw = sec['base']/2
     # (area, y, z, I about own horizontal axis, I about own vertical axis)
     rects = [(sec['base']*t, 0., zb, sec['base']*t**3/12, t*sec['base']**3/12)]
@@ -164,15 +168,16 @@ def build_cylinder(R, h, L, E, nu, rho, nstiff, sec, base='plate',
 
     With ``base='plate'`` the base is a curved panel of thickness ``t``
     covering the strip, connected to it with ``'SB'`` (the lower face of the
-    strip to the upper face of the base, `z` pointing outwards), and the
-    webs start at the middle surface of the base, with the width
-    ``sec['web']``. With ``base='laminate'`` the strip has the thickness `h
-    + t` with the offset `-t/2`, its reference surface remaining the middle
-    surface of the skin, and the webs start at that surface, with the width
-    `h/2 + t/2 +` ``sec['web']``. The webs are connected with ``'BFycte'``
-    at the edges `y = 0` and `y = b` of the base (or strip), with
-    ``ycte2 = 0``: their local `y` axis points inwards (see
-    :mod:`panels.multidomain.connections.kCBFycte`). Each lip is connected
+    strip to the upper face of the base, `z` pointing outwards). With
+    ``base='laminate'`` the strip has the thickness `h + t` with the offset
+    `-t/2`, its reference surface remaining the middle surface of the skin.
+    In both cases the webs start at the inner face of the base, the lower
+    face of the base or of the strip laminate, `h/2 + t` inside the middle
+    surface of the skin, with the width ``sec['web']``: they are connected
+    with ``'BFycte'`` and ``face='lower'`` at the edges `y = 0` and `y = b`
+    of the base (or strip), with ``ycte2 = 0``: their local `y` axis points
+    inwards (see :mod:`panels.multidomain.connections.kCBFycte_face`). Each
+    lip is connected
     with ``'BFycte'`` at the free edge of its web; its local `y` axis is
     then the circumferential direction `-\theta`, so the lip of the web at
     `y = 0` is connected at its edge `y = 0` and that of the web at `y = b`
@@ -240,17 +245,16 @@ def build_cylinder(R, h, L, E, nu, rho, nstiff, sec, base='plate',
                             r=R, y0=strip.y0, group='base')
                 conns.append(dict(p1=strip, p2=pb, func='SB'))
                 others.append(pb)
-                bw = sec['web']
             else:
                 pb = strip
-                bw = h/2 + t/2 + sec['web']
+            bw = sec['web']
             for yb, ylip in ((0., 0.), (bs, sec['lip'])):
                 web = _panel('plate_clpt_gl', L, bw, t, lam, rho, mx, nw,
                              group='web')
                 lip = _panel('plate_clpt_gl', L, sec['lip'], t, lam, rho, mx,
                              nl, group='lip')
                 conns.append(dict(p1=pb, p2=web, func='BFycte', ycte1=yb,
-                                  ycte2=0.))
+                                  ycte2=0., face='lower'))
                 conns.append(dict(p1=web, p2=lip, func='BFycte', ycte1=bw,
                                   ycte2=ylip))
                 others += [web, lip]

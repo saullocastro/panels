@@ -11,9 +11,10 @@ Notes
 -----
 For a polynomial `p(\xi) = \sum_k a_k \xi^k` of degree `d`, the value
 computed by Horner's rule has an error not larger than `\gamma_{2d} \sum_k
-|a_k| |\xi|^k`, with `\gamma_{2d} = 2du/(1 - 2du)` and `u` the unit
-round-off, Higham (2002), Chapter 5 [1]_. The test checks the stricter
-`2u \sum_k |a_k|` over `-1 \le \xi \le 1`.
+|a_k| |\xi|^k`, with `\gamma_{2d} = d \epsilon/(1 - d \epsilon)`, Higham
+(2002), Chapter 5 [1]_, `\epsilon = 2^{-52}` being the machine epsilon of
+double precision, ``EPS``. The test checks the stricter `2 \epsilon \sum_k
+|a_k|` over `-1 \le \xi \le 1`.
 
 References
 ----------
@@ -79,9 +80,9 @@ def eval_exact(a, xi):
 def test_horner_against_exact_rational_arithmetic():
     r"""Errors against the exact value at 401 points of `-1 \le \xi \le 1`,
     for every term ``i`` and derivative: the compiled Horner evaluation has
-    a maximum absolute error not larger than twice the unit round-off times
-    `\sum_k |a_k|`, the scale of the round-off of any evaluation of the
-    monomial form, well within the bound `\gamma_{2n} \sum_k |a_k|` of
+    a maximum absolute error not larger than twice the machine epsilon
+    times `\sum_k |a_k|`, the scale of the round-off of any evaluation of
+    the monomial form, well within the bound `\gamma_{2d} \sum_k |a_k|` of
     Horner's rule"""
     rng = np.random.default_rng(1)
     xis = np.concatenate([np.linspace(-1, 1, 201), rng.uniform(-1, 1, 200)])

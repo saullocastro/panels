@@ -108,8 +108,10 @@ static analysis). The skin must use a model with 3 DOFs.
 
 ## Limitations
 
-- The edge of the flange follows the mid-surface of the skin; the offset
-  of the base is not considered in the position of the flange.
+- The edge of the flange follows the middle surface of the skin; the
+  offset of the base is not considered in the position of the flange. The
+  option `face='lower'` of `BladeStiff2D` ties it to the face of the base,
+  or of the skin, with the kernels of `../bladestiff2d_clt_face`.
 - The flange is a von Kármán plate: its geometric stiffness lacks
   `Nxx v,x^2` of a load in its own plane (see `plate_clpt_gl`).
 - The flange always points inwards (`w = -vf`).

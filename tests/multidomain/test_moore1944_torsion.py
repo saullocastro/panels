@@ -3,15 +3,18 @@ r"""Torsional buckling of the stiffened cylinders of Moore and Wescoat (1944)
 Closed 24S-T cylinders of mean radius `R = 15.04` in under the constant
 shear flow `N_{xy}` of a torque, hinged ends (`u = v = w = 0`, `w_{,x}`
 free), assembled from :class:`.Shell` domains with the default
-``conn_method`` of :class:`.MultiDomain`. Verified: specimen 16 of Moore
-and Wescoat (1944), without rings, with `u` free at the end `x = L`, the
-first buckling stress against Donnell's formula for hinged ends as given in
-Moore and Wescoat (1944), p. 23; specimen 17, with two rings of 1/2 x 1/2 in
-solid bars as webs of ``'annular_clpt_donnell'`` domains connected to the
-inner surface of the skin with ``'BFxcte'`` and ``face='lower'``, on a
-coarse mesh, against values of the code. The builder :func:`_cylinder` also
-adds channel stringers outside the skin (base as a second layer of the skin
-strip under it, webs and lips as flat plates connected with ``'BFycte'``).
+``conn_method`` of :class:`.MultiDomain`. Verified:
+
+- specimen 16 of Moore and Wescoat [1]_, without rings, with `u` free at
+  the end `x = L`: the first buckling stress against Donnell's formula for
+  hinged ends as given in [1]_, p. 23;
+- specimen 17, with two rings of 1/2 x 1/2 in solid bars as webs of
+  ``'annular_clpt_donnell'`` domains connected to the inner surface of the
+  skin with ``'BFxcte'`` and ``face='lower'``, on a coarse mesh: against
+  values of the code;
+- specimen 19, the same rings and 8 channel stringers outside the skin: the
+  first buckling stress against the converged value of the same model, and
+  the observed stress of [1]_, Table II, below it.
 
 Notes
 -----
@@ -41,6 +44,27 @@ The model of specimen 16 converges to 1351.8 psi with `u` free at `x =
 L`, 2.2 % above Donnell's value; the tolerance, 3 %, covers this
 difference of the two solutions and the coarser mesh of the test.
 
+The channel stringers of specimen 19 (0.032 in sheet, [1]_ Figs. 1 and
+30) are modelled by the builder :func:`_cylinder`: the base is a second
+layer of the laminate of the skin strip under it, on the outer face of the
+skin (offset `+t_z/2`, the reference surface of the strip remaining the
+middle surface of the skin), the strip spanning the middle planes of the
+webs, `b_s = 1/2 - t_z`; each web is a flat plate connected with
+``'BFycte'`` and ``face='upper'`` to the outer face of the laminate skin +
+base and going from that face to the middle plane of the lip, `H_w = 0.64
+- 3 t_z/2`, the overall depth 0.64 in of [1]_ Fig. 30 being measured from
+the face of the base on the skin to the top of the curls of the lips; each
+lip is a flat plate on the free edge of its web, of width `b_l = (A/t_z -
+b_s - 2 H_w)/2` so that the five plates have the measured area `A = 0.072`
+in^2. The reference value of specimen 19, 2579.6 psi, is that of the same
+model with the finest mesh of the notebook ``moore1944_stiffened_cylinders``
+(16 terms along the axis of the 13.5 in bays, 28 across the bays between
+the stringers), whose last refinement changes it by 0.01 %. The coarse mesh
+of the test gives a value 1.1 % higher (2608.7 psi); the tolerance, 5 %,
+covers this discretization error. The observed stress of [1]_, Table II,
+2110 psi, is 0.82 of the reference value; [1]_ attributes such differences to
+out-of-roundness and initial buckles (p. 9).
+
 References
 ----------
 .. [1] Moore, R. L., and Wescoat, C., "Torsion Tests of Stiffened Circular
@@ -62,8 +86,13 @@ D = 30.08
 R = D/2.
 RING = 0.5
 TZ = 0.032
+DEPTH = 0.64
 #: Donnell's formula against the model, specimen 16, `u` free at `x = L`
 DONNELL_RTOL = 0.03
+#: first buckling stress (psi) of specimen 19, finest mesh of the notebook
+TAU19_CONVERGED = 2579.6
+#: coarse mesh of the test against TAU19_CONVERGED, see the module ``Notes``
+RTOL19 = 0.05
 
 
 def donnell_tau(L, t):
@@ -124,13 +153,16 @@ def _cylinder(t, bays, layout, m_per_in, m_min=6, m_ring=6, u_end=0,
             row.append(p)
             y0 += b
             if kind == 'strip':
-                Hw = t/2 + 0.64 - TZ/2
+                # from the outer face of the laminate skin + base to the
+                # middle plane of the lip, see the module ``Notes``
+                Hw = DEPTH - 3*TZ/2
                 for ycte1, ycte2_lip in ((0., 0.), (p.b, lip)):
                     web = _free(Shell(model='plate_clpt_donnell', a=a, b=Hw,
                                       m=m, n=n_web, stack=[0], plyt=TZ,
                                       laminaprop=(E, NU), x0=x0))
                     conn.append(dict(p1=p, p2=web, func='BFycte',
-                                     ycte1=ycte1, ycte2=web.b))
+                                     ycte1=ycte1, ycte2=web.b,
+                                     face='upper'))
                     lp = _free(Shell(model='plate_clpt_donnell', a=a, b=lip,
                                      m=m, n=n_lip, stack=[0], plyt=TZ,
                                      laminaprop=(E, NU), x0=x0))
@@ -206,3 +238,24 @@ def test_specimen17_rings_coarse():
     assert np.isclose(tau0, 1552.19, rtol=1e-4)
     assert np.isclose(tau, 2151.90, rtol=1e-4)
     assert tau > 1.2*tau0
+
+
+@pytest.mark.slow
+def test_specimen19_rings_stringers():
+    r"""Specimen 19, ring webs and 8 channel stringers outside the skin,
+    14 terms across the bays between the stringers, 0.6 terms per inch
+    along the axis (at least 6), 4 across the strips, webs, lips and ring
+    webs: first buckling stress against the converged value of the same
+    model, within 5 %, and the observed stress of [1]_, Table II, below it,
+    see the module ``Notes``"""
+    t = 0.020
+    bs = 0.5 - TZ
+    Hw = DEPTH - 3*TZ/2
+    lip = (0.072/TZ - bs - 2*Hw)/2
+    pitch = 2*np.pi*R/8
+    layout = [(bs, 'strip', 4), (pitch - bs, 'bay', 14)]*8
+    md = _cylinder(t, [4.3125, 13.5, 13.5, 4.3125], layout, m_per_in=0.6,
+                   m_ring=4, n_web=4, n_lip=4, lip=lip)
+    tau = _tau(md, t)
+    assert abs(tau/TAU19_CONVERGED - 1) < RTOL19
+    assert 2110 < tau

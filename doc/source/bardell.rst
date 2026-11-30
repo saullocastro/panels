@@ -60,10 +60,12 @@ up to about `1.3 \times 10^6` for `P_{29}`, whose largest absolute value
 over `-1 \le \xi \le 1` is about `2 \times 10^{-4}`: any evaluation of
 these monomial forms in double precision loses digits by cancellation.
 Against the exact value, computed in rational arithmetic, the error
-relative to the largest absolute value of each term grows by a factor of
-about 2.5 per term, from one unit round-off for the first terms to about
-`7 \times 10^{-7}` for `P_{29}`, `4 \times 10^{-7}` for `P_{29}'` and
-`7 \times 10^{-8}` for `P_{29}''`.
+of Horner's rule relative to the largest absolute value of each term
+grows by a factor of about 2.5 per term, from about `\epsilon/2` for the
+first terms, `\epsilon = 2^{-52}` being the machine epsilon of double
+precision, to about `8 \times 10^{-7}` for `P_{29}`, `5 \times 10^{-7}`
+for `P_{29}'` and `8 \times 10^{-8}` for `P_{29}''` (4001 equally spaced
+points).
 
 Horner's rule against the sum of monomials
 ..........................................
@@ -77,7 +79,7 @@ power computed with ``pow()``, or by Horner's rule, `a_0 + \xi (a_1 + \xi
   against one call of ``pow()`` per monomial; the terms `i \ge 4` and their
   derivatives, even or odd in `\xi`, are evaluated in `\xi^2`, which halves
   the operations;
-- a known error bound, proportional to the unit round-off and to `\sum_k
+- a known error bound, proportional to the machine epsilon and to `\sum_k
   |a_k| |\xi|^k`, see the Notes of :mod:`panels.bardell`, whereas the sum
   of monomials adds the rounding of each power to the cancellation;
 - coefficients correctly rounded from the exact rationals of the
@@ -89,16 +91,19 @@ rational coefficients in rational arithmetic at the same double-precision
 `\xi` and rounded at the end, at 401 points of `-1 \le \xi \le 1` (201
 equally spaced and 200 random), for the 30 terms and their first and
 second derivatives. For every term and derivative the largest error of
-Horner's rule is within `2u \sum_k |a_k|`, with `u` the unit round-off,
-and it is not larger than that of the sum of monomials with ``pow()`` and
-coefficients of 15 significant digits, or than `u \sum_k |a_k|`, the scale
-of the round-off of any evaluation of the monomial form. Over all the
+Horner's rule is within `2 \epsilon \sum_k |a_k|`, and it is not larger
+than that of the sum of monomials with ``pow()`` and coefficients of 15
+significant digits, or than `\epsilon \sum_k |a_k|`, the scale of the
+round-off of any evaluation of the monomial form. Over all the
 terms, the largest error of Horner's rule is smaller than that of the sum
 of monomials, both in absolute value and relative to the largest absolute
-value of the term; the errors of the sum of monomials reach `1.6 \times
-10^{-5}`. The matrices and vectors
-computed with the two evaluations differ at round-off level, more with
-more terms, e.g. by about `10^{-15}` of the largest entry for `m = 3`,
+value of the term. The largest error of the sum of monomials relative to
+the largest absolute value of the term is `1.6 \times 10^{-5}`, for
+`P_{29}'` (an absolute error of `9 \times 10^{-8}`, the largest absolute
+value of `P_{29}'` being `5.5 \times 10^{-3}`), against `5 \times 10^{-7}`
+with Horner's rule; the largest absolute error of the sum of monomials is
+`2 \times 10^{-7}`, for `P_{28}''`, whose largest absolute value is 1. The matrices and vectors computed with the two evaluations
+differ at round-off level, more with more terms, e.g. by about `10^{-15}` of the largest entry for `m = 3`,
 `n = 4` and up to `10^{-9}` for `m = 24`, `n = 4`.
 
 

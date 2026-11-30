@@ -69,7 +69,10 @@ upper triangle is assembled) and `kCff` (flange-flange). In the kernels the
 functions `g` of the base and `s` of the flange are evaluated at `eta(ys)`
 and `eta_f = -1`, and only `f` and `r` are integrated along `x`. The
 penalty constants `kt`, `kr` are those of
-`panels.multidomain.connections.calc_kt_kr` of type `'ycte'`.
+`panels.multidomain.connections.calc_kt_kr` of type `'ycte'`. The edge of
+the flange follows the middle surface of the skin; the option
+`face='lower'` of `BladeStiff2D` ties it to the face of the base, or of the
+skin, with the kernels of `../bladestiff2d_clt_face`.
 
 The flange as a plate represents its local buckling, unlike
 `../bladestiff1d_clt_donnell`. The base as a structural element follows

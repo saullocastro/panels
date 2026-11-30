@@ -101,4 +101,7 @@ Donnell or the Sanders kinematics, see :ref:`stiffened_panels` and
 :mod:`panels.stiffener.models`. On a curved bay the two differ in the
 rotation of the normal of the skin about `x` that the flange follows,
 `w_{,y} - v/r` with Sanders' kinematics and `w_{,y}` with Donnell's; the
-base of the stiffener has the kinematics of its skin.
+base of the stiffener has the kinematics of its skin. The kernels of
+:mod:`panels.stiffener.models.bladestiff2d_clt_face` connect the flange to
+the face of the base, or of the skin, for both models, see
+:ref:`bladestiff2d_face`.

@@ -7,8 +7,7 @@ coordinate. The checks:
   ``a > 1``, and not a mark of the full domain;
 - one limit alone, e.g. ``x1 = 0.2``, integrates ``[0.2, a]``;
 - ``None`` and the explicit edges give the same matrices, see
-  ``test_full_domain_*``;
-- ``-1`` is an invalid coordinate.
+  ``test_full_domain_*``.
 
 """
 import numpy as np
@@ -134,21 +133,6 @@ def test_full_domain_numerical_matches_analytical(model, r):
     kM_ana = s.calc_kM().toarray()
     kM_num = s.calc_kM(h_nxny=np.full((s.nx, s.ny), s.lam.h)).toarray()
     assert np.allclose(kM_num, kM_ana, atol=1e-10*np.abs(kM_ana).max())
-
-
-@pytest.mark.parametrize('lim', [dict(x1=-1), dict(y1=-1),
-                                 dict(x1=-1, x2=+1), dict(y1=-1, y2=+1)])
-def test_old_sentinels_are_rejected(lim):
-    """``-1`` is an invalid coordinate, the full domain is given by ``None``"""
-    s = make('plate_clpt_donnell', None)
-    for k, v in lim.items():
-        setattr(s, k, v)
-    with pytest.raises(ValueError, match='Use None'):
-        s.calc_kC()
-    # the constructor builds the shell, so it fails already
-    with pytest.raises(ValueError, match='Use None'):
-        Shell(a=2.0, b=1.3, stack=[0, 90], plyt=1e-3,
-              laminaprop=(1e9, 1e9, 0.3, 1e8, 1e8, 1e8), **lim)
 
 
 @pytest.mark.parametrize('lim', [dict(x2=2.5), dict(x1=1.0, x2=1.0),

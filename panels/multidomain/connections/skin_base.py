@@ -47,9 +47,9 @@ from `w`, tied by `w_1 = w_2`, and tying them too would be redundant or,
 with the Sanders-Koiter kinematics, would give `(z_1 - z_2) w_{,y} = 0`, an
 over-constrained connection, see :func:`.kCsdt._sb_components`.
 
-The deprecated kernels ``fkCSB11``, ``fkCSB12`` and ``fkCSB22`` were
-hand-written blocks of the CLPT matrix with the form `u_1 + d_{sb} w_{1,x} =
-u_2` of the thesis of D'Souza [2]_, which uses the slope of ``p1`` only.
+The thesis of D'Souza [2]_ writes this connection for the CLPT as `u_1 +
+d_{sb} w_{1,x} = u_2`, with the slope of ``p1`` only; here each panel
+contributes the slope of its own face.
 The approximation functions are the Legendre-based (Bardell) functions
 [1]_.
 

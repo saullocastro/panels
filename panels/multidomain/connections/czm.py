@@ -312,18 +312,17 @@ class BilinearLaw(object):
         if self.eta < 1.:
             warnings.warn('Benzeggagh-Kenane exponent {0} < 1: the law loses '
                           'a large part of its toughness for small shear '
-                          'separations, see the notes of '
-                          'panels.multidomain.connections.czm'.format(
-                              self.eta), UserWarning, stacklevel=2)
+                          'separations'.format(self.eta), UserWarning,
+                          stacklevel=2)
         if (self.GoII == 0. and self.KII > 0. and not self.open_only
                 and not self.opening_driven):
             warnings.warn('Law without shear strength: its onset separation '
                           'is zero at B = 1, so any sliding of a closed '
                           'interface, round-off included, fails it without '
                           'dissipating energy, e.g. ahead of a crack tip. '
-                          'Prefer a small positive GIIc and tauII from '
-                          'Eq. (1), see law_with_ratio', UserWarning,
-                          stacklevel=2)
+                          'Prefer a small positive GIIc, with tauII = '
+                          'tauI*sqrt((KII/KI)*(GIIc/GIc)) as law_with_ratio '
+                          'gives', UserWarning, stacklevel=2)
 
     def __repr__(self):
         return ('BilinearLaw(GIc={0}, GIIc={1}, tauI={2}, tauII={3}, KI={4}, '
@@ -1031,9 +1030,9 @@ class CohesiveInterface(object):
         for law in self.laws:
             err = law.consistency_error()
             if err > 1e-6:
-                warnings.warn('Law {0!r} violates Eq. (1) of Turon et al. '
-                              '(2018) by {1:.1e}: its damage may decrease '
-                              'when the mode ratio changes'.format(law, err),
+                warnings.warn('Law {0!r} violates GIc/GoI = GIIc/GoII by '
+                              '{1:.1e}: its damage may decrease when the '
+                              'mode ratio changes'.format(law, err),
                               UserWarning, stacklevel=2)
         ratios = [l.KII/l.KI for l in self.laws]
         if (mode_ratio == 'summed' and ratios

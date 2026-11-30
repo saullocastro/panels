@@ -226,6 +226,21 @@ def create_coupon(kind, laminaprop, plyt, stack, b, a0, laws, L=None, c=None,
     ``dcb_bc='symmetric'``: `u = v = w = \phi_x = 0` at `x = x_{end}` on
     both arms, `w^t(0) = \lambda/2` and `w^b(0) = -\lambda/2`.
 
+    Examples
+    --------
+    A DCB of AS4/PEEK, units N and mm, with one cohesive domain per arm
+    over 10 mm from the crack tip and a far domain up to ``x_end``:
+
+    >>> from panels.multidomain.connections.czm import BilinearLaw
+    >>> from panels.multidomain.delamination import create_coupon
+    >>> law = BilinearLaw(GIc=0.969, GIIc=1.719, tauI=80., tauII=100.,
+    ...                   KI=1e5, eta=2.284)
+    >>> laminaprop = (122700., 10100., 0.25, 5500., 5500., 3700.)
+    >>> md, info = create_coupon('DCB', laminaprop, plyt=0.13, stack=[0]*12,
+    ...     b=25.4, a0=34.1, laws=[law], x_end=100., nd=1, L_coh=10.)
+    >>> print(len(md.panels), [float(x) for x in info['x']])
+    6 [0.0, 34.1, 44.1, 100.0]
+
     """
     kind = kind.upper()
     if kind not in ('DCB', 'ENF', 'MMB'):
@@ -603,6 +618,25 @@ def solve_coupon(md, info, delta_max, initialInc=0.05, maxInc=None,
     the last converged increment during the iterations and change only
     when an increment converges, such that the iterations that do not
     converge leave no damage.
+
+    Examples
+    --------
+    The DCB of the Examples of :func:`.create_coupon` opened by 1 mm in
+    four increments; the damage starts at the crack tip, which has not
+    moved yet:
+
+    >>> from panels.multidomain.connections.czm import BilinearLaw
+    >>> from panels.multidomain.delamination import create_coupon, solve_coupon
+    >>> law = BilinearLaw(GIc=0.969, GIIc=1.719, tauI=80., tauII=100.,
+    ...                   KI=1e5, eta=2.284)
+    >>> laminaprop = (122700., 10100., 0.25, 5500., 5500., 3700.)
+    >>> md, info = create_coupon('DCB', laminaprop, plyt=0.13, stack=[0]*12,
+    ...     b=25.4, a0=34.1, laws=[law], x_end=100., nd=1, L_coh=10.)
+    >>> res, an = solve_coupon(md, info, delta_max=1., initialInc=0.25)
+    >>> print(res['delta'])
+    [0.25 0.5  0.75 1.  ]
+    >>> print(round(float(res['P'][-1]), 1), float(res['a'][-1]))
+    34.4 34.1
 
     """
     from structsolve import Analysis

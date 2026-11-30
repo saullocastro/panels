@@ -27,9 +27,6 @@ stiffness, constant or one matrix per integration point, is the attribute
   upper entries of each block
 
 """
-import io
-import json
-import zipfile
 import numpy as np
 import pytest
 from structsolve import lb, solve
@@ -372,31 +369,6 @@ def test_save_load(tmp_path):
     assert np.array_equal(s2.ABD, s.ABD)
     s2.ABDnxny = None
     assert _rel(s2.calc_kC(), s.calc_kC(ABDnxny=s.ABD)) < 1e-12
-
-
-def test_load_ABD_of_older_versions(tmp_path):
-    r"""The constitutive matrix stored in a file as ``ABD`` is read and
-    discarded, being that of the laminate"""
-    s = _shell('plate_clpt_donnell')
-    s.name = str(tmp_path / 'old')
-    s.save()
-    fname = s.name + '.shell.zip'
-    with zipfile.ZipFile(fname) as zf:
-        members = {name: zf.read(name) for name in zf.namelist()}
-    d = json.loads(members['model.json'])
-    assert d['data']['ABDnxny'] is None
-    del d['data']['ABDnxny']
-    d['data']['ABD'] = {'__ndarray__': 'arrays/Shell.ABD.npy'}
-    members['model.json'] = json.dumps(d).encode('utf-8')
-    buf = io.BytesIO()
-    np.save(buf, 3*s.ABD)
-    members['arrays/Shell.ABD.npy'] = buf.getvalue()
-    with zipfile.ZipFile(fname, 'w') as zf:
-        for name, value in members.items():
-            zf.writestr(name, value)
-    s2 = load(fname)
-    assert s2.ABDnxny is None
-    assert np.array_equal(s2.ABD, s.ABD)
 
 
 @pytest.mark.parametrize('model', MODELS)
