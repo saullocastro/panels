@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>First buckling of blade-stiffened CFRP curved panels under axial compression (Abramovich and Weller 2009) &#8212; panels 0.18.4 documentation</title>
+    <title>First buckling of blade-stiffened CFRP curved panels under axial compression (Abramovich and Weller 2009) &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=465f61ae"></script>
+    <script src="../_static/documentation_options.js?v=e227e5b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -1719,7 +1719,7 @@ tests of [1, 2].</p>
 <li><p>Abramovich, H., Grunwald, A., Pevsner, P., Weller, T., et al., “Experiments on axial compression postbuckling behavior of stiffened cylindrical composite panels”, 44th AIAA/ASME/ASCE/AHS/ASC Structures, Structural Dynamics, and Materials Conference, Norfolk, Virginia, 2003, AIAA 2003-1793. <a class="reference external" href="https://doi.org/10.2514/6.2003-1793">https://doi.org/10.2514/6.2003-1793</a></p></li>
 <li><p>Castro, S. G. P., and Donadon, M. V., “Assembly of semi-analytical models to address linear buckling and vibration of stiffened composite panels with debonding defect”, Composite Structures, 160, 232-247, 2017. <a class="reference external" href="https://doi.org/10.1016/j.compstruct.2016.10.026">https://doi.org/10.1016/j.compstruct.2016.10.026</a></p></li>
 </ol>
-<p>The analyses take about 95 minutes on one core; the notebook is stored with the outputs of its last execution.</p>
+<p>The analyses take about 70 minutes on one core; the notebook is stored with the outputs of its last execution.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
@@ -1884,7 +1884,7 @@ GROUPS = {
 }
 for g, d in GROUPS.items():
     print('group %s: stringers at %s mm; blade domain %.2f mm wide'
-          % (g, ', '.join('%.1f' % y for y in d['ys']), d['hs'] - T_FOOT_CENTRE/2))
+          % (g, ', '.join('%.1f' % y for y in d['ys']), d['hs'] - T_FOOT_CENTRE))
 </pre></div>
 </div>
 </div>
@@ -1896,9 +1896,9 @@ for g, d in GROUPS.items():
 repeats [45/-45/0/0] dropped   45/-45/0/0/45/-45/0/0/45/-45/0/0 | 45/-45/0/0/45/-45/0/0 | 45/-45/0/0
 0 deg plies dropped first      45/-45/0/0/45/-45/0/0/45/-45/0/0 | 45/-45/45/-45/0/0/45/-45 | 45/-45/45/-45
 +-45 deg plies dropped first   45/-45/0/0/45/-45/0/0/45/-45/0/0 | 45/-45/0/0/0/0/0/0 | 0/0/0/0
-group A: stringers at 68.0, 204.0, 340.0, 476.0, 612.0 mm; blade domain 19.25 mm wide
-group B: stringers at 68.0, 204.0, 340.0, 476.0, 612.0 mm; blade domain 14.25 mm wide
-group C: stringers at 56.7, 170.0, 283.4, 396.7, 510.1, 623.4 mm; blade domain 19.25 mm wide
+group A: stringers at 68.0, 204.0, 340.0, 476.0, 612.0 mm; blade domain 18.50 mm wide
+group B: stringers at 68.0, 204.0, 340.0, 476.0, 612.0 mm; blade domain 13.50 mm wide
+group C: stringers at 56.7, 170.0, 283.4, 396.7, 510.1, 623.4 mm; blade domain 18.50 mm wide
 </pre></div></div>
 </div>
 </section>
@@ -1908,10 +1908,10 @@ group C: stringers at 56.7, 170.0, 283.4, 396.7, 510.1, 623.4 mm; blade domain 1
 <ul class="simple">
 <li><p>the <strong>foot</strong>: six cylindrical-shell domains (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>), one per step, each with its own laminate, bonded with <code class="docutils literal notranslate"><span class="pre">'SB'</span></code> to the inner face of the skin strip under it (the displacements of the two faces in contact are equal over the whole area [3]). The offsets of their laminates give all of them the same reference surface, the mid-surface of the central step, with the plies of every step on the inner face of the skin. The steps are not connected to each other: the bond makes
 each of them follow the skin, which is continuous. (Domains of different thickness joined with <code class="docutils literal notranslate"><span class="pre">'SSycte'</span></code> at their own mid-surfaces would also have their slope <span class="math notranslate nohighlight">\(w_{,x}\)</span> tied to zero along the steps.)</p></li>
-<li><p>the <strong>blade</strong>: a flat plate standing on the reference surface of the central foot domains at the mid-plane of the stringer and pointing inwards, connected with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code>, which makes the displacements and the rotation about the common edge continuous. The blade is loaded in its own plane, and its bending in that plane, the bending of the stringer normal to the skin, is destabilised by the axial force through the term <span class="math notranslate nohighlight">\(N_{xx} v_{,x}^2\)</span> of the Green-Lagrange strains, which the von
-Kármán strains do not have: the blade is a <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> plate.</p></li>
+<li><p>the <strong>blade</strong>: a flat plate standing on the inner face of the central foot domains at the mid-plane of the stringer and pointing inwards, connected with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> and <code class="docutils literal notranslate"><span class="pre">face='lower'</span></code>, which makes the displacements of that face and the rotation about the common edge continuous. The blade is loaded in its own plane, and its bending in that plane, the bending of the stringer normal to the skin, is destabilised by the axial force through the term <span class="math notranslate nohighlight">\(N_{xx} v_{,x}^2\)</span> of the Green-Lagrange
+strains, which the von Kármán strains do not have: the blade is a <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> plate.</p></li>
 </ul>
-<p>The blade domain is <span class="math notranslate nohighlight">\(h_s - 0.75\)</span> mm wide (printed above); the 2 mm fillets are not modelled. All connections are imposed exactly with the null-space method of <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> (<code class="docutils literal notranslate"><span class="pre">conn_method='null-space'</span></code>).</p>
+<p>The blade domain is <span class="math notranslate nohighlight">\(h_s - 1.5\)</span> mm wide (printed above), from the inner face of the central step of the foot, 1.5 mm thick, to the tip, <span class="math notranslate nohighlight">\(h_s\)</span> being measured from the inner face of the skin; the 2 mm fillets are not modelled. All connections are imposed exactly with the null-space method of <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> (<code class="docutils literal notranslate"><span class="pre">conn_method='null-space'</span></code>).</p>
 <p>The bfsccylinder implementation of this case makes the same modelling choice, with finite elements: the foot is made of cylindrical-shell elements on the nodes of the skin, with an offset laminate, and the blade of flat plate elements; its blade is tied to the mid-surface of the skin, the only reference surface of the elements there. That variant is computed in Section 7.</p>
 <p><strong>Boundary conditions.</strong> The loaded edges are held in the end loading pieces: at <span class="math notranslate nohighlight">\(x = 0\)</span> all domains have <span class="math notranslate nohighlight">\(u = v = w = w_{,x} = 0\)</span>; at <span class="math notranslate nohighlight">\(x = L\)</span> they have <span class="math notranslate nohighlight">\(v = w = w_{,x} = 0\)</span>, and the skin and the blades the uniform end-shortening <span class="math notranslate nohighlight">\(u = -\delta\)</span>, imposed exactly (<code class="docutils literal notranslate"><span class="pre">pd_method='null-space'</span></code>), the feet following the skin through <code class="docutils literal notranslate"><span class="pre">'SB'</span></code>. The unloaded edges <span class="math notranslate nohighlight">\(y = 0\)</span> and <span class="math notranslate nohighlight">\(y = 680\)</span> mm have <span class="math notranslate nohighlight">\(w = 0\)</span>.</p>
 <div class="nbinput docutils container">
@@ -1919,9 +1919,14 @@ Kármán strains do not have: the blade is a <code class="docutils literal notra
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def build(group, m, n_bay, n_strip=4, n_blade=6, feet=FEET, L=L_FREE,
-          unloaded='ss', foot_reference='foot', blade_model='plate_clpt_gl'):
+          unloaded='ss', foot_reference='foot', blade_model='plate_clpt_gl',
+          blade_root='face'):
     d = GROUPS[group]
-    if feet and foot_reference == 'foot':
+    if blade_root == 'face':
+        # blade root on the inner face of the central step of the foot (of
+        # the skin without feet); h_s is measured from the inner face of the skin
+        width = d['hs'] - (len(feet[0][1])*PLYT if feet else 0.)
+    elif feet and foot_reference == 'foot':
         # blade root on the mid-surface of the central step of the foot
         width = d['hs'] - len(feet[0][1])*PLYT/2
     else:
@@ -1931,7 +1936,7 @@ Kármán strains do not have: the blade is a <code class="docutils literal notra
                           PLYT, LAMINAPROP, m=m, n_bay=n_bay, n_strip=n_strip,
                           n_blade=n_blade, unloaded=unloaded,
                           foot_reference=foot_reference,
-                          blade_model=blade_model)
+                          blade_model=blade_model, blade_root=blade_root)
 
 
 def solve(group, m, n_bay, num_eigvalues=4, **kwargs):
@@ -2011,32 +2016,32 @@ for g in GROUPS:
 group A (PSC1, PSC2, PSC4)
                     m  n (widest bay)  Ritz constants  first buckling (kN)             change %  stiffness (kN/mm)    s
 ---------------------  --------------  --------------  -------------------  -------------------  -----------------  ---
-                   12               8           11160               116.52                                   136.9    7
-                   16              10           15360               101.20               -13.15              136.8   18
-                   20              12           19800                97.11                -4.04              136.8   49
-                   24              12           23760                96.84                -0.28              136.8  128
-                   28              14           28560                96.84                -0.00              136.8  190
-24 (feet 6, blades 8)              12           33120                96.84  -0.002 vs same m, n              136.8  530
+                   12               8           11160               115.25                                   135.4    7
+                   16              10           15360               100.11               -13.14              135.4   16
+                   20              12           19800                96.07                -4.03              135.3   47
+                   24              12           23760                95.80                -0.28              135.3  116
+                   28              14           28560                95.80                -0.00              135.3  175
+24 (feet 6, blades 8)              12           33120                95.80  -0.002 vs same m, n              135.3  455
 
 group B (PSC3, PSC5, PSC6)
                     m  n (widest bay)  Ritz constants  first buckling (kN)             change %  stiffness (kN/mm)    s
 ---------------------  --------------  --------------  -------------------  -------------------  -----------------  ---
-                   12               8           11160               108.60                                   127.1    8
-                   16              10           15360                94.37               -13.11              127.1   18
-                   20              12           19800                90.56                -4.03              127.1   50
-                   24              12           23760                90.32                -0.28              127.1  127
-                   28              14           28560                90.31                -0.00              127.1  196
-24 (feet 6, blades 8)              12           33120                90.31  -0.002 vs same m, n              127.1  553
+                   12               8           11160               107.34                                   125.7    6
+                   16              10           15360                93.27               -13.10              125.6   15
+                   20              12           19800                89.52                -4.03              125.6   41
+                   24              12           23760                89.27                -0.27              125.6  119
+                   28              14           28560                89.27                -0.00              125.6  178
+24 (feet 6, blades 8)              12           33120                89.27  -0.002 vs same m, n              125.6  401
 
 group C (PSC7, PSC8, PSC9)
                     m  n (widest bay)  Ritz constants  first buckling (kN)             change %  stiffness (kN/mm)    s
 ---------------------  --------------  --------------  -------------------  -------------------  -----------------  ---
-                   12               8           13392               170.73                                   152.4    9
-                   16              10           18432               152.60               -10.62              152.3   21
-                   20              12           23760               147.48                -3.35              152.3   67
-                   24              12           28512               146.25                -0.84              152.2  146
-                   28              14           34272               146.23                -0.01              152.2  269
-24 (feet 6, blades 8)              12           39744               146.24  -0.008 vs same m, n              152.2  679
+                   12               8           13392               168.39                                   150.6    7
+                   16              10           18432               150.81               -10.44              150.5   16
+                   20              12           23760               145.77                -3.34              150.5   51
+                   24              12           28512               144.56                -0.83              150.5  114
+                   28              14           34272               144.55                -0.01              150.5  225
+24 (feet 6, blades 8)              12           39744               144.55  -0.008 vs same m, n              150.5  532
 </pre></div></div>
 </div>
 </section>
@@ -2069,18 +2074,18 @@ print_table(rows, ['group', 'panels', 'panels (kN)', 'MSC/NASTRAN [2] (kN)',
 m = 28, n = 14
 group            panels  panels (kN)  MSC/NASTRAN [2] (kN)  difference %   test (kN)  difference %
 -----  ----------------  -----------  --------------------  ------------  ----------  ------------
-    A  PSC1, PSC2, PSC4         96.8                    92          +5.3
-                                                                          PSC1 131.0         -26.1
-                                                                          PSC2 150.0         -35.4
-                                                                          PSC4 158.5         -38.9
-    B  PSC3, PSC5, PSC6         90.3                    89          +1.5
-                                                                          PSC3 136.0         -33.6
-                                                                          PSC5 113.0         -20.1
-                                                                          PSC6 126.0         -28.3
-    C  PSC7, PSC8, PSC9        146.2                   139          +5.2
-                                                                          PSC7 228.5         -36.0
-                                                                          PSC8 240.0         -39.1
-                                                                          PSC9 244.0         -40.1
+    A  PSC1, PSC2, PSC4         95.8                    92          +4.1
+                                                                          PSC1 131.0         -26.9
+                                                                          PSC2 150.0         -36.1
+                                                                          PSC4 158.5         -39.6
+    B  PSC3, PSC5, PSC6         89.3                    89          +0.3
+                                                                          PSC3 136.0         -34.4
+                                                                          PSC5 113.0         -21.0
+                                                                          PSC6 126.0         -29.2
+    C  PSC7, PSC8, PSC9        144.5                   139          +4.0
+                                                                          PSC7 228.5         -36.7
+                                                                          PSC8 240.0         -39.8
+                                                                          PSC9 244.0         -40.8
 </pre></div></div>
 </div>
 </section>
@@ -2150,24 +2155,25 @@ print_table(rows, ['group', 'ply drops', 'first buckling (kN)', 'change %',
 m = 28, n = 14
 group                     ply drops  first buckling (kN)  change %  MSC/NASTRAN [2] (kN)  difference %
 -----  ----------------------------  -------------------  --------  --------------------  ------------
-    A  repeats [45/-45/0/0] dropped                 96.8      +0.0                    92          +5.3
-    A     0 deg plies dropped first                 91.9      -5.1                    92          -0.1
-    A  +-45 deg plies dropped first                 96.9      +0.1                    92          +5.4
-    B  repeats [45/-45/0/0] dropped                 90.3      +0.0                    89          +1.5
-    B     0 deg plies dropped first                 85.3      -5.6                    89          -4.2
-    B  +-45 deg plies dropped first                 90.9      +0.6                    89          +2.1
-    C  repeats [45/-45/0/0] dropped                146.2      +0.0                   139          +5.2
-    C     0 deg plies dropped first                140.4      -4.0                   139          +1.0
-    C  +-45 deg plies dropped first                139.8      -4.4                   139          +0.6
+    A  repeats [45/-45/0/0] dropped                 95.8      +0.0                    92          +4.1
+    A     0 deg plies dropped first                 90.9      -5.2                    92          -1.2
+    A  +-45 deg plies dropped first                 96.0      +0.2                    92          +4.3
+    B  repeats [45/-45/0/0] dropped                 89.3      +0.0                    89          +0.3
+    B     0 deg plies dropped first                 84.2      -5.7                    89          -5.4
+    B  +-45 deg plies dropped first                 89.9      +0.7                    89          +1.0
+    C  repeats [45/-45/0/0] dropped                144.5      +0.0                   139          +4.0
+    C     0 deg plies dropped first                138.6      -4.1                   139          -0.3
+    C  +-45 deg plies dropped first                138.3      -4.3                   139          -0.5
 </pre></div></div>
 </div>
 <p><strong>Other data and modelling choices.</strong> With the mesh <span class="math notranslate nohighlight">\(m = 24\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span> of Section 4, for group A:</p>
 <ul class="simple">
 <li><p>the unloaded edges clamped (<span class="math notranslate nohighlight">\(w = w_{,y} = 0\)</span>) instead of <span class="math notranslate nohighlight">\(w = 0\)</span>;</p></li>
 <li><p>the length 680 mm, the “nominal test length” of [1] (p. 1189), instead of the 660 mm between the end loading pieces of the drawing of [2];</p></li>
-<li><p>the foot with the mid-surface of the skin as reference surface and the blade standing on it, as in the bfsccylinder implementation of this case: the blade domain is then <span class="math notranslate nohighlight">\(h_s + 0.5\)</span> mm wide and overlaps the skin and the foot;</p></li>
+<li><p>the foot with the mid-surface of the skin as reference surface, the blade on the inner face of the foot as in the model;</p></li>
+<li><p>the foot with the mid-surface of the skin as reference surface and the blade standing on that surface, as in the bfsccylinder implementation of this case: the blade domain is then <span class="math notranslate nohighlight">\(h_s + 0.5\)</span> mm wide and overlaps the skin and the foot;</p></li>
 <li><p>the blades as <code class="docutils literal notranslate"><span class="pre">plate_clpt_donnell</span></code> plates, with the von Kármán strains, instead of <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code>;</p></li>
-<li><p>the feet removed, the blades standing on the skin (the blade domain is then measured from the mid-surface of the skin, and the widest bay, 136 mm, has <span class="math notranslate nohighlight">\(n = 24\)</span>), which shows how much the feet stiffen the skin.</p></li>
+<li><p>the feet removed, the blades standing on the inner face of the skin (the blade domain is then <span class="math notranslate nohighlight">\(h_s\)</span> wide, and the widest bay, 136 mm, has <span class="math notranslate nohighlight">\(n = 24\)</span>), which shows how much the feet stiffen the skin.</p></li>
 </ul>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
@@ -2178,7 +2184,9 @@ base = conv[('A', M_S, N_S)]['crit']
 # without feet the widest bay is 136 mm instead of 76 mm: more terms across it
 cases = [('unloaded edges clamped', N_S, dict(unloaded='clamped')),
          ('length 680 mm', N_S, dict(L=680.)),
-         ('foot and blade on the skin mid-surface', N_S, dict(foot_reference='skin')),
+         ('foot referred to the skin mid-surface', N_S, dict(foot_reference='skin')),
+         ('foot and blade on the skin mid-surface', N_S, dict(foot_reference='skin',
+                                                             blade_root='reference')),
          ('blades plate_clpt_donnell', N_S, dict(blade_model='plate_clpt_donnell')),
          ('no feet', 24, dict(feet=[]))]
 rows = [['model of Sections 2 to 5', '%.1f' % base, '']]
@@ -2196,26 +2204,28 @@ print_table(rows, ['group A, m = %d, n = %d' % (M_S, N_S), 'first buckling (kN)'
 <div class="highlight"><pre>
                group A, m = 24, n = 12  first buckling (kN)  change %
 --------------------------------------  -------------------  --------
-              model of Sections 2 to 5                 96.8
-                unloaded edges clamped                 96.8      +0.0
-                         length 680 mm                 96.9      +0.1
-foot and blade on the skin mid-surface                 98.6      +1.8
-             blades plate_clpt_donnell                 96.8      +0.0
-                               no feet                 49.8     -48.6
+              model of Sections 2 to 5                 95.8
+                unloaded edges clamped                 95.8      +0.0
+                         length 680 mm                 95.9      +0.1
+ foot referred to the skin mid-surface                 95.8      +0.0
+foot and blade on the skin mid-surface                 98.6      +2.9
+             blades plate_clpt_donnell                 95.8      +0.0
+                               no feet                 49.3     -48.5
 </pre></div></div>
 </div>
 </section>
 <section id="8.-Discussion">
 <h2>8. Discussion<a class="headerlink" href="#8.-Discussion" title="Link to this heading">#</a></h2>
 <p><strong>Convergence.</strong> The first buckling load of the three groups changes by less than 0.02 % from <span class="math notranslate nohighlight">\(m = 24\)</span> to <span class="math notranslate nohighlight">\(m = 28\)</span>, and by 0.01 % or less with more terms across the feet and the blades (Section 4). The null-space elimination of the constraints removes redundant ones (the supports of the feet at the loaded ends repeat those of the skin, to which the feet are bonded) without a warning, and the loads of all meshes follow the same convergence.</p>
-<p><strong>Finite element model of [2].</strong> The loads of the model agree with the MSC/NASTRAN first buckling loads of [2] within +1.5 % (group B) to +5.3 % (group A). Both are linear analyses of the perfect panels with the nominal data; [2] does not describe its mesh, its boundary conditions or its model of the feet. Both models give the same trends: the 15 mm blades lower the load, by 3 % in [2] and 7 % here, and the sixth blade raises it, by 51 % in [2] and 51 % here.</p>
-<p><strong>The other implementation.</strong> The bfsccylinder implementation of this case (<code class="docutils literal notranslate"><span class="pre">abramovich2003_stiffened_panels</span></code>) gives 98.9, 92.4 and 150.0 kN for groups A, B and C, 2.1 % to 2.5 % above the loads here. Its blade stands on the mid-surface of the skin; with that choice (Section 7, group A) this model gives 98.6 kN, 0.3 % below it. The two implementations agree.</p>
-<p><strong>Ply drops of the feet.</strong> Which plies end at the steps of the feet is not given in [1] or [2], and the three schemes of Section 7 change the load by up to 5.6 %: 91.9 to 96.9 kN for group A, 85.3 to 90.9 kN for group B and 139.8 to 146.2 kN for group C, that is -0.1 % to +5.4 %, -4.2 % to +2.1 % and +0.6 % to +5.2 % against MSC/NASTRAN. This range is the uncertainty of the model due to the unknown ply drops; the data of the papers do not select one of the schemes, and all of them agree with [2]
+<p><strong>Finite element model of [2].</strong> The loads of the model agree with the MSC/NASTRAN first buckling loads of [2] within +0.3 % (group B) to +4.1 % (group A). Both are linear analyses of the perfect panels with the nominal data; [2] does not describe its mesh, its boundary conditions or its model of the feet. Both models give the same trends: the 15 mm blades lower the load, by 3 % in [2] and 7 % here, and the sixth blade raises it, by 51 % in [2] and 51 % here.</p>
+<p><strong>The other implementation.</strong> The bfsccylinder implementation of this case (<code class="docutils literal notranslate"><span class="pre">abramovich2003_stiffened_panels</span></code>) gives 98.9, 92.4 and 150.0 kN for groups A, B and C, 3.2 % to 3.8 % above the loads here. Its blade stands on the mid-surface of the skin; with that choice (Section 7, group A) this model gives 98.6 kN, 0.3 % below it. The two implementations agree, and their difference comes from where the blade stands: on the inner face of the foot, the geometry of the source, the load of group A is
+2.9 % below that choice.</p>
+<p><strong>Ply drops of the feet.</strong> Which plies end at the steps of the feet is not given in [1] or [2], and the three schemes of Section 7 change the load by up to 5.7 %: 90.9 to 96.0 kN for group A, 84.2 to 89.9 kN for group B and 138.3 to 144.5 kN for group C, that is -1.2 % to +4.3 %, -5.4 % to +1.0 % and -0.5 % to +4.0 % against MSC/NASTRAN. This range is the uncertainty of the model due to the unknown ply drops; the data of the papers do not select one of the schemes, and all of them agree with [2]
 within the scatter of the comparison. Dropping the 0° plies first gives the lowest loads of groups A and B, and dropping the ±45° plies first the lowest of group C, so the stiffness that matters depends on the mode.</p>
-<p><strong>Tests.</strong> Both linear analyses are well below the first buckling loads measured on the panels, this model by 20 % to 40 %, as [2] notes for its own predictions (“the predicted local buckling loads under-estimated the test results”, p. 2), and the three nominally identical panels of each group differ by up to 21 % (group A: 131.0 to 158.5 kN). The test value is the load at which the first buckle is seen with the Moiré technique or in the strain gauges ([1], p. 1189; [2], p. 2), which is not the
+<p><strong>Tests.</strong> Both linear analyses are well below the first buckling loads measured on the panels, this model by 21 % to 41 %, as [2] notes for its own predictions (“the predicted local buckling loads under-estimated the test results”, p. 2), and the three nominally identical panels of each group differ by up to 21 % (group A: 131.0 to 158.5 kN). The test value is the load at which the first buckle is seen with the Moiré technique or in the strain gauges ([1], p. 1189; [2], p. 2), which is not the
 bifurcation load of a perfect panel; neither [1] nor [2] explains the difference, and the model does not either.</p>
-<p><strong>Mode shapes and sensitivity.</strong> The first mode is a buckling of the skin in the bays between the feet (Section 6). Accordingly, the support of the unloaded edges and the length, 660 or 680 mm, change the load by 0.1 % or less, and so does the model of the blades: with the von Kármán strains of <code class="docutils literal notranslate"><span class="pre">plate_clpt_donnell</span></code> instead of the Green-Lagrange strains the load is the same, since the blades do not bend in their plane in this mode. The feet, on the contrary, decide the load: without them the
-bays are 136 mm wide instead of 76 mm and the load drops by 49 %, which is why their ply drops matter.</p>
+<p><strong>Mode shapes and sensitivity.</strong> The first mode is a buckling of the skin in the bays between the feet (Section 6). Accordingly, the support of the unloaded edges and the length, 660 or 680 mm, change the load by 0.1 % or less, and so do the reference surface of the feet, the mid-surface of the central step or of the skin, with the blade on the inner face of the foot in both, and the model of the blades: with the von Kármán strains of <code class="docutils literal notranslate"><span class="pre">plate_clpt_donnell</span></code> instead of the Green-Lagrange strains
+the load is the same, since the blades do not bend in their plane in this mode. The feet, on the contrary, decide the load: without them the bays are 136 mm wide instead of 76 mm and the load drops by 48.5 %, which is why their ply drops matter.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
@@ -2229,7 +2239,7 @@ bays are 136 mm wide instead of 76 mm and the load drops by 49 %, which is why t
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-total run time: 80 min
+total run time: 68 min
 </pre></div></div>
 </div>
 </section>

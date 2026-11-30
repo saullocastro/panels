@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Bardell’s hierarchical functions &#8212; panels 0.18.4 documentation</title>
+    <title>Bardell’s hierarchical functions &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=465f61ae"></script>
+    <script src="_static/documentation_options.js?v=e227e5b7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -52,7 +52,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -120,7 +120,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -1797,10 +1797,12 @@ up to about <span class="math notranslate nohighlight">\(1.3 \times 10^6\)</span
 over <span class="math notranslate nohighlight">\(-1 \le \xi \le 1\)</span> is about <span class="math notranslate nohighlight">\(2 \times 10^{-4}\)</span>: any evaluation of
 these monomial forms in double precision loses digits by cancellation.
 Against the exact value, computed in rational arithmetic, the error
-relative to the largest absolute value of each term grows by a factor of
-about 2.5 per term, from one unit round-off for the first terms to about
-<span class="math notranslate nohighlight">\(7 \times 10^{-7}\)</span> for <span class="math notranslate nohighlight">\(P_{29}\)</span>, <span class="math notranslate nohighlight">\(4 \times 10^{-7}\)</span> for <span class="math notranslate nohighlight">\(P_{29}'\)</span> and
-<span class="math notranslate nohighlight">\(7 \times 10^{-8}\)</span> for <span class="math notranslate nohighlight">\(P_{29}''\)</span>.</p>
+of Horner’s rule relative to the largest absolute value of each term
+grows by a factor of about 2.5 per term, from about <span class="math notranslate nohighlight">\(\epsilon/2\)</span> for the
+first terms, <span class="math notranslate nohighlight">\(\epsilon = 2^{-52}\)</span> being the machine epsilon of double
+precision, to about <span class="math notranslate nohighlight">\(8 \times 10^{-7}\)</span> for <span class="math notranslate nohighlight">\(P_{29}\)</span>, <span class="math notranslate nohighlight">\(5 \times 10^{-7}\)</span>
+for <span class="math notranslate nohighlight">\(P_{29}'\)</span> and <span class="math notranslate nohighlight">\(8 \times 10^{-8}\)</span> for <span class="math notranslate nohighlight">\(P_{29}''\)</span> (4001 equally spaced
+points).</p>
 <section id="horner-s-rule-against-the-sum-of-monomials">
 <h3>Horner’s rule against the sum of monomials<a class="headerlink" href="#horner-s-rule-against-the-sum-of-monomials" title="Link to this heading">#</a></h3>
 <p>A polynomial <span class="math notranslate nohighlight">\(p(\xi) = \sum_k a_k \xi^k\)</span> of degree <span class="math notranslate nohighlight">\(d\)</span> can be evaluated in
@@ -1812,7 +1814,7 @@ power computed with <code class="docutils literal notranslate"><span class="pre"
 against one call of <code class="docutils literal notranslate"><span class="pre">pow()</span></code> per monomial; the terms <span class="math notranslate nohighlight">\(i \ge 4\)</span> and their
 derivatives, even or odd in <span class="math notranslate nohighlight">\(\xi\)</span>, are evaluated in <span class="math notranslate nohighlight">\(\xi^2\)</span>, which halves
 the operations;</p></li>
-<li><p>a known error bound, proportional to the unit round-off and to <span class="math notranslate nohighlight">\(\sum_k
+<li><p>a known error bound, proportional to the machine epsilon and to <span class="math notranslate nohighlight">\(\sum_k
 |a_k| |\xi|^k\)</span>, see the Notes of <code class="xref py py-mod docutils literal notranslate"><span class="pre">panels.bardell</span></code>, whereas the sum
 of monomials adds the rounding of each power to the cancellation;</p></li>
 <li><p>coefficients correctly rounded from the exact rationals of the
@@ -1824,16 +1826,19 @@ rational coefficients in rational arithmetic at the same double-precision
 <span class="math notranslate nohighlight">\(\xi\)</span> and rounded at the end, at 401 points of <span class="math notranslate nohighlight">\(-1 \le \xi \le 1\)</span> (201
 equally spaced and 200 random), for the 30 terms and their first and
 second derivatives. For every term and derivative the largest error of
-Horner’s rule is within <span class="math notranslate nohighlight">\(2u \sum_k |a_k|\)</span>, with <span class="math notranslate nohighlight">\(u\)</span> the unit round-off,
-and it is not larger than that of the sum of monomials with <code class="docutils literal notranslate"><span class="pre">pow()</span></code> and
-coefficients of 15 significant digits, or than <span class="math notranslate nohighlight">\(u \sum_k |a_k|\)</span>, the scale
-of the round-off of any evaluation of the monomial form. Over all the
+Horner’s rule is within <span class="math notranslate nohighlight">\(2 \epsilon \sum_k |a_k|\)</span>, and it is not larger
+than that of the sum of monomials with <code class="docutils literal notranslate"><span class="pre">pow()</span></code> and coefficients of 15
+significant digits, or than <span class="math notranslate nohighlight">\(\epsilon \sum_k |a_k|\)</span>, the scale of the
+round-off of any evaluation of the monomial form. Over all the
 terms, the largest error of Horner’s rule is smaller than that of the sum
 of monomials, both in absolute value and relative to the largest absolute
-value of the term; the errors of the sum of monomials reach <span class="math notranslate nohighlight">\(1.6 \times
-10^{-5}\)</span>. The matrices and vectors
-computed with the two evaluations differ at round-off level, more with
-more terms, e.g. by about <span class="math notranslate nohighlight">\(10^{-15}\)</span> of the largest entry for <span class="math notranslate nohighlight">\(m = 3\)</span>,
+value of the term. The largest error of the sum of monomials relative to
+the largest absolute value of the term is <span class="math notranslate nohighlight">\(1.6 \times 10^{-5}\)</span>, for
+<span class="math notranslate nohighlight">\(P_{29}'\)</span> (an absolute error of <span class="math notranslate nohighlight">\(9 \times 10^{-8}\)</span>, the largest absolute
+value of <span class="math notranslate nohighlight">\(P_{29}'\)</span> being <span class="math notranslate nohighlight">\(5.5 \times 10^{-3}\)</span>), against <span class="math notranslate nohighlight">\(5 \times 10^{-7}\)</span>
+with Horner’s rule; the largest absolute error of the sum of monomials is
+<span class="math notranslate nohighlight">\(2 \times 10^{-7}\)</span>, for <span class="math notranslate nohighlight">\(P_{28}''\)</span>, whose largest absolute value is 1. The matrices and vectors computed with the two evaluations
+differ at round-off level, more with more terms, e.g. by about <span class="math notranslate nohighlight">\(10^{-15}\)</span> of the largest entry for <span class="math notranslate nohighlight">\(m = 3\)</span>,
 <span class="math notranslate nohighlight">\(n = 4\)</span> and up to <span class="math notranslate nohighlight">\(10^{-9}\)</span> for <span class="math notranslate nohighlight">\(m = 24\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>.</p>
 </section>
 </section>

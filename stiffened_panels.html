@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Stiffened panels &#8212; panels 0.18.4 documentation</title>
+    <title>Stiffened panels &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=465f61ae"></script>
+    <script src="_static/documentation_options.js?v=e227e5b7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -52,7 +52,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -120,7 +120,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -1760,7 +1760,10 @@ normal to the skin following <span class="math notranslate nohighlight">\(w\)</s
 flange following <span class="math notranslate nohighlight">\(v\)</span>, i.e. the rib that supports the skin also holds the
 blade over its height; a stiffener that the rib does not hold, e.g.
 ending at the bay or running through a mouse hole of the rib, gets free
-end conditions of the flange where the rib does not hold it.</p></li>
+end conditions of the flange where the rib does not hold it. The edge
+of the flange is connected to the middle surface of the skin, or, with
+<code class="docutils literal notranslate"><span class="pre">face='lower'</span></code>, to the face of the base or of the skin, see
+<a class="reference internal" href="#bladestiff2d-face"><span class="std std-ref">Flange at the face of the base</span></a>.</p></li>
 </ul>
 <p>The matrices <code class="xref py py-meth docutils literal notranslate"><span class="pre">StiffPanelBay.calc_kC()</span></code>,
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">StiffPanelBay.calc_kG()</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">StiffPanelBay.calc_kM()</span></code>,
@@ -1772,6 +1775,49 @@ displacements of the skin and of the stiffeners are calculated with
 and plotted with <code class="xref py py-meth docutils literal notranslate"><span class="pre">StiffPanelBay.plot_skin()</span></code> and
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">StiffPanelBay.plot_stiffener()</span></code>. The flutter of the bay with the
 piston theory is described in <a class="reference internal" href="aeroelasticity.html#aeroelasticity"><span class="std std-ref">Panel flutter with the piston theory</span></a>.</p>
+<section id="flange-at-the-face-of-the-base">
+<span id="bladestiff2d-face"></span><h3>Flange at the face of the base<a class="headerlink" href="#flange-at-the-face-of-the-base" title="Link to this heading">#</a></h3>
+<p>The flange of a <code class="xref py py-class docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> lies on the side of negative <span class="math notranslate nohighlight">\(z\)</span> of
+the skin, inside a cylinder, below the base when there is one. By default,
+<code class="docutils literal notranslate"><span class="pre">face=None</span></code>, its edge is connected to the middle surface of the skin at
+<span class="math notranslate nohighlight">\(y = y_s\)</span>, and its height <code class="docutils literal notranslate"><span class="pre">bf</span></code> is measured from that surface: the flange
+overlaps the skin over <span class="math notranslate nohighlight">\(h/2\)</span> and the base over its thickness <span class="math notranslate nohighlight">\(h_b\)</span>. With
+<code class="docutils literal notranslate"><span class="pre">face='lower'</span></code> (<code class="xref py py-meth docutils literal notranslate"><span class="pre">StiffPanelBay.add_bladestiff2d()</span></code>) the edge is
+connected to the face of the base on the side of the flange, <span class="math notranslate nohighlight">\(z_f = -(h/2
++ h_b)\)</span>, or to the lower face of the skin without base, <span class="math notranslate nohighlight">\(z_f = -h/2\)</span>, and
+<code class="docutils literal notranslate"><span class="pre">bf</span></code> is the height from that face, as a blade whose height is given from
+the surface of the skin or of its base. The option follows the key
+<code class="docutils literal notranslate"><span class="pre">'face'</span></code> of the connection <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">MultiDomain</span></code>, see
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">panels.multidomain.connections.kCBFycte_face</span></code>.</p>
+<p>The points of the face follow the Kirchhoff-Love kinematics of the skin,
+whose Ritz constants the base shares,</p>
+<div class="math notranslate nohighlight">
+\[u(z_f) = u - z_f w_{,x}, \qquad v(z_f) = \left(1 + \frac{z_f}{r}\right)
+v - z_f w_{,y}, \qquad -\phi_y = w_{,y} - \frac{v}{r}\]</div>
+<p>and the penalty energy of the connection is</p>
+<div class="math notranslate nohighlight">
+\[U = \frac{1}{2} \int_0^a k_t \left[ (u(z_f) - u_f)^2 + (v(z_f) - w_f)^2
+    + (w + v_f)^2 \right] + k_r \left( w_{,y} - \frac{v}{r} - w_{f,y}
+    \right)^2 dx\]</div>
+<p>with the penalty constants of <code class="xref py py-func docutils literal notranslate"><span class="pre">calc_kt_kr()</span></code> of type <code class="docutils literal notranslate"><span class="pre">'ycte'</span></code>. On
+a curved bay the terms <span class="math notranslate nohighlight">\(z_f v/r\)</span> and <span class="math notranslate nohighlight">\(v/r\)</span> are those of the Sanders-Koiter
+kinematics, with both stiffener models by default
+(<code class="docutils literal notranslate"><span class="pre">kinematics='sanders'</span></code>): a rigid rotation <span class="math notranslate nohighlight">\(\alpha\)</span> of the cylinder about
+its axis moves the face by <span class="math notranslate nohighlight">\((r + z_f) \alpha\)</span>, the root of the flange,
+rotating with the cylinder, by the same amount, and the connection stores
+no energy. With <code class="docutils literal notranslate"><span class="pre">kinematics='model'</span></code> the model
+<code class="docutils literal notranslate"><span class="pre">'bladestiff2d_clt_donnell'</span></code> drops both terms, as its connection at the
+middle surface does: the rigid rotation then leaves the residuals <span class="math notranslate nohighlight">\(-z_f
+\alpha\)</span> of <span class="math notranslate nohighlight">\(v(z_f) = w_f\)</span> and <span class="math notranslate nohighlight">\(\alpha\)</span> of the rotation, and a
+<code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> is issued. On a flat bay <span class="math notranslate nohighlight">\(1/r = 0\)</span>. The kernels are those
+of <code class="xref py py-mod docutils literal notranslate"><span class="pre">panels.stiffener.models.bladestiff2d_clt_face</span></code>, derived in
+<code class="docutils literal notranslate"><span class="pre">theory/multidomain_panels/bladestiff2d_clt_face</span></code>; the block of the
+flange does not depend on the face.</p>
+<p>On a bay without base the connection at the face equals that of a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">MultiDomain</span></code> model of the same skin and flange with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code>
+and <code class="docutils literal notranslate"><span class="pre">face='lower'</span></code>: with the penalty method the two give the same
+stiffness matrix to round-off.</p>
+</section>
 </section>
 </section>
 
@@ -1822,7 +1868,10 @@ piston theory is described in <a class="reference internal" href="aeroelasticity
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stiffened-panel-bay">Stiffened panel bay</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stiffened-panel-bay">Stiffened panel bay</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flange-at-the-face-of-the-base">Flange at the face of the base</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

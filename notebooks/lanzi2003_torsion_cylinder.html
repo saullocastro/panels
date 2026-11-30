@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Axial and torsional buckling of a CFRP cylinder with L-shaped stringers (Lanzi, Bisagni and Cordisco 2003) &#8212; panels 0.18.4 documentation</title>
+    <title>Axial and torsional buckling of a CFRP cylinder with L-shaped stringers (Lanzi, Bisagni and Cordisco 2003) &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=465f61ae"></script>
+    <script src="../_static/documentation_options.js?v=e227e5b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -1724,7 +1724,7 @@ shells is described in [2-4].</p>
 </li>
 <li><p>Castro, S. G. P., and Donadon, M. V., “Assembly of semi-analytical models to address linear buckling and vibration of stiffened composite panels with debonding defect”, Composite Structures, 160, 232-247, 2017. <a class="reference external" href="https://doi.org/10.1016/j.compstruct.2016.10.026">https://doi.org/10.1016/j.compstruct.2016.10.026</a></p></li>
 </ol>
-<p>The analyses take about 110 minutes on one core; the notebook is stored with the outputs of its last execution.</p>
+<p>The analyses take about 100 minutes on one core; the notebook is stored with the outputs of its last execution.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
@@ -1851,7 +1851,7 @@ REF = {'P_axial': 213., 'K_axial': 215., 'T_torsion': 13.5, 'K_torsion': 15.8}
 T_SKIN = len(SKIN)*PLYT
 T_STR = len(STRINGER)*PLYT
 R = D_INNER/2 + T_SKIN/2                 # radius of the skin mid-surface
-BLADE_W = BLADE_OUT - T_STR/2            # blade domain: foot mid-surface to tip
+BLADE_W = BLADE_OUT - T_STR              # blade domain: inner face of the foot to tip
 FOOT_W = FOOT_OUT - T_STR/2              # foot domain: blade mid-plane to free edge
 REINF_LEFT = (REINF_WIDTH - FOOT_OUT)/2 + T_STR/2   # strip before the blade
 pitch = 2*np.pi*R/N_STRINGERS
@@ -1869,7 +1869,7 @@ print('bay of bare skin %.2f mm' % (pitch - REINF_WIDTH))
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 skin 0.99 mm, stringer 2.64 mm thick; R = 350.495 mm; pitch 275.28 mm (arc)
-blade domain 23.68 mm, foot domain 30.68 mm; reinforced strip: 5.32 + 30.68 + 4.00 mm
+blade domain 22.36 mm, foot domain 30.68 mm; reinforced strip: 5.32 + 30.68 + 4.00 mm
 bay of bare skin 235.28 mm
 </pre></div></div>
 </div>
@@ -1881,11 +1881,11 @@ reference surface of all skin domains is the mid-surface of the skin. Consecutiv
 <p>Each L-shaped stringer is assembled from a cylindrical shell and a plate, as the section is:</p>
 <ul class="simple">
 <li><p>the <strong>foot</strong>, a cylindrical-shell domain (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>) of the width of the foot, with the stringer laminate, bonded to the inner face of the skin domain under it with <code class="docutils literal notranslate"><span class="pre">'SB'</span></code>, which makes the displacements of the two faces in contact equal over the whole area [5];</p></li>
-<li><p>the <strong>blade</strong>, a flat plate standing on the edge of the foot and pointing inwards, connected with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code>, which makes the displacements and the rotation about the common edge continuous, the local axes of the blade being those of the foot rotated by 90 degrees. The blade is loaded in its own plane, and its bending in that plane, the bending of the stringer normal to the skin, is destabilised by the axial force through the term <span class="math notranslate nohighlight">\(N_{xx} v_{,x}^2\)</span> of the Green-Lagrange strains, which
-the von Kármán strains do not have: the blade is a <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> plate.</p></li>
+<li><p>the <strong>blade</strong>, a flat plate standing on the inner face of the foot at its edge and pointing inwards, connected with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> and <code class="docutils literal notranslate"><span class="pre">face='lower'</span></code>, which makes the displacements of that face and the rotation about the common edge continuous, the local axes of the blade being those of the foot rotated by 90 degrees. The blade is loaded in its own plane, and its bending in that plane, the bending of the stringer normal to the skin, is destabilised by the axial force through the term
+<span class="math notranslate nohighlight">\(N_{xx} v_{,x}^2\)</span> of the Green-Lagrange strains, which the von Kármán strains do not have: the blade is a <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> plate.</p></li>
 </ul>
-<p>The blade root is tied to the mid-surface of the foot, so the widths of the domains are measured from the mid-planes of the section (printed above); the corner radius of about 7 mm is not modelled. The bfsccylinder implementation of this case makes the same modelling choice with finite elements: the foot is made of cylindrical-shell elements on the nodes of the skin, with an offset laminate, and the blade of flat plate elements, tied to the mid-surface of the skin; that variant is computed in
-Section 7. All connections are imposed exactly with the null-space method of <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> (<code class="docutils literal notranslate"><span class="pre">conn_method='null-space'</span></code>).</p>
+<p>The blade root is tied to the inner face of the foot, so the blade domain is measured from that face to the tip, <span class="math notranslate nohighlight">\(25 - t\)</span> with the stringer thickness <span class="math notranslate nohighlight">\(t\)</span>, and the foot domain from the mid-plane of the blade (printed above); the corner radius of about 7 mm is not modelled. The bfsccylinder implementation of this case makes the same modelling choice with finite elements: the foot is made of cylindrical-shell elements on the nodes of the skin, with an offset laminate, and the blade of
+flat plate elements, tied to the mid-surface of the skin; that variant is computed in Section 7. All connections are imposed exactly with the null-space method of <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> (<code class="docutils literal notranslate"><span class="pre">conn_method='null-space'</span></code>).</p>
 <p><strong>Boundary conditions</strong>, those of the finite element model of [1] (p. 75-3): “all the translational degrees of freedom of the nodes of the lower edge” are fixed, <span class="math notranslate nohighlight">\(u = v = w = 0\)</span> at <span class="math notranslate nohighlight">\(x = 0\)</span> with the slope <span class="math notranslate nohighlight">\(w_{,x}\)</span> free, and the upper edge is tied to a rigid body. At <span class="math notranslate nohighlight">\(x = L\)</span> all domains have <span class="math notranslate nohighlight">\(w = w_{,x} = 0\)</span>, and</p>
 <ul class="simple">
 <li><p><strong>axial compression</strong>: the uniform end-shortening <span class="math notranslate nohighlight">\(u = -\delta\)</span> of skin and blades, with <span class="math notranslate nohighlight">\(v = 0\)</span>;</p></li>
@@ -1897,9 +1897,11 @@ Section 7. All connections are imposed exactly with the null-space method of <co
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def build(load, m, n_bay, n_reinf=4, n_foot=6, n_blade=6, **kwargs):
-    # with the foot referred to the skin mid-surface, the blade stands on it
+    # the blade stands on the inner face of the foot; with blade_root='reference'
+    # and the foot referred to the skin mid-surface, the blade stands on that surface
     blade_w = BLADE_W
-    if kwargs.get('foot_reference') == 'skin':
+    if kwargs.get('blade_root') == 'reference':
+        assert kwargs.get('foot_reference') == 'skin'
         blade_w = BLADE_OUT + T_SKIN/2
     args = dict(R=R, L=L_FREE, nstringers=N_STRINGERS, skin_stack=SKIN,
                 reinf_stack=REINF, reinf_width=REINF_WIDTH,
@@ -1997,22 +1999,22 @@ for load in ('axial', 'torsion'):
 axial
                                m  n (bay)  Ritz constants  first buckling (kN)             change %  stiffness (kN/mm)    s
 --------------------------------  -------  --------------  -------------------  -------------------  -----------------  ---
-                              14       16           14112               314.96                                  270.92   38
-                              18       20           19872               256.88               -18.44             270.83   55
-                              22       24           26400               244.47                -4.83             270.81  127
-                              26       26           32448               241.42                -1.25             270.80  302
-                              30       28           38880               240.80                -0.26             270.80  977
-26 (strips 5, feet and blades 8)       26           37440               241.40  -0.006 vs same m, n             270.80  309
+                              14       16           14112               311.56                                  268.05   26
+                              18       20           19872               254.12               -18.43             267.96   45
+                              22       24           26400               241.86                -4.83             267.94  114
+                              26       26           32448               238.84                -1.25             267.94  231
+                              30       28           38880               238.23                -0.26             267.93  630
+26 (strips 5, feet and blades 8)       26           37440               238.83  -0.007 vs same m, n             267.93  276
 
 torsion
                                m  n (bay)  Ritz constants  first buckling (kNm)             change %  stiffness (kNm/degree)    s
 --------------------------------  -------  --------------  --------------------  -------------------  ----------------------  ---
-                              14       16           14112                 17.65                                       178.65   16
-                              18       20           19872                 17.65                -0.01                  178.59   37
-                              22       24           26400                 17.65                -0.00                  178.57   90
-                              26       26           32448                 17.65                -0.00                  178.56  170
-                              30       28           38880                 17.65                -0.00                  178.56  353
-26 (strips 5, feet and blades 8)       26           37440                 17.65  -0.000 vs same m, n                  178.56  193
+                              14       16           14112                 17.66                                       178.64   16
+                              18       20           19872                 17.66                -0.01                  178.58   38
+                              22       24           26400                 17.66                -0.00                  178.56   94
+                              26       26           32448                 17.66                -0.00                  178.55  168
+                              30       28           38880                 17.66                -0.00                  178.55  365
+26 (strips 5, feet and blades 8)       26           37440                 17.66  -0.000 vs same m, n                  178.55  209
 </pre></div></div>
 </div>
 </section>
@@ -2051,11 +2053,11 @@ print_table(rows, ['quantity', 'panels', 'Lanzi et al. (2003)', 'difference %'])
 configuration A, m = 30, n = 28
                                      quantity  panels  Lanzi et al. (2003)  difference %
 ---------------------------------------------  ------  -------------------  ------------
-              first buckling load, axial (kN)   240.8                213.0         +13.1
-         pre-buckling axial stiffness (kN/mm)   270.8                215.0         +26.0
-       first buckling torque, theta &gt; 0 (kNm)   17.65                 13.5         +30.7
-       first buckling torque, theta &lt; 0 (kNm)   17.77                 13.5         +31.7
-pre-buckling torsional stiffness (kNm/degree)   178.6                 15.8       +1030.1
+              first buckling load, axial (kN)   238.2                213.0         +11.8
+         pre-buckling axial stiffness (kN/mm)   267.9                215.0         +24.6
+       first buckling torque, theta &gt; 0 (kNm)   17.66                 13.5         +30.8
+       first buckling torque, theta &lt; 0 (kNm)   17.78                 13.5         +31.7
+pre-buckling torsional stiffness (kNm/degree)   178.5                 15.8       +1030.0
 </pre></div></div>
 </div>
 <p>The pre-buckling stiffnesses can be checked against the membrane stiffnesses of the cross-section. Under axial compression a bar estimate, with the lateral (hoop) expansion of every domain free, is <span class="math notranslate nohighlight">\(K = \sum_i (A_{11} - A_{12}^2/A_{22})_i \, b_i / L\)</span> over all domains (skin, feet and blades); the reduction of <span class="math notranslate nohighlight">\(A_{11}\)</span> by the Poisson effect is large for the ±45° plies. Under torsion the thin-walled closed section gives <span class="math notranslate nohighlight">\(K = R^2 \sum_i A_{66,i} b_i / L\)</span> over the skin domains, the
@@ -2081,8 +2083,8 @@ print_table(rows, ['pre-buckling stiffness', 'membrane estimate', 'panels'])
 <div class="highlight"><pre>
 pre-buckling stiffness  membrane estimate  panels
 ----------------------  -----------------  ------
-         axial (kN/mm)              268.0   270.8
-  torsion (kNm/degree)              186.2   178.6
+         axial (kN/mm)              265.1   267.9
+  torsion (kNm/degree)              186.2   178.5
 </pre></div></div>
 </div>
 </section>
@@ -2129,8 +2131,8 @@ print('first eigenvalues, torsion theta &gt; 0:', np.round(to['ev'], 4))
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-first eigenvalues, axial: [0.8892 0.8892 0.8892 0.8893]
-first eigenvalues, torsion theta &gt; 0: [1.7252 1.7341 1.7341 1.7563]
+first eigenvalues, axial: [0.8891 0.8892 0.8892 0.8892]
+first eigenvalues, torsion theta &gt; 0: [1.726  1.735  1.735  1.7575]
 </pre></div></div>
 </div>
 </section>
@@ -2142,7 +2144,8 @@ first eigenvalues, torsion theta &gt; 0: [1.7252 1.7341 1.7341 1.7563]
 <li><p>the reinforcement [45/-45/45] of [1] instead of [-45/0/45] of [3];</p></li>
 <li><p>the skin plies listed from the outer face, i.e. [-45/0/45] from the inner face;</p></li>
 <li><p>the blade on the other edge of the foot (the L mirrored);</p></li>
-<li><p>the foot with the mid-surface of the skin as reference surface (offset laminate) and the blade standing on it, as in the bfsccylinder implementation of this case: the blade domain is then 25.5 mm wide and overlaps the skin and the foot;</p></li>
+<li><p>the foot with the mid-surface of the skin as reference surface (offset laminate), the blade on the inner face of the foot as in the model;</p></li>
+<li><p>the foot with the mid-surface of the skin as reference surface and the blade standing on that surface, as in the bfsccylinder implementation of this case: the blade domain is then 25.5 mm wide and overlaps the skin and the foot;</p></li>
 <li><p>the blades as <code class="docutils literal notranslate"><span class="pre">plate_clpt_donnell</span></code> plates, with the von Kármán strains, instead of <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code>.</p></li>
 </ul>
 <div class="nbinput docutils container">
@@ -2156,7 +2159,9 @@ cases = [('lower end clamped', dict(bottom='clamped')),
          ('skin [-45/0/45] from the inner face', dict(skin_stack=[-45, 0, 45])),
          ('blade on the other edge of the foot',
           dict(blade_side='y2', reinf_left=(REINF_WIDTH - FOOT_OUT)/2)),
-         ('foot and blade on the skin mid-surface', dict(foot_reference='skin')),
+         ('foot referred to the skin mid-surface', dict(foot_reference='skin')),
+         ('foot and blade on the skin mid-surface', dict(foot_reference='skin',
+                                                         blade_root='reference')),
          ('blades plate_clpt_donnell', dict(blade_model='plate_clpt_donnell'))]
 rows = [['model of Sections 2 to 5', '%.1f' % base['axial'], '', '%.2f' % base['torsion'], '']]
 for name, kwargs in cases:
@@ -2176,31 +2181,33 @@ print_table(rows, ['case (m = %d, n = %d)' % (M_S, N_S), 'axial (kN)', 'change %
 <div class="highlight"><pre>
                  case (m = 26, n = 26)  axial (kN)  change %  torque, theta &gt; 0 (kNm)  change %
 --------------------------------------  ----------  --------  -----------------------  --------
-              model of Sections 2 to 5       241.4                              17.65
-                     lower end clamped       252.8      +4.7                    17.72      +0.4
-      reinforcement [45/-45/45] of [1]       230.6      -4.5                    17.58      -0.4
-   skin [-45/0/45] from the inner face       241.4      -0.0                    17.74      +0.5
-   blade on the other edge of the foot       241.4      +0.0                    17.69      +0.2
-foot and blade on the skin mid-surface       244.8      +1.4                    17.64      -0.0
-             blades plate_clpt_donnell       241.4      +0.0                    17.65      -0.0
+              model of Sections 2 to 5       238.8                              17.66
+                     lower end clamped       250.1      +4.7                    17.73      +0.4
+      reinforcement [45/-45/45] of [1]       228.0      -4.5                    17.58      -0.4
+   skin [-45/0/45] from the inner face       238.8      -0.0                    17.74      +0.5
+   blade on the other edge of the foot       238.9      +0.0                    17.70      +0.2
+ foot referred to the skin mid-surface       238.8      +0.0                    17.65      -0.0
+foot and blade on the skin mid-surface       244.8      +2.5                    17.64      -0.1
+             blades plate_clpt_donnell       238.8      +0.0                    17.66      -0.0
 </pre></div></div>
 </div>
 </section>
 <section id="8.-Discussion">
 <h2>8. Discussion<a class="headerlink" href="#8.-Discussion" title="Link to this heading">#</a></h2>
 <p><strong>Convergence.</strong> The first buckling load under axial compression needs many terms along the axis, because the buckles are short and gather near the lower end (Section 6); it changes by 0.26 % from <span class="math notranslate nohighlight">\(m =
-26\)</span> to <span class="math notranslate nohighlight">\(m = 30\)</span>. The first buckling torque and both pre-buckling stiffnesses change by less than 0.01 % over the whole study, and more terms across the strips, the feet and the blades change the loads by 0.006 % or less. The null-space elimination of the constraints removes redundant ones (the supports of the feet at the ends repeat those of the skin, to which the feet are bonded) without a warning, and the loads of all meshes follow the same convergence.</p>
-<p><strong>Axial compression.</strong> The first buckling load, 240.8 kN, is 13.1 % above the 213 kN of [1], Table 2. The pre-buckling stiffness, 270.8 kN/mm, is 26 % above the 215 kN/mm of the same table, while it agrees within 1.0 % with the membrane stiffness of the nominal cross-section, 268.0 kN/mm. The shortening at first buckling, 240.8/270.8 = 0.89 mm, is close to that of the first peak of the curves of [1], Fig. 2 (about 0.9 to 1.0 mm): the skin buckles at about the same strain, and the difference of
-the loads follows mostly that of the stiffnesses. The first mode has short buckles in all bays, alternating from bay to bay, near the lower end, where the slope is free as in the finite element model of [1]; the four first eigenvalues are equal within 0.01 %. With the lower end clamped, as the specimens in the test rig, the load rises by 4.7 %, and with the reinforcement [45/-45/45] printed in [1] it falls by 4.5 %, to 230.6 kN (Section 7).</p>
-<p><strong>Torsion.</strong> The first buckling torque, 17.65 kNm (17.77 kNm in the other sense), is 31 % above the 13.5 kNm of [1], Tables 3 and 4, and close to the 17.1 kNm that [1] gives for configuration B, with the ring. None of the data examined in Section 7 changes it by more than 0.5 %. The first mode has one inclined buckle across the height of each bay, all bays in phase, as the “ideal diagonal lines” from one corner of each bay to the other that [1] describes for the post-buckling of configuration A
-(p. 75-10). The pre-buckling torsional stiffness, 178.6 kNm/degree, is 4 % below the membrane estimate of the closed section, which neglects the bending-extension coupling of the unsymmetric skin and of the reinforcement on one side of it. Compared with the measured stiffnesses of configuration B, 153 and 159 kNm/degree ([1], Table 5), the model is 12 % to 17 % stiffer.</p>
-<p><strong>The model of the stringers.</strong> The foot as a cylindrical shell with the mid-surface of the skin as reference surface and the blade standing on it, the choice of the bfsccylinder implementation, changes the loads by +1.4 % and 0.0 %; the blades with the von Kármán strains instead of the Green-Lagrange strains change neither load, since the blades do not bend in their plane in the first modes.</p>
-<p><strong>The other implementation.</strong> The bfsccylinder implementation of this case (<code class="docutils literal notranslate"><span class="pre">lanzi2003_stiffened_cylinder</span></code>, with the same reinforcement [-45/0/45]) agrees with this one. It clamps the lower end and gives 252.4 kN, against 252.8 kN here with the lower end clamped (Section 7); freeing the rotations at the lower end lowers its load by 3.2 %, and that of this model by 4.5 %. Its first buckling torques, 17.76 and 17.85 kNm, are within 0.6 % of those here, and its pre-buckling stiffnesses, 275.3
-kN/mm and 178.9 kNm/degree, within 1.7 %. Both implementations are 13 % to 19 % above [1] under axial compression and 31 % to 32 % above [1] in torsion.</p>
+26\)</span> to <span class="math notranslate nohighlight">\(m = 30\)</span>. The first buckling torque and both pre-buckling stiffnesses change by less than 0.05 % over the whole study, and more terms across the strips, the feet and the blades change the loads by 0.007 % or less. The null-space elimination of the constraints removes redundant ones (the supports of the feet at the ends repeat those of the skin, to which the feet are bonded) without a warning, and the loads of all meshes follow the same convergence.</p>
+<p><strong>Axial compression.</strong> The first buckling load, 238.2 kN, is 11.8 % above the 213 kN of [1], Table 2. The pre-buckling stiffness, 267.9 kN/mm, is 25 % above the 215 kN/mm of the same table, while it agrees within 1.1 % with the membrane stiffness of the nominal cross-section, 265.1 kN/mm. The shortening at first buckling, 238.2/267.9 = 0.89 mm, is close to that of the first peak of the curves of [1], Fig. 2 (about 0.9 to 1.0 mm): the skin buckles at about the same strain, and the difference of
+the loads follows mostly that of the stiffnesses. The first mode has short buckles in all bays, alternating from bay to bay, near the lower end, where the slope is free as in the finite element model of [1]; the four first eigenvalues are equal within 0.01 %. With the lower end clamped, as the specimens in the test rig, the load rises by 4.7 %, and with the reinforcement [45/-45/45] printed in [1] it falls by 4.5 %, to 228.0 kN (Section 7).</p>
+<p><strong>Torsion.</strong> The first buckling torque, 17.66 kNm (17.78 kNm in the other sense), is 31 % above the 13.5 kNm of [1], Tables 3 and 4, and close to the 17.1 kNm that [1] gives for configuration B, with the ring. None of the data examined in Section 7 changes it by more than 0.5 %. The first mode has one inclined buckle across the height of each bay, all bays in phase, as the “ideal diagonal lines” from one corner of each bay to the other that [1] describes for the post-buckling of configuration A
+(p. 75-10). The pre-buckling torsional stiffness, 178.5 kNm/degree, is 4 % below the membrane estimate of the closed section, which neglects the bending-extension coupling of the unsymmetric skin and of the reinforcement on one side of it. Compared with the measured stiffnesses of configuration B, 153 and 159 kNm/degree ([1], Table 5), the model is 12 % to 17 % stiffer.</p>
+<p><strong>The model of the stringers.</strong> The foot as a cylindrical shell with the mid-surface of the skin as reference surface and the blade standing on it, the choice of the bfsccylinder implementation, changes the loads by +2.5 % and -0.1 %, the blade standing on the mid-surface of the skin instead of the inner face of the foot; the reference surface of the foot alone, with the blade on its inner face, changes neither load; the blades with the von Kármán strains instead of the Green-Lagrange strains
+change neither load, since the blades do not bend in their plane in the first modes.</p>
+<p><strong>The other implementation.</strong> The bfsccylinder implementation of this case (<code class="docutils literal notranslate"><span class="pre">lanzi2003_stiffened_cylinder</span></code>, with the same reinforcement [-45/0/45]) agrees with this one. It clamps the lower end and gives 252.4 kN, against 250.1 kN here with the lower end clamped (Section 7); freeing the rotations at the lower end lowers its load by 3.2 %, and that of this model by 4.5 %. Its first buckling torques, 17.76 and 17.85 kNm, are within 0.6 % of those here, and its pre-buckling stiffnesses, 275.3
+kN/mm and 178.9 kNm/degree, within 2.8 %. Both implementations are 12 % to 19 % above [1] under axial compression and 31 % to 32 % above [1] in torsion.</p>
 <p><strong>Suspected errors in [1].</strong> This case is kept as a documented discrepancy: the model is not adjusted to [1], whose data contain probable errors.</p>
 <ul class="simple">
-<li><p>The model of [1] is more flexible than the published data imply: its axial stiffness, 215 kN/mm ([1], Table 2), is 20 % below the membrane stiffness of the nominal section and laminates, 268.0 kN/mm, which both implementations reproduce (270.8 and 275.3 kN/mm), and the slope of its torque-rotation curve, read from [1], Fig. 4 by the bfsccylinder implementation as about 161 kNm/degree, is 10 % below both of them. Its first buckling loads, from geometrically nonlinear analyses, are lower too.</p></li>
-<li><p>The torsional stiffness of 15.8 kNm/degree of [1], Tables 3 and 4, is a tenth of the slope of [1], Fig. 4, of the 153 and 159 kNm/degree measured on configuration B ([1], Table 5), of the 158 kNm/degree of [4] (p. 148) and of the 178.6 kNm/degree of this model: probably a misprint of 158 kNm/degree.</p></li>
+<li><p>The model of [1] is more flexible than the published data imply: its axial stiffness, 215 kN/mm ([1], Table 2), is 19 % below the membrane stiffness of the nominal section and laminates, 265.1 kN/mm, which both implementations reproduce (267.9 and 275.3 kN/mm), and the slope of its torque-rotation curve, read from [1], Fig. 4 by the bfsccylinder implementation as about 161 kNm/degree, is 10 % below both of them. Its first buckling loads, from geometrically nonlinear analyses, are lower too.</p></li>
+<li><p>The torsional stiffness of 15.8 kNm/degree of [1], Tables 3 and 4, is a tenth of the slope of [1], Fig. 4, of the 153 and 159 kNm/degree measured on configuration B ([1], Table 5), of the 158 kNm/degree of [4] (p. 148) and of the 178.5 kNm/degree of this model: probably a misprint of 158 kNm/degree.</p></li>
 <li><p>The labels of the two curves of [1], Fig. 2, are possibly swapped with respect to [1], Table 2: the curve labelled “without reinforcing ring” has its first peak at about 198 kN and the one labelled “with reinforcing ring” at about 213 kN, whereas Table 2 gives 213 kN without and 217 kN with the ring (readings of the figure to about ±2 kN). The elastic collapse of Table 2 without the ring, 289 kN at 2.37 mm, is on the curve labelled “without”, so the inconsistency may also lie in the first
 buckling loads of the table.</p></li>
 </ul>
@@ -2218,7 +2225,7 @@ buckling loads of the table.</p></li>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-total run time: 98 min
+total run time: 100 min
 </pre></div></div>
 </div>
 </section>

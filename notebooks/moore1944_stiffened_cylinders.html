@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Torsional buckling of ring- and stringer-stiffened cylinders: Moore and Wescoat (1944), Table II &#8212; panels 0.18.4 documentation</title>
+    <title>Torsional buckling of ring- and stringer-stiffened cylinders: Moore and Wescoat (1944), Table II &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=465f61ae"></script>
+    <script src="../_static/documentation_options.js?v=e227e5b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -1815,7 +1815,7 @@ w = 0\)</span> with <span class="math notranslate nohighlight">\(w_{,x}\)</span>
 <p><strong>Stringers.</strong> The channel is assembled from flat strips, as the Z stringers of <code class="docutils literal notranslate"><span class="pre">panels.multidomain.create_cylinder_z_stiffened</span></code> (not used here, since the channel has two webs):</p>
 <ul class="simple">
 <li><p>the base is a second layer, 0.032 in thick, of the laminate of the strip under it, on the outer face of the skin; the laminate has the offset <span class="math notranslate nohighlight">\(+t_z/2\)</span> so that the reference surface of the strip remains the middle surface of the skin, shared with the bays (continuous bond; the rivet line of [1] is not represented, its pitch being a later sensitivity);</p></li>
-<li><p>each web is a flat plate <code class="docutils literal notranslate"><span class="pre">plate_clpt_donnell</span></code> standing outside on an edge of the strip, connected with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> at the reference surface of the strip, from the middle surface of the skin to the middle plane of the lip, <span class="math notranslate nohighlight">\(H_w = t/2 + 0.64 - t_z/2\)</span>;</p></li>
+<li><p>each web is a flat plate <code class="docutils literal notranslate"><span class="pre">plate_clpt_donnell</span></code> standing outside on an edge of the strip, connected with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> and <code class="docutils literal notranslate"><span class="pre">face='upper'</span></code> to the outer face of the laminate skin + base, <span class="math notranslate nohighlight">\(t/2 + t_z\)</span> above the middle surface of the skin, and going from that face to the middle plane of the lip, <span class="math notranslate nohighlight">\(H_w = 0.64 - 3 t_z/2 = 0.592\)</span> in, the overall depth 0.64 in of Fig. 30 being measured from the face of the base on the skin to the top of the curls;</p></li>
 <li><p>each lip is a flat plate connected to the free edge of its web with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> and bent away from the channel; the curls of [1] are not represented.</p></li>
 </ul>
 <p>The strip spans the middle planes of the two webs, <span class="math notranslate nohighlight">\(b_s = 1/2 - t_z\)</span> (the 1/2 in of Fig. 1 is read as the outer width of the base). The developed length of the curled lips is not given, and the lip width <span class="math notranslate nohighlight">\(b_l\)</span> is chosen so that the five plates have the area of the section measured by weighing, <span class="math notranslate nohighlight">\(A = 0.072\)</span> in² ([1] p. 8, Fig. 30). The webs and lips are split at the ring stations as the skin, and are held by the bulkheads at the ends as the skin.</p>
@@ -1825,7 +1825,7 @@ w = 0\)</span> with <span class="math notranslate nohighlight">\(w_{,x}\)</span>
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>sec = mu.stringer_section(0.020)
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>sec = mu.stringer_section()
 rows = [['A (in^2)', '%.4f' % sec['A'], 0.072, '%+.1f' % rel(sec['A'], 0.072)],
         ['I_XX (in^4), axis parallel to the skin', '%.5f' % sec['Ixx'], 0.00375,
          '%+.1f' % rel(sec['Ixx'], 0.00375)],
@@ -1842,15 +1842,15 @@ print_table(rows, ['section without the skin', 'model', 'Fig. 30 [1]', 'diff %']
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-strip b_s = 0.468 in, web H_w = 0.634 in, lip b_l = 0.257 in
+strip b_s = 0.468 in, web H_w = 0.592 in, lip b_l = 0.299 in
               section without the skin    model  Fig. 30 [1]  diff %
 --------------------------------------  -------  -----------  ------
-                              A (in^2)   0.0714        0.072    -0.9
-I_XX (in^4), axis parallel to the skin  0.00420      0.00375   +12.1
-  I_YY (in^4), axis normal to the skin  0.00472       0.0063   -25.2
+                              A (in^2)   0.0720        0.072    +0.0
+I_XX (in^4), axis parallel to the skin  0.00423      0.00375   +12.8
+  I_YY (in^4), axis normal to the skin  0.00531       0.0063   -15.7
 </pre></div></div>
 </div>
-<p>The flat lips give an <span class="math notranslate nohighlight">\(I_{XX}\)</span> 12 % above and an <span class="math notranslate nohighlight">\(I_{YY}\)</span> 25 % below the values of Fig. 30, which were measured in bending tests ([1] p. 8): the curls, not represented, put part of the lips back towards the base and out to the overall width of 1.12 in. The stringers are not loaded before buckling, so their inertias enter only through the support they give to the skin.</p>
+<p>The flat lips give an <span class="math notranslate nohighlight">\(I_{XX}\)</span> 13 % above and an <span class="math notranslate nohighlight">\(I_{YY}\)</span> 16 % below the values of Fig. 30, which were measured in bending tests ([1] p. 8): the curls, not represented, put part of the lips back towards the base and out to the overall width of 1.12 in. The stringers are not loaded before buckling, so their inertias enter only through the support they give to the skin.</p>
 <p><strong>Runs.</strong> The analyses are run on a cluster node by <code class="docutils literal notranslate"><span class="pre">moore1944_runs.py</span></code> (stage 2), which writes <code class="docutils literal notranslate"><span class="pre">results/moore1944_stage2.json</span></code>. Meshes (terms per inch, at least 6 along the axis per bay and 8 across a bay, at most 30):</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1932,27 +1932,27 @@ print_table(rows, ['spec', 'mesh', 'domains', 'independent constants', 'tau_cr (
 <div class="highlight"><pre>
 spec  mesh  domains  independent constants  tau_cr (psi)  change %   n     s
 ----  ----  -------  ---------------------  ------------  --------  --  ----
-  19     A      240                  30288        2581.4            17   559
-  19     B      240                  42240        2579.5     -0.07  17   883
-  19     C      240                  59520        2579.3     -0.01  17  1513
-  14     A      368                  35440        3135.2            20   172
-  14     B      368                  47056        3054.4     -2.58  20   489
-  14     C      368                  65488        3049.7     -0.16  20   793
-  20     A      480                  41568        4336.8            17  1136
-  20     B      480                  55680        3944.0     -9.06  18   623
-  20     C      480                  82752        3940.0     -0.10  18  1147
-  15     A      480                  34656        4708.8            17   110
-  15     B      480                  50496        4071.8    -13.53  19   485
-  15     C      480                  82752        4060.3     -0.28  19   923
-  21     A      736                  47264        5016.1            16   193
-  21     B      736                  62912        4370.7    -12.87  19  2833
-  21     C      736                  95968        4359.3     -0.26  19  2559
+  19     A      240                  30256        2581.7            17   523
+  19     B      240                  42208        2579.8     -0.07  17  1168
+  19     C      240                  59488        2579.6     -0.01  17  1541
+  14     A      368                  35408        3135.3            20   157
+  14     B      368                  47024        3054.6     -2.58  20   442
+  14     C      368                  65456        3049.9     -0.15  20   678
+  20     A      480                  41504        4341.5            17  1439
+  20     B      480                  55616        3946.6     -9.10  18   660
+  20     C      480                  82688        3942.7     -0.10  18  1090
+  15     A      480                  34592        4711.0            17   107
+  15     B      480                  50432        4072.9    -13.54  19   456
+  15     C      480                  82688        4061.4     -0.28  19   779
+  21     A      736                  47200        5018.1            16   177
+  21     B      736                  62848        4372.0    -12.88  19  2750
+  21     C      736                  95904        4360.6     -0.26  19  2824
 </pre></div></div>
 </div>
 </section>
 <section id="4.-Sensitivity">
 <h2>4. Sensitivity<a class="headerlink" href="#4.-Sensitivity" title="Link to this heading">#</a></h2>
-<p>Mesh B, one change at a time: clamped ends; <span class="math notranslate nohighlight">\(u\)</span> free at the loaded end <span class="math notranslate nohighlight">\(x = L\)</span> (<span class="math notranslate nohighlight">\(u = 0\)</span> at <span class="math notranslate nohighlight">\(x = 0\)</span>); rigid ring supports; the Donnell kinematics in the skin; no stringers (the ring-stiffened cylinder, 16 sectors of 14 terms); lips 0.31 in wide from the outer face of the web (the geometric width <span class="math notranslate nohighlight">\((1.12 - 0.5)/2\)</span> of Fig. 30, area 0.0756 in²).</p>
+<p>Mesh B, one change at a time: clamped ends; <span class="math notranslate nohighlight">\(u\)</span> free at the loaded end <span class="math notranslate nohighlight">\(x = L\)</span> (<span class="math notranslate nohighlight">\(u = 0\)</span> at <span class="math notranslate nohighlight">\(x = 0\)</span>); rigid ring supports; the Donnell kinematics in the skin; no stringers (the ring-stiffened cylinder, 16 sectors of 14 terms); lips 0.31 in wide from the outer face of the web (the geometric width <span class="math notranslate nohighlight">\((1.12 - 0.5)/2\)</span> of Fig. 30, area 0.0737 in²).</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
@@ -1977,11 +1977,11 @@ print_table(rows, ['spec', 'mesh B'] + SENS)
 <div class="highlight"><pre>
 spec  mesh B          clamped           u free      rigid rings     Donnell skin      no stringers     lips 0.31 in
 ----  ------  ---------------  ---------------  ---------------  ---------------  ----------------  ---------------
-  19  2579.5  2579.5 (+0.0 %)  2579.4 (-0.0 %)  2555.0 (-0.9 %)  2579.8 (+0.0 %)  2207.4 (-14.4 %)  2579.8 (+0.0 %)
-  14  3054.4  3054.4 (+0.0 %)  3054.4 (-0.0 %)  3003.2 (-1.7 %)  3054.5 (+0.0 %)  2744.0 (-10.2 %)  3054.6 (+0.0 %)
-  20  3944.0  3944.0 (+0.0 %)  3943.9 (-0.0 %)  3934.6 (-0.2 %)  3942.6 (-0.0 %)  2207.4 (-44.0 %)  3946.8 (+0.1 %)
-  15  4071.8  4071.9 (+0.0 %)  4038.7 (-0.8 %)  4044.7 (-0.7 %)  4070.7 (-0.0 %)  2650.4 (-34.9 %)  4072.6 (+0.0 %)
-  21  4370.7  4370.7 (+0.0 %)  4370.7 (-0.0 %)  4343.5 (-0.6 %)  4369.6 (-0.0 %)  2827.6 (-35.3 %)  4371.6 (+0.0 %)
+  19  2579.8  2579.8 (+0.0 %)  2579.7 (-0.0 %)  2555.3 (-0.9 %)  2580.2 (+0.0 %)  2207.4 (-14.4 %)  2579.9 (+0.0 %)
+  14  3054.6  3054.6 (+0.0 %)  3054.6 (-0.0 %)  3003.4 (-1.7 %)  3054.7 (+0.0 %)  2744.0 (-10.2 %)  3054.7 (+0.0 %)
+  20  3946.6  3946.6 (+0.0 %)  3946.5 (-0.0 %)  3937.1 (-0.2 %)  3945.3 (-0.0 %)  2207.4 (-44.1 %)  3947.7 (+0.0 %)
+  15  4072.9  4073.0 (+0.0 %)  4040.0 (-0.8 %)  4045.9 (-0.7 %)  4071.9 (-0.0 %)  2650.4 (-34.9 %)  4073.2 (+0.0 %)
+  21  4372.0  4372.0 (+0.0 %)  4371.9 (-0.0 %)  4344.8 (-0.6 %)  4370.9 (-0.0 %)  2827.6 (-35.3 %)  4372.3 (+0.0 %)
 </pre></div></div>
 </div>
 </section>
@@ -2016,11 +2016,11 @@ print_table(rows, ['spec', 'first panel', 'n/in', 'n', 'tau_FE (psi)', 'T_FE (ft
 <div class="highlight"><pre>
 spec    first panel  n/in   n  tau_FE (psi)  T_FE (ft-lb)  observed (psi)  observed (ft-lb)  FE vs obs %  vs ANC-5 %  vs Kromm %  vs Ebner %  vs Donnell %  bfsccylinder  panels vs bfsc %
 ----  -------------  ----  --  ------------  ------------  --------------  ----------------  -----------  ----------  ----------  ----------  ------------  ------------  ----------------
-  19  13.50 x 11.81   2.5  17          2579          6110            2110              4998        +22.2         +59         +43         +11           +17          2619              -1.5
+  19  13.50 x 11.81   2.5  17          2580          6111            2110              4998        +22.3         +59         +43         +11           +17          2619              -1.5
   14   9.00 x 11.81   2.5  20          3050          7224            2950              6988         +3.4         +74         +13          +3           +10          3134              -2.7
-  20   13.50 x 5.90   2.5  18          3940          9333            2870              6798        +37.3         +90         +52         +53           +78          3970              -0.8
-  15    8.81 x 5.90   2.5  19          4060          9378            3370              7783        +20.5         +92           -           -           +52          4118              -1.4
-  21    9.00 x 5.90   2.5  19          4359         10584            4120             10003         +5.8         +95           -           -           +50          4422              -1.4
+  20   13.50 x 5.90   2.5  18          3943          9339            2870              6798        +37.4         +90         +52         +53           +78          3970              -0.7
+  15    8.81 x 5.90   2.5  19          4061          9380            3370              7783        +20.5         +92           -           -           +52          4118              -1.4
+  21    9.00 x 5.90   2.5  19          4361         10588            4120             10003         +5.8         +95           -           -           +50          4422              -1.4
 </pre></div></div>
 </div>
 </section>
@@ -2073,9 +2073,9 @@ plt.show()
 <li><p><strong>Computed columns of Table II.</strong> For the 8-stringer specimens Ebner’s values are the nearest to the model (11 % and 3 % below it); for the 16-stringer specimens the model is about 50 to 95 % above every column. Those formulas are for a curved panel between the stiffeners with assumed edge conditions ([1] appendix, pp. 21-23); the model represents the stringers and the rings with their stiffnesses.</p></li>
 <li><p><strong>Test values.</strong> The observed first buckling stresses are 3.4 % (14) to 37 % (20) below those of the perfect cylinders. For the specimens other than 14 they come from one test (Fig. 11, note 1); [1] reports for the ring-only cylinders minima of 83 to 98 % of the maxima of repeated tests (p. 8), and the panels of the stiffened cylinders buckled one after the other, with the torque falling at each buckling (p. 5). For specimen 15 the first mode of the model is in the 9 in intermediate panels,
 whereas the 8.81 in end panels buckled first in the test, at 3370 psi against 3590 psi for the 9 in panels (Table II); for the other specimens the mode is in the panels that buckled first (Section 6).</p></li>
-<li><p><strong>Sensitivities.</strong> The end conditions change <span class="math notranslate nohighlight">\(\tau_{cr}\)</span> by 0.8 % or less, rigid ring supports lower it by 0.2 to 1.7 %, the Donnell kinematics of the skin by 0.04 % or less, and the lip width of the flat geometric lips (0.326 in instead of 0.257 in) by 0.07 % or less.</p></li>
-<li><p><strong>bfsccylinder.</strong> The BFSC model gives 0.8 % (specimen 20) to 2.8 % (14) more; it has flat lips of 0.283 in and rings as bands of skin elements, whose Kirchhoff torsional stiffness restrains the rotation of the skin more than the annular webs (see the notebook <code class="docutils literal notranslate"><span class="pre">moore1944_ring_cylinders</span></code>, where the two models differ by 0.1 to 3.2 %).</p></li>
-<li><p><strong>Not represented.</strong> The rivets (one row through the base, pitch not legible in Fig. 1; a rivet-pitch sensitivity with discrete connections is left for later), the curls of the lips and the bends of the channel, the seam stringer joint, the pins of the rings and the initial imperfections. The webs are connected to the strip at the middle surface of the skin, as the connection <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> has no key for a face of its base; the overlap of the web with the skin and the base is 0.026 in.</p></li>
+<li><p><strong>Sensitivities.</strong> The end conditions change <span class="math notranslate nohighlight">\(\tau_{cr}\)</span> by 0.8 % or less, rigid ring supports lower it by 0.2 to 1.7 %, the Donnell kinematics of the skin by 0.03 % or less, and the lip width of the flat geometric lips (0.326 in instead of 0.299 in) by 0.03 % or less.</p></li>
+<li><p><strong>bfsccylinder.</strong> The BFSC model gives 0.7 % (specimen 20) to 2.8 % (14) more; it has flat lips of 0.283 in and rings as bands of skin elements, whose Kirchhoff torsional stiffness restrains the rotation of the skin more than the annular webs (see the notebook <code class="docutils literal notranslate"><span class="pre">moore1944_ring_cylinders</span></code>, where the two models differ by 0.1 to 3.2 %).</p></li>
+<li><p><strong>Not represented.</strong> The rivets (one row through the base, pitch not legible in Fig. 1; a rivet-pitch sensitivity with discrete connections is left for later), the curls of the lips and the bends of the channel, the seam stringer joint, the pins of the rings and the initial imperfections.</p></li>
 </ul>
 </section>
 <section id="References">

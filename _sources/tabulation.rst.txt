@@ -253,15 +253,9 @@ when the functions were evaluated with ``pow()``.
 
 Keeping the tables across calls removes the remaining `O(m + n)`
 evaluations per point. Their share is largest for many points and few
-terms per point, as in the long domains of the coupons: for a domain of
-`240 \times 6` points and `m = 24`, `n = 4`, ``fkC_num`` with ``NLgeom=1``,
-``fkG_num`` and ``calc_fint`` together take 16 % less time for
-``'plate_clpt_donnell'`` and 28 % less for ``'plate_fsdt_donnell'`` from the
-second call on than with the tables filled at every call (Windows, MSVC).
-The evaluation by Horner's rule, see :ref:`theory_func_bardell`, makes
-filling the tables at the first call cheap as well: the first call takes
-14 % and 27 % less time than with the tables filled from the polynomials
-evaluated with ``pow()``.
+terms per point, as in the long domains of the coupons. The evaluation by
+Horner's rule, see :ref:`theory_func_bardell`, makes filling the tables at
+the first call cheap as well.
 
 Operators per domain
 --------------------

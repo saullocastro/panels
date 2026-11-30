@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Vibration of cylinders with integral blade stringers: Sewall and Naumann (1968) &#8212; panels 0.18.4 documentation</title>
+    <title>Vibration of cylinders with integral blade stringers: Sewall and Naumann (1968) &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=465f61ae"></script>
+    <script src="../_static/documentation_options.js?v=e227e5b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -2101,9 +2101,9 @@ print('%d (m, n) in common, largest relative difference %.1e'
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-analytical integration: 6.2 s
-numerical integration: 9.6 s
-39 (m, n) in common, largest relative difference 3.6e-11
+analytical integration: 3.2 s
+numerical integration: 6.7 s
+39 (m, n) in common, largest relative difference 2.1e-11
 </pre></div></div>
 </div>
 <p><strong>Symmetry.</strong> The 60 stringers are identical and equally spaced, and the measured circumferential mode shapes are close to a single harmonic (Fig. 5(a) of the report; Egle and Sewall found the second Fourier coefficient of the discrete-stringer modes at least six orders of magnitude below the first, p. 523). Every mode <span class="math notranslate nohighlight">\(w \propto \cos n\theta\)</span> is symmetric about the plane <span class="math notranslate nohighlight">\(\theta = 0\)</span> and about <span class="math notranslate nohighlight">\(\theta = \pi\)</span>, so half of the cylinder, bounded by two symmetry planes through the
@@ -2201,8 +2201,8 @@ display(markdown_table(['m, n', 'half, Hz', 'full, Hz', 'half vs full'], rows))
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-half cylinder: 9060 dofs before the connections, 5.8 s, max. relative residual 3.0e-08
-full cylinder: 18000 dofs before the connections, 22.8 s, max. relative residual 2.6e-07
+half cylinder: 9060 dofs before the connections, 3.2 s, max. relative residual 5.3e-08
+full cylinder: 18000 dofs before the connections, 12.1 s, max. relative residual 4.2e-08
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -2388,8 +2388,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>2976</p></td>
 <td><p>3299</p></td>
-<td><p>23.4</p></td>
-<td><p>5e-07</p></td>
+<td><p>8.4</p></td>
+<td><p>2e-06</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2401,8 +2401,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>5460</p></td>
 <td><p>2446</p></td>
-<td><p>24.0</p></td>
-<td><p>2e-06</p></td>
+<td><p>10.8</p></td>
+<td><p>3e-06</p></td>
 <td><p>0.58%</p></td>
 </tr>
 <tr class="row-even"><td><p>U</p></td>
@@ -2411,8 +2411,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>8640</p></td>
 <td><p>2328</p></td>
-<td><p>27.8</p></td>
-<td><p>5e-07</p></td>
+<td><p>14.9</p></td>
+<td><p>9e-07</p></td>
 <td><p>0.00%</p></td>
 </tr>
 <tr class="row-odd"><td><p>U</p></td>
@@ -2421,8 +2421,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>12600</p></td>
 <td><p>2028</p></td>
-<td><p>34.3</p></td>
-<td><p>6e-06</p></td>
+<td><p>22.5</p></td>
+<td><p>4e-06</p></td>
 <td><p>0.00%</p></td>
 </tr>
 <tr class="row-even"><td><p>U</p></td>
@@ -2431,8 +2431,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>2976</p></td>
 <td><p>2370</p></td>
-<td><p>23.0</p></td>
-<td><p>1e-05</p></td>
+<td><p>8.6</p></td>
+<td><p>2e-05</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2444,8 +2444,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>5460</p></td>
 <td><p>2165</p></td>
-<td><p>25.0</p></td>
-<td><p>2e-05</p></td>
+<td><p>11.6</p></td>
+<td><p>1e-04</p></td>
 <td><p>0.55%</p></td>
 </tr>
 <tr class="row-even"><td><p>U</p></td>
@@ -2454,8 +2454,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>8640</p></td>
 <td><p>1827</p></td>
-<td><p>28.9</p></td>
-<td><p>1e-04</p></td>
+<td><p>15.7</p></td>
+<td><p>5e-05</p></td>
 <td><p>0.12%</p></td>
 </tr>
 <tr class="row-odd"><td><p>U</p></td>
@@ -2464,8 +2464,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>12600</p></td>
 <td><p>1763</p></td>
-<td><p>32.7</p></td>
-<td><p>2e-04</p></td>
+<td><p>21.2</p></td>
+<td><p>3e-05</p></td>
 <td><p>0.09%</p></td>
 </tr>
 <tr class="row-even"><td><p>U</p></td>
@@ -2474,8 +2474,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>2976</p></td>
 <td><p>7708</p></td>
-<td><p>22.6</p></td>
-<td><p>1e-08</p></td>
+<td><p>8.1</p></td>
+<td><p>5e-09</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2487,8 +2487,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>5460</p></td>
 <td><p>3163</p></td>
-<td><p>24.1</p></td>
-<td><p>8e-08</p></td>
+<td><p>9.8</p></td>
+<td><p>3e-08</p></td>
 <td><p>1.37%</p></td>
 </tr>
 <tr class="row-even"><td><p>U</p></td>
@@ -2497,8 +2497,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>8640</p></td>
 <td><p>2343</p></td>
-<td><p>26.4</p></td>
-<td><p>1e-07</p></td>
+<td><p>15.6</p></td>
+<td><p>2e-07</p></td>
 <td><p>0.75%</p></td>
 </tr>
 <tr class="row-odd"><td><p>U</p></td>
@@ -2507,7 +2507,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>12600</p></td>
 <td><p>2072</p></td>
-<td><p>32.1</p></td>
+<td><p>20.0</p></td>
 <td><p>2e-07</p></td>
 <td><p>0.36%</p></td>
 </tr>
@@ -2517,7 +2517,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>2976</p></td>
 <td><p>3306</p></td>
-<td><p>23.3</p></td>
+<td><p>8.3</p></td>
 <td><p>3e-07</p></td>
 <td><ul class="simple">
 <li></li>
@@ -2530,8 +2530,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>5460</p></td>
 <td><p>2527</p></td>
-<td><p>24.8</p></td>
-<td><p>8e-07</p></td>
+<td><p>10.5</p></td>
+<td><p>1e-06</p></td>
 <td><p>0.64%</p></td>
 </tr>
 <tr class="row-even"><td><p>U</p></td>
@@ -2540,7 +2540,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>8640</p></td>
 <td><p>2063</p></td>
-<td><p>27.8</p></td>
+<td><p>14.5</p></td>
 <td><p>2e-06</p></td>
 <td><p>0.33%</p></td>
 </tr>
@@ -2550,8 +2550,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>12600</p></td>
 <td><p>1936</p></td>
-<td><p>33.0</p></td>
-<td><p>4e-06</p></td>
+<td><p>20.5</p></td>
+<td><p>3e-06</p></td>
 <td><p>0.16%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2560,8 +2560,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>3505</p></td>
-<td><p>24.1</p></td>
-<td><p>7e-07</p></td>
+<td><p>9.5</p></td>
+<td><p>9e-08</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2573,8 +2573,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2843</p></td>
-<td><p>26.4</p></td>
-<td><p>4e-07</p></td>
+<td><p>12.8</p></td>
+<td><p>3e-07</p></td>
 <td><p>1.24%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2583,8 +2583,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2754</p></td>
-<td><p>31.1</p></td>
-<td><p>5e-07</p></td>
+<td><p>18.7</p></td>
+<td><p>1e-06</p></td>
 <td><p>0.11%</p></td>
 </tr>
 <tr class="row-odd"><td><p>IS</p></td>
@@ -2593,8 +2593,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2604</p></td>
-<td><p>45.5</p></td>
-<td><p>6e-06</p></td>
+<td><p>26.2</p></td>
+<td><p>3e-07</p></td>
 <td><p>0.11%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2603,8 +2603,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>2568</p></td>
-<td><p>24.3</p></td>
-<td><p>2e-04</p></td>
+<td><p>10.1</p></td>
+<td><p>1e-04</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2616,8 +2616,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2195</p></td>
-<td><p>27.1</p></td>
-<td><p>7e-05</p></td>
+<td><p>13.9</p></td>
+<td><p>5e-05</p></td>
 <td><p>0.35%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2626,7 +2626,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2073</p></td>
-<td><p>32.9</p></td>
+<td><p>20.8</p></td>
 <td><p>3e-05</p></td>
 <td><p>0.02%</p></td>
 </tr>
@@ -2636,8 +2636,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2036</p></td>
-<td><p>44.2</p></td>
-<td><p>1e-05</p></td>
+<td><p>29.4</p></td>
+<td><p>4e-05</p></td>
 <td><p>0.03%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2646,8 +2646,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>4339</p></td>
-<td><p>26.0</p></td>
-<td><p>3e-08</p></td>
+<td><p>8.8</p></td>
+<td><p>2e-08</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2659,8 +2659,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>3009</p></td>
-<td><p>27.8</p></td>
-<td><p>2e-07</p></td>
+<td><p>11.1</p></td>
+<td><p>1e-07</p></td>
 <td><p>3.42%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2669,8 +2669,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2898</p></td>
-<td><p>31.2</p></td>
-<td><p>2e-07</p></td>
+<td><p>18.6</p></td>
+<td><p>5e-08</p></td>
 <td><p>0.46%</p></td>
 </tr>
 <tr class="row-odd"><td><p>IS</p></td>
@@ -2679,8 +2679,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2859</p></td>
-<td><p>36.8</p></td>
-<td><p>1e-07</p></td>
+<td><p>25.5</p></td>
+<td><p>4e-07</p></td>
 <td><p>0.18%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2689,8 +2689,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>3313</p></td>
-<td><p>23.8</p></td>
-<td><p>9e-06</p></td>
+<td><p>9.4</p></td>
+<td><p>6e-06</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2702,7 +2702,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2562</p></td>
-<td><p>25.5</p></td>
+<td><p>12.4</p></td>
 <td><p>3e-05</p></td>
 <td><p>0.56%</p></td>
 </tr>
@@ -2712,8 +2712,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2391</p></td>
-<td><p>33.4</p></td>
-<td><p>3e-05</p></td>
+<td><p>18.3</p></td>
+<td><p>8e-05</p></td>
 <td><p>0.14%</p></td>
 </tr>
 <tr class="row-odd"><td><p>IS</p></td>
@@ -2722,8 +2722,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2374</p></td>
-<td><p>39.7</p></td>
-<td><p>8e-06</p></td>
+<td><p>28.5</p></td>
+<td><p>1e-05</p></td>
 <td><p>0.08%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -2732,8 +2732,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>3453</p></td>
-<td><p>24.2</p></td>
-<td><p>4e-07</p></td>
+<td><p>9.6</p></td>
+<td><p>1e-07</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2745,8 +2745,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2832</p></td>
-<td><p>26.2</p></td>
-<td><p>5e-07</p></td>
+<td><p>12.9</p></td>
+<td><p>4e-07</p></td>
 <td><p>0.45%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -2755,8 +2755,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2714</p></td>
-<td><p>31.3</p></td>
-<td><p>2e-06</p></td>
+<td><p>19.0</p></td>
+<td><p>5e-07</p></td>
 <td><p>0.08%</p></td>
 </tr>
 <tr class="row-odd"><td><p>ES</p></td>
@@ -2765,8 +2765,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2708</p></td>
-<td><p>38.3</p></td>
-<td><p>3e-05</p></td>
+<td><p>26.4</p></td>
+<td><p>2e-05</p></td>
 <td><p>0.08%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -2775,8 +2775,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>2471</p></td>
-<td><p>24.4</p></td>
-<td><p>1e-04</p></td>
+<td><p>10.0</p></td>
+<td><p>2e-04</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2788,8 +2788,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2258</p></td>
-<td><p>27.3</p></td>
-<td><p>4e-05</p></td>
+<td><p>14.0</p></td>
+<td><p>2e-05</p></td>
 <td><p>0.38%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -2798,8 +2798,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2190</p></td>
-<td><p>33.0</p></td>
-<td><p>3e-05</p></td>
+<td><p>21.1</p></td>
+<td><p>2e-05</p></td>
 <td><p>0.02%</p></td>
 </tr>
 <tr class="row-odd"><td><p>ES</p></td>
@@ -2808,8 +2808,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2172</p></td>
-<td><p>40.9</p></td>
-<td><p>4e-05</p></td>
+<td><p>30.6</p></td>
+<td><p>5e-05</p></td>
 <td><p>0.03%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -2818,8 +2818,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>4304</p></td>
-<td><p>23.1</p></td>
-<td><p>9e-08</p></td>
+<td><p>8.8</p></td>
+<td><p>2e-09</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2831,8 +2831,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>3086</p></td>
-<td><p>26.2</p></td>
-<td><p>8e-08</p></td>
+<td><p>12.2</p></td>
+<td><p>9e-08</p></td>
 <td><p>0.78%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -2841,8 +2841,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2930</p></td>
-<td><p>28.7</p></td>
-<td><p>1e-07</p></td>
+<td><p>15.8</p></td>
+<td><p>2e-07</p></td>
 <td><p>0.43%</p></td>
 </tr>
 <tr class="row-odd"><td><p>ES</p></td>
@@ -2851,8 +2851,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2897</p></td>
-<td><p>34.2</p></td>
-<td><p>7e-08</p></td>
+<td><p>22.0</p></td>
+<td><p>6e-08</p></td>
 <td><p>0.28%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -2861,8 +2861,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>3316</p></td>
-<td><p>24.2</p></td>
-<td><p>2e-05</p></td>
+<td><p>9.4</p></td>
+<td><p>6e-06</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2874,8 +2874,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2635</p></td>
-<td><p>26.4</p></td>
-<td><p>4e-06</p></td>
+<td><p>12.6</p></td>
+<td><p>1e-05</p></td>
 <td><p>0.54%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -2884,8 +2884,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2514</p></td>
-<td><p>32.3</p></td>
-<td><p>1e-05</p></td>
+<td><p>18.5</p></td>
+<td><p>2e-05</p></td>
 <td><p>0.28%</p></td>
 </tr>
 <tr class="row-odd"><td><p>ES</p></td>
@@ -2894,8 +2894,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2500</p></td>
-<td><p>38.3</p></td>
-<td><p>1e-05</p></td>
+<td><p>27.0</p></td>
+<td><p>8e-06</p></td>
 <td><p>0.18%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2904,8 +2904,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>3682</p></td>
-<td><p>24.6</p></td>
-<td><p>2e-07</p></td>
+<td><p>10.1</p></td>
+<td><p>7e-07</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2917,8 +2917,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2931</p></td>
-<td><p>30.4</p></td>
-<td><p>2e-07</p></td>
+<td><p>16.5</p></td>
+<td><p>8e-08</p></td>
 <td><p>1.18%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2927,8 +2927,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2837</p></td>
-<td><p>47.3</p></td>
-<td><p>5e-06</p></td>
+<td><p>34.4</p></td>
+<td><p>6e-07</p></td>
 <td><p>0.11%</p></td>
 </tr>
 <tr class="row-odd"><td><p>IS</p></td>
@@ -2937,8 +2937,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2692</p></td>
-<td><p>87.6</p></td>
-<td><p>3e-05</p></td>
+<td><p>77.1</p></td>
+<td><p>2e-06</p></td>
 <td><p>0.10%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2947,8 +2947,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>2678</p></td>
-<td><p>25.1</p></td>
-<td><p>8e-05</p></td>
+<td><p>10.6</p></td>
+<td><p>1e-04</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2960,8 +2960,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2278</p></td>
-<td><p>31.2</p></td>
-<td><p>2e-04</p></td>
+<td><p>17.6</p></td>
+<td><p>6e-05</p></td>
 <td><p>0.29%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2970,7 +2970,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2143</p></td>
-<td><p>48.8</p></td>
+<td><p>37.5</p></td>
 <td><p>3e-05</p></td>
 <td><p>0.02%</p></td>
 </tr>
@@ -2980,8 +2980,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2125</p></td>
-<td><p>90.9</p></td>
-<td><p>2e-04</p></td>
+<td><p>80.8</p></td>
+<td><p>6e-05</p></td>
 <td><p>0.02%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -2990,8 +2990,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>4633</p></td>
-<td><p>24.0</p></td>
-<td><p>4e-08</p></td>
+<td><p>9.3</p></td>
+<td><p>8e-08</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3003,8 +3003,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>3135</p></td>
-<td><p>29.0</p></td>
-<td><p>1e-07</p></td>
+<td><p>14.7</p></td>
+<td><p>2e-07</p></td>
 <td><p>3.25%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -3013,7 +3013,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>3019</p></td>
-<td><p>44.3</p></td>
+<td><p>31.0</p></td>
 <td><p>9e-08</p></td>
 <td><p>0.45%</p></td>
 </tr>
@@ -3023,7 +3023,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2928</p></td>
-<td><p>83.4</p></td>
+<td><p>70.9</p></td>
 <td><p>3e-08</p></td>
 <td><p>0.18%</p></td>
 </tr>
@@ -3033,8 +3033,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>3536</p></td>
-<td><p>25.0</p></td>
-<td><p>3e-06</p></td>
+<td><p>9.9</p></td>
+<td><p>4e-06</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3046,8 +3046,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2633</p></td>
-<td><p>30.3</p></td>
-<td><p>3e-05</p></td>
+<td><p>16.3</p></td>
+<td><p>1e-05</p></td>
 <td><p>0.49%</p></td>
 </tr>
 <tr class="row-even"><td><p>IS</p></td>
@@ -3056,8 +3056,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2485</p></td>
-<td><p>47.8</p></td>
-<td><p>2e-05</p></td>
+<td><p>34.0</p></td>
+<td><p>3e-05</p></td>
 <td><p>0.13%</p></td>
 </tr>
 <tr class="row-odd"><td><p>IS</p></td>
@@ -3066,7 +3066,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2467</p></td>
-<td><p>88.8</p></td>
+<td><p>75.9</p></td>
 <td><p>2e-05</p></td>
 <td><p>0.08%</p></td>
 </tr>
@@ -3076,8 +3076,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>3710</p></td>
-<td><p>24.7</p></td>
-<td><p>9e-07</p></td>
+<td><p>10.0</p></td>
+<td><p>1e-06</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3089,7 +3089,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2948</p></td>
-<td><p>30.3</p></td>
+<td><p>16.6</p></td>
 <td><p>2e-07</p></td>
 <td><p>0.40%</p></td>
 </tr>
@@ -3099,8 +3099,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2850</p></td>
-<td><p>47.2</p></td>
-<td><p>2e-06</p></td>
+<td><p>34.4</p></td>
+<td><p>5e-06</p></td>
 <td><p>0.08%</p></td>
 </tr>
 <tr class="row-odd"><td><p>ES</p></td>
@@ -3109,8 +3109,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2833</p></td>
-<td><p>88.5</p></td>
-<td><p>2e-05</p></td>
+<td><p>77.5</p></td>
+<td><p>5e-05</p></td>
 <td><p>0.08%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -3119,8 +3119,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>2660</p></td>
-<td><p>24.6</p></td>
-<td><p>2e-04</p></td>
+<td><p>10.6</p></td>
+<td><p>1e-04</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3132,7 +3132,7 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2327</p></td>
-<td><p>31.3</p></td>
+<td><p>17.8</p></td>
 <td><p>2e-05</p></td>
 <td><p>0.32%</p></td>
 </tr>
@@ -3142,8 +3142,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2242</p></td>
-<td><p>52.5</p></td>
-<td><p>5e-05</p></td>
+<td><p>36.4</p></td>
+<td><p>2e-05</p></td>
 <td><p>0.02%</p></td>
 </tr>
 <tr class="row-odd"><td><p>ES</p></td>
@@ -3152,8 +3152,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2242</p></td>
-<td><p>93.9</p></td>
-<td><p>2e-04</p></td>
+<td><p>80.5</p></td>
+<td><p>3e-05</p></td>
 <td><p>0.02%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -3162,8 +3162,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>4593</p></td>
-<td><p>24.2</p></td>
-<td><p>2e-07</p></td>
+<td><p>9.3</p></td>
+<td><p>1e-07</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3175,8 +3175,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>3194</p></td>
-<td><p>28.5</p></td>
-<td><p>2e-07</p></td>
+<td><p>14.9</p></td>
+<td><p>3e-07</p></td>
 <td><p>0.77%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -3185,8 +3185,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>3047</p></td>
-<td><p>44.3</p></td>
-<td><p>8e-08</p></td>
+<td><p>30.9</p></td>
+<td><p>1e-07</p></td>
 <td><p>0.42%</p></td>
 </tr>
 <tr class="row-odd"><td><p>ES</p></td>
@@ -3195,8 +3195,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>3022</p></td>
-<td><p>83.2</p></td>
-<td><p>1e-08</p></td>
+<td><p>71.1</p></td>
+<td><p>6e-09</p></td>
 <td><p>0.28%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -3205,8 +3205,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>8, 4, 4</p></td>
 <td><p>5856</p></td>
 <td><p>3535</p></td>
-<td><p>24.7</p></td>
-<td><p>5e-06</p></td>
+<td><p>9.9</p></td>
+<td><p>1e-05</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3218,8 +3218,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>10, 6, 4</p></td>
 <td><p>9060</p></td>
 <td><p>2725</p></td>
-<td><p>30.2</p></td>
-<td><p>6e-06</p></td>
+<td><p>16.4</p></td>
+<td><p>2e-05</p></td>
 <td><p>0.52%</p></td>
 </tr>
 <tr class="row-even"><td><p>ES</p></td>
@@ -3228,8 +3228,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>12, 8, 5</p></td>
 <td><p>14040</p></td>
 <td><p>2595</p></td>
-<td><p>47.1</p></td>
-<td><p>1e-05</p></td>
+<td><p>33.7</p></td>
+<td><p>8e-06</p></td>
 <td><p>0.28%</p></td>
 </tr>
 <tr class="row-odd"><td><p>ES</p></td>
@@ -3238,8 +3238,8 @@ with open('results/sewall1968_blade_cylinder_frequencies.csv', 'w', newline='') 
 <td><p>14, 10, 6</p></td>
 <td><p>20160</p></td>
 <td><p>2549</p></td>
-<td><p>92.9</p></td>
-<td><p>1e-05</p></td>
+<td><p>81.4</p></td>
+<td><p>2e-05</p></td>
 <td><p>0.18%</p></td>
 </tr>
 </tbody>
@@ -5066,8 +5066,8 @@ display(markdown_table(['ends', 'shell', 'variant', 'test, Hz at (m, n)', 'panel
 <section id="The-stringers-as-BladeStiff2D-stiffeners-of-a-StiffPanelBay">
 <h2>The stringers as <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> stiffeners of a <code class="docutils literal notranslate"><span class="pre">StiffPanelBay</span></code><a class="headerlink" href="#The-stringers-as-BladeStiff2D-stiffeners-of-a-StiffPanelBay" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">panels</span></code> has a second model of a skin with blade stringers: a <code class="docutils literal notranslate"><span class="pre">StiffPanelBay</span></code>, whose skin is a single Ritz domain (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>, as the skin panels above) divided into panels between the stringers, and whose stringers are <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> stiffeners. The flange of a <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> is a plate (<code class="docutils literal notranslate"><span class="pre">plate_clpt_donnell</span></code>) with its own Ritz functions, normal to the skin, connected to the skin along its root by penalty stiffnesses that make the three displacements and the rotation
-about the stringer axis continuous, the rotation of the skin with the Sanders kinematics (<code class="docutils literal notranslate"><span class="pre">bladestiff2d_clt_sanders</span></code>, see <code class="docutils literal notranslate"><span class="pre">panels.stiffener.BladeStiff2D</span></code>). The flange stands inside the cylinder, so the IS shell is modelled. The flange of a <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> starts at the middle surface of the skin, so its width is <span class="math notranslate nohighlight">\(h_b = h/2 +\)</span> height <span class="math notranslate nohighlight">\(= 0.2887\)</span> in (thickness <span class="math notranslate nohighlight">\(t_b\)</span>), from the middle surface to the stringer tip: it overlaps the skin over <span class="math notranslate nohighlight">\(h/2\)</span>, whereas the
-<code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> blades above start at the skin surface (<span class="math notranslate nohighlight">\(h_b = 0.2754\)</span> in); the two models compare different blade geometries. The skin keeps <span class="math notranslate nohighlight">\(D_y/D = 1\)</span>.</p>
+about the stringer axis continuous, the rotation of the skin with the Sanders kinematics (<code class="docutils literal notranslate"><span class="pre">bladestiff2d_clt_sanders</span></code>, see <code class="docutils literal notranslate"><span class="pre">panels.stiffener.BladeStiff2D</span></code>). The flange stands inside the cylinder, so the IS shell is modelled. Each flange is connected to the inner face of the skin (option <code class="docutils literal notranslate"><span class="pre">face='lower'</span></code> of <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code>, the face of the skin on the side of the flange), so its width is the stringer height of Table I, <span class="math notranslate nohighlight">\(h_b\)</span> = 0.2754 in (thickness <span class="math notranslate nohighlight">\(t_b\)</span>), from the skin surface to
+the stringer tip, as the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> blades above: the two models have the same blade geometry. The skin keeps <span class="math notranslate nohighlight">\(D_y/D = 1\)</span>.</p>
 <p>The skin of a <code class="docutils literal notranslate"><span class="pre">StiffPanelBay</span></code> is one domain, so the model is a sector of the cylinder between two symmetry planes through the middle of a skin bay (<span class="math notranslate nohighlight">\(v = w_{,y} = 0\)</span>): a sector of <span class="math notranslate nohighlight">\(\pi/6\)</span> with 5 of the 60 stringers, which contains the modes with <span class="math notranslate nohighlight">\(n\)</span> a multiple of 6, among them the lowest measured simply supported mode of the IS shell, <span class="math notranslate nohighlight">\((m, n) = (1, 6)\)</span>, 137.0 and 147.0 Hz (dual resonance, Table II, p. 31). The ends of the skin are those of the test, <span class="math notranslate nohighlight">\(v = w = 0\)</span> and
 <span class="math notranslate nohighlight">\(u\)</span> free. The ends of each flange take the flags of the bay through the connection at its root (<span class="math notranslate nohighlight">\(u_f = u\)</span>, <span class="math notranslate nohighlight">\(v_f = -w\)</span>, <span class="math notranslate nohighlight">\(w_f = v\)</span>, the default of <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code>): <span class="math notranslate nohighlight">\(u_f\)</span> free and <span class="math notranslate nohighlight">\(v_f = w_f = 0\)</span> over the height of the blade, the derivatives along <span class="math notranslate nohighlight">\(x\)</span> free. The ring of the test on the stiffened side bears on the stringer tips (boundary conditions above), so <span class="math notranslate nohighlight">\(v_f = 0\)</span> is the condition of the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> blades above; <span class="math notranslate nohighlight">\(w_f = 0\)</span>, the stringer
 held also circumferentially at its ends, is added by the default of <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code>, and its effect is computed below by freeing it.</p>
@@ -5091,8 +5091,9 @@ def set_flags(obj, edges, **fixed):
 def bladestiff2d_sector(m, n, mf, nf, free_wf=False):
     t = TABLE_I['IS']
     R, h, L = t['R']*IN, t['h']*IN, LENGTH['SS']*IN
-    # the flange of a BladeStiff2D starts at the middle surface of the skin
-    tb, hb = BLADE['IS'][0], (t['h']/2 + t['height'])*IN
+    # the flange of each BladeStiff2D stands on the inner face of the skin
+    # (face='lower'), its height measured from that face
+    tb, hb = BLADE['IS'][0], t['height']*IN
     b = R*np.pi/6
     ys = [(k + 0.5)*b/5 for k in range(5)]
     lam = bu.isotropic(E, NU)
@@ -5106,7 +5107,8 @@ def bladestiff2d_sector(m, n, mf, nf, free_wf=False):
     for y1, y2 in zip(edges[:-1], edges[1:]):
         bay.add_panel(y1, y2)
     for y in ys:
-        s = bay.add_bladestiff2d(ys=y, bf=hb, fstack=[0.], fplyt=tb, flaminaprop=lam, mf=mf, nf=nf)
+        s = bay.add_bladestiff2d(ys=y, bf=hb, fstack=[0.], fplyt=tb, flaminaprop=lam, mf=mf, nf=nf,
+                                 face='lower')
         if free_wf:
             s.flange.x1w = s.flange.x2w = 1.
     t0 = time.time()
@@ -5161,9 +5163,9 @@ print('flange ends with w_f free, %d x %d, %d x %d: %.2f Hz (%+.2f%%)'
 <tbody>
 <tr class="row-even"><td><p>10 x 8, 10 x 5</p></td>
 <td><p>990</p></td>
-<td><p>140.00</p></td>
+<td><p>139.80</p></td>
 <td><p>(1, 6)</p></td>
-<td><p>1.9</p></td>
+<td><p>1.8</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -5171,23 +5173,23 @@ print('flange ends with w_f free, %d x %d, %d x %d: %.2f Hz (%+.2f%%)'
 </tr>
 <tr class="row-odd"><td><p>12 x 10, 12 x 6</p></td>
 <td><p>1440</p></td>
-<td><p>139.99</p></td>
+<td><p>139.79</p></td>
 <td><p>(1, 6)</p></td>
-<td><p>6.3</p></td>
+<td><p>6.2</p></td>
 <td><p>-0.01%</p></td>
 </tr>
 <tr class="row-even"><td><p>14 x 12, 14 x 7</p></td>
 <td><p>1974</p></td>
-<td><p>139.98</p></td>
+<td><p>139.78</p></td>
 <td><p>(1, 6)</p></td>
-<td><p>17.3</p></td>
+<td><p>17.4</p></td>
 <td><p>-0.01%</p></td>
 </tr>
 <tr class="row-odd"><td><p>16 x 12, 16 x 8</p></td>
 <td><p>2496</p></td>
-<td><p>139.98</p></td>
+<td><p>139.78</p></td>
 <td><p>(1, 6)</p></td>
-<td><p>25.6</p></td>
+<td><p>26.1</p></td>
 <td><p>+0.00%</p></td>
 </tr>
 </tbody>
@@ -5200,10 +5202,10 @@ print('flange ends with w_f free, %d x %d, %d x %d: %.2f Hz (%+.2f%%)'
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-flange ends with w_f free, 16 x 12, 16 x 8: 137.95 Hz (-1.45%)
+flange ends with w_f free, 16 x 12, 16 x 8: 137.84 Hz (-1.38%)
 </pre></div></div>
 </div>
-<p>The lowest frequency of the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> sector against the test and against the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> half cylinder of this notebook (<span class="math notranslate nohighlight">\(D_y/D = 1\)</span>, last step of the convergence study, blades from the skin surface, against the flanges from the middle surface of the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> sector), with the relative differences:</p>
+<p>The lowest frequency of the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> sector against the test and against the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> half cylinder of this notebook (<span class="math notranslate nohighlight">\(D_y/D = 1\)</span>, last step of the convergence study; in both models the blades start at the skin surface), with the relative differences:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
@@ -5224,7 +5226,7 @@ display(markdown_table(['reference', 'f, Hz', '`BladeStiff2D` vs reference'], ro
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<p><strong>IS shell, SS, :math:`(m, n) = (1, 6)`: ``BladeStiff2D`` sector 139.98 Hz</strong></p>
+<p><strong>IS shell, SS, :math:`(m, n) = (1, 6)`: ``BladeStiff2D`` sector 139.78 Hz</strong></p>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -5241,28 +5243,28 @@ display(markdown_table(['reference', 'f, Hz', '`BladeStiff2D` vs reference'], ro
 <tbody>
 <tr class="row-even"><td><p>test, mean of the dual resonance (Table II)</p></td>
 <td><p>142.0</p></td>
-<td><p>-1.4%</p></td>
+<td><p>-1.6%</p></td>
 </tr>
 <tr class="row-odd"><td><p>test, lower resonance</p></td>
 <td><p>137.0</p></td>
-<td><p>+2.2%</p></td>
+<td><p>+2.0%</p></td>
 </tr>
 <tr class="row-even"><td><p>test, upper resonance</p></td>
 <td><p>147.0</p></td>
-<td><p>-4.8%</p></td>
+<td><p>-4.9%</p></td>
 </tr>
 <tr class="row-odd"><td><p>panels, <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> half cylinder, plate blades</p></td>
 <td><p>139.07</p></td>
-<td><p>+0.65%</p></td>
+<td><p>+0.51%</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> sector converges within 0.01 % from the first step, and lies within the dual resonance of the test, 1.4 % below its mean, and 0.65 % above the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> half cylinder, whose blades start at the skin surface (the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> flanges at its middle surface, <span class="math notranslate nohighlight">\(h/2\)</span> = 0.0133 in wider), are connected exactly (null space) where the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> flanges are connected by penalties, and whose blade ends leave <span class="math notranslate nohighlight">\(w_f\)</span> free. With <span class="math notranslate nohighlight">\(w_f\)</span> free at the ends of
-the flanges, as the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> blades, the sector gives 137.95 Hz, 1.45 % lower than with the default <span class="math notranslate nohighlight">\(w_f = 0\)</span> and 0.8 % below the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> half cylinder; the test does not say whether the ring holds the stringer tips circumferentially, and the two values bracket the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> model. The bfsccylinder implementation of this case (notebook <code class="docutils literal notranslate"><span class="pre">sewall1968_stiffened_cylinder_frequencies</span></code> of bfsccylinder) gives 139.7 Hz for this mode, 0.2 % below the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> sector;
-its stringer plates also start at the middle surface of the skin, the geometry of the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> flanges. The <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> model is limited to blades on one side of the skin (inside for a cylinder) and to a skin that is a single Ritz domain, which here restricts it to a sector between symmetry planes and to the wave numbers <span class="math notranslate nohighlight">\(n\)</span> that the sector contains; the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> assembly above has neither restriction.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> sector converges within 0.01 % from the first step, and lies within the dual resonance of the test, 1.6 % below its mean, and 0.51 % above the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> half cylinder, whose blades, from the skin surface as the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> flanges, are connected exactly (null space) where the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> flanges are connected by penalties, and whose blade ends leave <span class="math notranslate nohighlight">\(w_f\)</span> free. With <span class="math notranslate nohighlight">\(w_f\)</span> free at the ends of the flanges, as the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> blades, the sector
+gives 137.84 Hz, 1.38 % lower than with the default <span class="math notranslate nohighlight">\(w_f = 0\)</span> and 0.9 % below the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> half cylinder; the test does not say whether the ring holds the stringer tips circumferentially, and the two values bracket the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> model. The bfsccylinder implementation of this case (notebook <code class="docutils literal notranslate"><span class="pre">sewall1968_stiffened_cylinder_frequencies</span></code> of bfsccylinder) gives 139.7 Hz for this mode, 0.1 % below the <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> sector; its stringer plates start at the middle surface of the
+skin, overlapping it over <span class="math notranslate nohighlight">\(h/2\)</span>. The <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> model is limited to blades on one side of the skin (inside for a cylinder) and to a skin that is a single Ritz domain, which here restricts it to a sector between symmetry planes and to the wave numbers <span class="math notranslate nohighlight">\(n\)</span> that the sector contains; the <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> assembly above has neither restriction.</p>
 </section>
 <section id="Comparison-with-the-analysis-of-Sewall-and-Naumann-(digitised-curves)">
 <h2>Comparison with the analysis of Sewall and Naumann (digitised curves)<a class="headerlink" href="#Comparison-with-the-analysis-of-Sewall-and-Naumann-(digitised-curves)" title="Link to this heading">#</a></h2>
@@ -8109,8 +8111,8 @@ print('m = 1, n = 3: panels %.1f Hz (D_y/D = 1), %.1f Hz (D_y/D of App. A), with
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-D_y/D = 1, no in-surface inertia of the skin: 38 s, largest relative residual 3e-06
-D_y/D, App. A, no in-surface inertia of the skin: 94 s, largest relative residual 7e-08
+D_y/D = 1, no in-surface inertia of the skin: 27 s, largest relative residual 1e-06
+D_y/D, App. A, no in-surface inertia of the skin: 78 s, largest relative residual 5e-06
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">

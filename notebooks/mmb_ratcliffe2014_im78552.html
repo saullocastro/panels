@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Mixed-mode delamination of IM7/8552: MMB tests of Ratcliffe and Johnston, DCB of Murri and ENF of O’Brien et al. &#8212; panels 0.18.4 documentation</title>
+    <title>Mixed-mode delamination of IM7/8552: MMB tests of Ratcliffe and Johnston, DCB of Murri and ENF of O’Brien et al. &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=465f61ae"></script>
+    <script src="../_static/documentation_options.js?v=e227e5b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -2254,8 +2254,8 @@ Linux 3.10.0-1160.119.1.el7.x86_64</p></td>
 <li><p><strong>Tests.</strong> The peak loads of the three MMB tests lie 16% (20%), 5.5% (50%) and 21% (80%) below LEFM and both <code class="docutils literal notranslate"><span class="pre">panels</span></code> models, and their secant stiffness at the peak, 48, 180 and 264 N/mm, is 34-42% below the initial stiffness of LEFM (82.5, 272.5 and 451.3 N/mm): the tests are much more compliant than any of the models. A cause on the side of the tests is likely but could not be resolved: the elastic constants are a substitute, the crack lengths of the precracked specimens (50 and 80%) are
 not published, the lever weight is unknown, and the displacement may include the compliance of the machine. The toughnesses come from other test series (Murri 2013; O’Brien et al. 2010). No input was adjusted to reduce these differences.</p></li>
 <li><p><strong>Robustness.</strong> With FSDT arms under control of the load-point displacement, the DCB and the MMB at 20 and 50% slow down after the peak to increments of <span class="math notranslate nohighlight">\(10^{-5}\)</span> mm, the load falling at a nearly constant displacement as rows of integration points fail one after the other, and stop when the increment would fall below the minimum (status in the table above); the peaks are reached. The MMB at 80% passes the snap-back with the control of the separation at the load line. The ENF has
-<span class="math notranslate nohighlight">\(a_0/L\)</span> = 0.5 and snaps back at the onset of propagation. The control of the separation at the load line follows the snap-back to <span class="math notranslate nohighlight">\(a\)</span> = 50 mm, with a peak of 1450.3 N at <span class="math notranslate nohighlight">\(\delta\)</span> = 1.21 mm with CLPT arms and 1449.5 N at <span class="math notranslate nohighlight">\(\delta\)</span> = 1.28 mm with FSDT arms. Under control of the load-point displacement, the FSDT run had stopped at the onset, with the crack length still <span class="math notranslate nohighlight">\(a_0\)</span>, at 1449.7 N. The study of the mixed-mode model reported 1435.3 N for the CLPT ENF, from a run
-with an earlier version of <code class="docutils literal notranslate"><span class="pre">panels</span></code> (commit 3a68707) whose increments of the controlled separation stepped over the peak, from 1435.3 N at <span class="math notranslate nohighlight">\(a = a_0\)</span> directly to <span class="math notranslate nohighlight">\(a\)</span> = 30.6 mm; the run here, with the tangent of the pristine interface corrected in commit cb23e30, resolves the peak with smaller increments. Between these commits the load-line control of the ENF took no step at all, the controlled opening being zero in the linear solution.</p></li>
+<span class="math notranslate nohighlight">\(a_0/L\)</span> = 0.5 and snaps back at the onset of propagation. The control of the separation at the load line follows the snap-back to <span class="math notranslate nohighlight">\(a\)</span> = 50 mm, with a peak of 1450.3 N at <span class="math notranslate nohighlight">\(\delta\)</span> = 1.21 mm with CLPT arms and 1449.5 N at <span class="math notranslate nohighlight">\(\delta\)</span> = 1.28 mm with FSDT arms. Under control of the load-point displacement, the FSDT run had stopped at the onset, with the crack length still <span class="math notranslate nohighlight">\(a_0\)</span>, at 1449.7 N. The peak needs small increments of the controlled separation: increments that
+step over it miss it, as in a CLPT run of the study of the mixed-mode model, which went from 1435.3 N at <span class="math notranslate nohighlight">\(a = a_0\)</span> directly to <span class="math notranslate nohighlight">\(a\)</span> = 30.6 mm.</p></li>
 </ul>
 </section>
 </section>

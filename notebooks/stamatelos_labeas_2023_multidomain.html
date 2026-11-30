@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Reproducing Stamatelos &amp; Labeas (2023) with panels.multidomain.MultiDomain &#8212; panels 0.18.4 documentation</title>
+    <title>Reproducing Stamatelos &amp; Labeas (2023) with panels.multidomain.MultiDomain &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=465f61ae"></script>
+    <script src="../_static/documentation_options.js?v=e227e5b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -1782,7 +1782,7 @@ MultiDomain = partial(MultiDomain, conn_method='penalty')
 # single source of truth: published values, laminates and the single-domain model
 import test_stamatelos_labeas_2023 as spb
 from test_stamatelos_labeas_2023 import (PAPER, LAMINATES, PLY_T,
-        LAMINAPROP_311, A_311, B_311, LAMINAPROP_312, STACK_312, T_312, A_312,
+        LAMINAPROP_311, A_311, B_311, LAMINAPROP_312, STACK_312, A_312,
         B_312, H_321, A_322, B_322, N_STIFF_322, STIFF_STACK_322)
 
 np.set_printoptions(precision=5, suppress=True)
@@ -1798,7 +1798,7 @@ T0 = time.time()
 <h2>1. Helper functions<a class="headerlink" href="#1.-Helper-functions" title="Link to this heading">#</a></h2>
 <p><strong>Domains.</strong> Every skin strip, blade and sub-laminate is a simply supported <code class="docutils literal notranslate"><span class="pre">plate_clpt_donnell</span></code> <code class="docutils literal notranslate"><span class="pre">Shell</span></code>. An edge that is connected to another domain is <em>released</em> (<code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">v</span> <span class="pre">=</span> <span class="pre">w</span></code> free), because the connection is then what enforces compatibility.</p>
 <p><strong>Linearly varying load.</strong> Eq. (18) of the paper, <span class="math notranslate nohighlight">\(N_x(y) = N_x\,(1 - \varphi\,y/b)\)</span>, is integrated per domain with the Bardell functions, with the weight evaluated at the <em>global</em> <code class="docutils literal notranslate"><span class="pre">y</span></code> of the domain, <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">y0</span> <span class="pre">+</span> <span class="pre">b_domain</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">eta)/2</span></code>. For a single domain this is exactly the <code class="docutils literal notranslate"><span class="pre">kG_linear</span></code> of the companion notebook; for the rotated model (<code class="docutils literal notranslate"><span class="pre">direction='y'</span></code>) the same load acts as <span class="math notranslate nohighlight">\(N_y(x)\)</span>.</p>
-<p><strong>Blade as a plate.</strong> The <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> connection ties the blade root to the skin <em>mid-surface</em>, so the blade domain is extended by <code class="docutils literal notranslate"><span class="pre">t_skin/2</span></code> to reach the same tip as a blade of height <code class="docutils literal notranslate"><span class="pre">h</span></code> standing on the skin surface, which is the geometry of the paper and of <code class="docutils literal notranslate"><span class="pre">BladeStiff1D</span></code>. The blade ends are simply supported but free to move along the blade axis: forcing <code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">0</span></code> over the whole height would clamp the blade against bending, which the skin does not do.</p>
+<p><strong>Blade as a plate.</strong> The <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> connection, with the key <code class="docutils literal notranslate"><span class="pre">face='lower'</span></code>, ties the blade root to the lower face of the skin, so the blade domain has the height <code class="docutils literal notranslate"><span class="pre">h</span></code> of a blade standing on the skin surface, which is the geometry of the paper and of <code class="docutils literal notranslate"><span class="pre">BladeStiff1D</span></code>. The blade ends are simply supported but free to move along the blade axis: forcing <code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">0</span></code> over the whole height would clamp the blade against bending, which the skin does not do.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
@@ -1884,10 +1884,10 @@ def strips(a, b, stack, nstrip, m, n, along, factor, laminaprop=LAMINAPROP_312):
     return skins, conn
 
 
-def blade(length, height, stack, m, n, along, laminaprop=LAMINAPROP_312,
-          t_skin=T_312):
+def blade(length, height, stack, m, n, along, laminaprop=LAMINAPROP_312):
     # Blade as a plate domain, attached by its edge y = 0 ('x') or x = 0 ('y')
-    h = height + t_skin/2
+    # to the lower face of the skin: the domain has the height of the blade
+    h = height
     if along == 'x':
         f = plate(length, h, stack, m, n, laminaprop, x0=0., y0=0., group='blade')
         release(f, 'y1', 'y2')
@@ -2301,7 +2301,7 @@ for reference, the monolithic skin supported on its own mid-surface: mode 1 = 14
     st = spb.add_stiffeners(skin, 1, H_321, STACK_312, PLY_T,
                             LAMINAPROP_312)[0]
     Et_skin = spb.Et_reduced(STACK_312, PLY_T, LAMINAPROP_312)
-    return -st.E1*H_321/Et_skin/(H_321 + T_312/2)
+    return -st.E1*H_321/Et_skin/H_321
 
 
 def single_blade(variant, phi, load_blade, factor=1.):
@@ -2310,7 +2310,8 @@ def single_blade(variant, phi, load_blade, factor=1.):
                              along='x', factor=factor)
         f = blade(A_312, H_321, rotate(STACK_312), 6, 12, along='y')
         conn.append(dict(p1=skins[0], p2=f, func='BFxcte', xcte1=skins[0].a,
-                         xcte2=0., **penalties(skins[0], f, 'xcte', factor)))
+                         xcte2=0., face='lower',
+                         **penalties(skins[0], f, 'xcte', factor)))
         f.Nyy = blade_axial_load(load_blade)
     else:
         if variant == 'edge':
@@ -2324,7 +2325,8 @@ def single_blade(variant, phi, load_blade, factor=1.):
             ycte1 = B_312/2
         f = blade(A_312, H_321, STACK_312, 12, 6, along='x')
         conn.append(dict(p1=skins[0], p2=f, func='BFycte', ycte1=ycte1,
-                         ycte2=0., **penalties(skins[0], f, 'ycte', factor)))
+                         ycte2=0., face='lower',
+                         **penalties(skins[0], f, 'ycte', factor)))
         f.Nxx = blade_axial_load(load_blade)
     mdom = MultiDomain(skins + [f], conn)
     size = mdom.get_size()
@@ -2368,7 +2370,7 @@ for table, load in CASES:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-blade Nxx per unit skin Nxx when loaded (Eq. 8): -0.9435
+blade Nxx per unit skin Nxx when loaded (Eq. 8): -0.9959
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -2413,18 +2415,18 @@ show(rows, ['Table / load', 'max |rotated/edge - 1|', 'edge x100',
 Nx_cr in N/mm (x SCALE), blade as a plate, default penalties:
     Table / load    edge  interior  BladeStiff1D  paper R-R  edge %  interior %  paper FE  edge %  edge vs 1D %
 ---------------------------------------------------------------------------------------------------------------
-     4 / uniform  119.62    119.78        119.01     119.60    +0.0        +0.2   116.265    +2.9          +0.5
-  4 / triangular  178.33    179.45        179.21     172.92    +3.1        +3.8   171.755    +3.8          -0.5
-     5 / uniform  117.84    117.90        119.01     118.45    -0.5        -0.5   112.542    +4.7          -1.0
-  5 / triangular  175.78    176.89        179.19     184.05    -4.5        -3.9   168.747    +4.2          -1.9
+     4 / uniform  119.51    119.66        119.01     119.60    -0.1        +0.0   116.265    +2.8          +0.4
+  4 / triangular  178.26    179.40        179.21     172.92    +3.1        +3.7   171.755    +3.8          -0.5
+     5 / uniform  117.56    117.61        119.01     118.45    -0.7        -0.7   112.542    +4.5          -1.2
+  5 / triangular  175.47    176.59        179.19     184.05    -4.7        -4.1   168.747    +4.0          -2.1
 
 &#39;BFxcte&#39; (rotated) vs &#39;BFycte&#39; (edge), first three eigenvalues, and the effect of penalties x 100:
     Table / load  max |rotated/edge - 1|  edge x100  vs edge x1 %  vs paper R-R %  vs BladeStiff1D %
 ----------------------------------------------------------------------------------------------------
-     4 / uniform                7.20e-11     119.75         +0.11            +0.1               +0.6
-  4 / triangular                2.01e-10     179.11         +0.44            +3.6               -0.1
-     5 / uniform                7.99e-11     117.89         +0.04            -0.5               -0.9
-  5 / triangular                2.01e-10     176.58         +0.46            -4.1               -1.5
+     4 / uniform                1.78e-10     119.62         +0.10            +0.0               +0.5
+  4 / triangular                5.30e-10     179.04         +0.44            +3.5               -0.1
+     5 / uniform                2.12e-10     117.60         +0.03            -0.7               -1.2
+  5 / triangular                3.87e-10     176.29         +0.47            -4.2               -1.6
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -2457,9 +2459,9 @@ plt.show()
 <div class="highlight"><pre>
 w of the skin along the blade line, normalised by max|w| over the skin:
   table4 / uniform       0.0037
-  table4 / triangular    0.0302
+  table4 / triangular    0.0300
   table5 / uniform       0.0037
-  table5 / triangular    0.0294
+  table5 / triangular    0.0291
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -2480,16 +2482,15 @@ points of each curve. Penalties are raised by <code class="docutils literal notr
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>def figure7(stack, height, m=12, n=6, mf=12, nf=4, factor=PENALTY_FACTOR):
-    t_skin = len(stack)*PLY_T
     skins, conn = strips(A_322, B_322, stack, N_STIFF_322 + 1, m, n, 'y',
                          factor, laminaprop=LAMINAPROP_311)
     blades = []
     if height &gt; 0:
         for p in skins[:-1]:
             f = blade(A_322, height, STIFF_STACK_322, mf, nf, 'x',
-                      laminaprop=LAMINAPROP_311, t_skin=t_skin)
+                      laminaprop=LAMINAPROP_311)
             conn.append(dict(p1=p, p2=f, func='BFycte', ycte1=p.b, ycte2=0.,
-                             **penalties(p, f, 'ycte', factor)))
+                             face='lower', **penalties(p, f, 'ycte', factor)))
             blades.append(f)
     mdom = MultiDomain(skins + blades, conn)
     size = mdom.get_size()
@@ -2531,9 +2532,9 @@ show(rows, ['lamination'] + ['h=%.0f' % (h*1e3) for h in heights])
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/home/saullogiovanip/align2026/runs/w12Pj1-20261128-002219/tmp/ipykernel_40669/2165086687.py:16: DenseFallbackWarning: Linear buckling analysis: the sparse solvers failed (eigsh() in Cayley mode: relative residual 1.26e-02 &gt; 1.0e-03 for the load multiplier 8883.314085547208; eigsh() in Cayley mode with a 10 times larger shift: relative residual 1.26e-02 &gt; 1.0e-03 for the load multiplier 8883.314085547208), using the dense solver eigh() with condensed dofs of size 640 as a last resort
+/var/tmp/1068261.hpc12.hpc/ipykernel_35776/1227221955.py:15: DenseFallbackWarning: Linear buckling analysis: the sparse solvers failed (eigsh() in Cayley mode: relative residual 1.66e-02 &gt; 1.0e-03 for the load multiplier 8873.631068573995; eigsh() in Cayley mode with a 10 times larger shift: relative residual 1.66e-02 &gt; 1.0e-03 for the load multiplier 8873.631068573995), using the dense solver eigh() with condensed dofs of size 640 as a last resort
   ev, evec = buckling(mdom, kG, num_eigvalues=4)
-/home/saullogiovanip/align2026/runs/w12Pj1-20261128-002219/tmp/ipykernel_40669/2165086687.py:16: DenseFallbackWarning: Linear buckling analysis: the sparse solvers failed (eigsh() in Cayley mode: relative residual 7.33e-03 &gt; 1.0e-03 for the load multiplier 10328.728463057285; eigsh() in Cayley mode with a 10 times larger shift: relative residual 7.33e-03 &gt; 1.0e-03 for the load multiplier 10328.728463057285), using the dense solver eigh() with condensed dofs of size 640 as a last resort
+/var/tmp/1068261.hpc12.hpc/ipykernel_35776/1227221955.py:15: DenseFallbackWarning: Linear buckling analysis: the sparse solvers failed (eigsh() in Cayley mode: relative residual 1.04e-02 &gt; 1.0e-03 for the load multiplier 6709.521038604986; eigsh() in Cayley mode with a 10 times larger shift: relative residual 1.04e-02 &gt; 1.0e-03 for the load multiplier 6709.521038604986), using the dense solver eigh() with condensed dofs of size 640 as a last resort
   ev, evec = buckling(mdom, kG, num_eigvalues=4)
 </pre></div></div>
 </div>
@@ -2542,16 +2543,16 @@ show(rows, ['lamination'] + ['h=%.0f' % (h*1e3) for h in heights])
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Figure 7 sweep: 77 s
+Figure 7 sweep: 74 s
 
 P_cr [N], MultiDomain / BladeStiff1D, per cent difference:
                 lamination   h=0   h=1   h=2   h=3   h=4   h=5   h=6   h=7   h=8   h=9
 --------------------------------------------------------------------------------------
-               [0_3/90_3]s  -0.0  +0.2  +0.2  +0.2  +0.1  -0.1  -0.3  -0.6  -0.9  -1.3
-       [0_3/90_3/0_3/90_3]  -0.0  +0.2  +0.2  +0.2  +0.1  -0.1  -0.3  -0.6  -0.9  -1.3
-   [0_2/45_2/0_2/45_2/0_2]  -0.0  +0.2  +0.2  +0.2  +0.1  -0.1  -0.3  -0.6  -0.9  -1.3
-  [0_2/45_2/0_2/-45_2/0_2]  -0.0  +0.2  +0.2  +0.2  +0.1  -0.1  -0.3  -0.6  -0.9  -1.3
-                [0_6/60_6]  -0.0  +0.2  +0.1  -0.1  -0.3  -0.5  -0.7  -0.9  -1.2  -1.6
+               [0_3/90_3]s  -0.0  +0.0  +0.0  +0.0  -0.0  -0.1  -0.3  -0.5  -0.8  -1.1
+       [0_3/90_3/0_3/90_3]  -0.0  -0.0  +0.0  +0.0  -0.0  -0.1  -0.3  -0.5  -0.8  -1.1
+   [0_2/45_2/0_2/45_2/0_2]  -0.0  +0.0  +0.0  +0.0  -0.0  -0.1  -0.3  -0.5  -0.8  -1.2
+  [0_2/45_2/0_2/-45_2/0_2]  -0.0  +0.0  +0.0  +0.0  +0.0  -0.1  -0.3  -0.5  -0.8  -1.1
+                [0_6/60_6]  -0.0  +0.0  -0.0  -0.2  -0.3  -0.5  -0.6  -0.8  -1.1  -1.4
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -2581,7 +2582,7 @@ print('quoted at the stiff end of the curve.')
 <div class="highlight"><pre>
                 lamination  MD P0  1D P0  Fig.7 R-R  diff %  Fig.7 FE  diff %  MD h at Pmax  1D h at Pmax
 ---------------------------------------------------------------------------------------------------------
-               [0_3/90_3]s   1172   1172       1200      -2      1200      -2          6.22          6.20
+               [0_3/90_3]s   1172   1172       1200      -2      1200      -2          6.21          6.20
        [0_3/90_3/0_3/90_3]   1143   1143       1120      +2      1080      +6          6.04          6.03
    [0_2/45_2/0_2/45_2/0_2]    746    746        660     +13       660     +13          5.14          5.14
   [0_2/45_2/0_2/-45_2/0_2]    718    718        665      +8       660      +9          5.02          5.02
@@ -2730,10 +2731,10 @@ print('\nnotebook run time: %.0f s' % (time.time() - T0))
                    T3  mode (3, 1)   3 x &#39;SSycte&#39;      112.961    113.310  -0.31%         -0.003%
            T3  skin, bonded halves           &#39;SB&#39;       82.015          -       -         -0.050%
            T3  skin, bonded halves       &#39;SB_TSL&#39;       82.015          -       -         -0.050%
-                       T4  uniform       &#39;BFycte&#39;       119.62     119.60   +0.0%           +0.5%
-                    T4  triangular       &#39;BFycte&#39;       178.33     172.92   +3.1%           -0.5%
-                       T5  uniform       &#39;BFycte&#39;       117.84     118.45   -0.5%           -1.0%
-                    T5  triangular       &#39;BFycte&#39;       175.78     184.05   -4.5%           -1.9%
+                       T4  uniform       &#39;BFycte&#39;       119.51     119.60   -0.1%           +0.4%
+                    T4  triangular       &#39;BFycte&#39;       178.26     172.92   +3.1%           -0.5%
+                       T5  uniform       &#39;BFycte&#39;       117.56     118.45   -0.7%           -1.2%
+                    T5  triangular       &#39;BFycte&#39;       175.47     184.05   -4.7%           -2.1%
                F7  [0_3/90_3]s, 0%  11 x &#39;SSycte&#39;         1172       1200     -2%          -0.01%
        F7  [0_3/90_3/0_3/90_3], 0%  11 x &#39;SSycte&#39;         1143       1120     +2%          -0.02%
    F7  [0_2/45_2/0_2/45_2/0_2], 0%  11 x &#39;SSycte&#39;          746        660    +13%          -0.01%
@@ -2748,7 +2749,7 @@ The SB skin is supported on the mid-surface of its top part, a different
 boundary condition from Table 3, so it is compared with the monolithic
 laminate only.
 
-notebook run time: 100 s
+notebook run time: 96 s
 </pre></div></div>
 </div>
 <section id="What-reproduces,-and-how-well">
@@ -2779,18 +2780,18 @@ notebook run time: 100 s
 </tr>
 <tr class="row-odd"><td><p>Table 4</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">'SSycte'</span></code> + <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code></p></td>
-<td><p><strong>+0.0 % / +3.1 %</strong></p></td>
-<td><p>+0.5 % / -0.5 %</p></td>
+<td><p><strong>-0.1 % / +3.1 %</strong></p></td>
+<td><p>+0.4 % / -0.5 %</p></td>
 </tr>
 <tr class="row-even"><td><p>Table 5</p></td>
 <td><p>idem</p></td>
-<td><p><strong>-0.5 % / -4.5 %</strong></p></td>
-<td><p>-1.0 % / -1.9 %</p></td>
+<td><p><strong>-0.7 % / -4.7 %</strong></p></td>
+<td><p>-1.2 % / -2.1 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>Tables 4 and 5, rotated</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">'SSxcte'</span></code> + <code class="docutils literal notranslate"><span class="pre">'BFxcte'</span></code></p></td>
 <td><p>identical to <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code></p></td>
-<td><p>rotated vs edge within <strong>4.2e-10</strong></p></td>
+<td><p>rotated vs edge within <strong>5.3e-10</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Figure 7, unstiffened intercepts</p></td>
 <td><p>11 <code class="docutils literal notranslate"><span class="pre">'SSycte'</span></code> strips</p></td>
@@ -2800,7 +2801,7 @@ notebook run time: 100 s
 <tr class="row-odd"><td><p>Figure 7, <code class="docutils literal notranslate"><span class="pre">h</span></code> = 1 to 9 mm</p></td>
 <td><p>11 strips + 10 <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> blades</p></td>
 <td><p>same as <code class="docutils literal notranslate"><span class="pre">BladeStiff1D</span></code></p></td>
-<td><p><strong>+0.2 % to -1.6 %</strong></p></td>
+<td><p><strong>+0.0 % to -1.4 %</strong></p></td>
 </tr>
 </tbody>
 </table>
@@ -2808,14 +2809,14 @@ notebook run time: 100 s
 <p><strong>Skin connections.</strong> With the penalties raised by <code class="docutils literal notranslate"><span class="pre">PENALTY_FACTOR</span> <span class="pre">=</span> <span class="pre">100</span></code>, <code class="docutils literal notranslate"><span class="pre">'SSycte'</span></code> and <code class="docutils literal notranslate"><span class="pre">'SSxcte'</span></code> recover the single domain to four or five significant digits, and 12 x 8 terms per strip are converged. With the default <code class="docutils literal notranslate"><span class="pre">calc_kt_kr()</span></code> values the error is about -2 % for strips joined along the load (<code class="docutils literal notranslate"><span class="pre">'SSycte'</span></code>, mode 1) and -1 % across it (<code class="docutils literal notranslate"><span class="pre">'SSxcte'</span></code>, mode 2). It falls linearly with the penalty factor, which shows that the rotation penalty <code class="docutils literal notranslate"><span class="pre">kr</span></code> governs it for these thin skins. The
 error is always negative, as a penalty method must give.</p>
 <p><strong>Bonded sub-laminates.</strong> <code class="docutils literal notranslate"><span class="pre">'SB'</span></code> and <code class="docutils literal notranslate"><span class="pre">'SB_TSL'</span></code> rebuild the bending-extension coupling of the unsymmetric <code class="docutils literal notranslate"><span class="pre">[0/90/90/0/0]</span></code> skin from two sub-laminates with different <code class="docutils literal notranslate"><span class="pre">B</span></code>, through the offset of their mid-surfaces, to 0.05 % and independently of the assembly order.</p>
-<p><strong>Blade as a plate.</strong> Tables 4 and 5 stay within 4.5 % of the paper with the same factor, calibrated on a different table, and <code class="docutils literal notranslate"><span class="pre">BladeStiff1D</span></code> within 3.6 %. The plate blade is between 1.9 % softer and 0.5 % stiffer than the beam with the default penalties, and between 1.5 % softer and 0.6 % stiffer with the penalties raised by <code class="docutils literal notranslate"><span class="pre">PENALTY_FACTOR</span></code>. In the uniform-load case both are within 0.5 % of the paper’s R-R values (+0.0 % and -0.5 % for the plate, -0.5 % and +0.5 % for the beam). The
-differences between the plate and the beam are:</p>
+<p><strong>Blade as a plate.</strong> The blade domain stands on the lower face of the skin (<code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> with <code class="docutils literal notranslate"><span class="pre">face='lower'</span></code>), with the height of the blade. Tables 4 and 5 stay within 4.7 % of the paper with the same factor, calibrated on a different table, and <code class="docutils literal notranslate"><span class="pre">BladeStiff1D</span></code> within 3.6 %. The plate blade is between 2.1 % softer and 0.4 % stiffer than the beam with the default penalties, and between 1.6 % softer and 0.5 % stiffer with the penalties raised by <code class="docutils literal notranslate"><span class="pre">PENALTY_FACTOR</span></code>. In the uniform-load case
+both are within 0.7 % of the paper’s R-R values (-0.1 % and -0.7 % for the plate, -0.5 % and +0.5 % for the beam). The differences between the plate and the beam are:</p>
 <ul class="simple">
 <li><p>the plate blade can twist and bend laterally, and its root rotation is tied to the skin by <code class="docutils literal notranslate"><span class="pre">kr</span></code>, whereas the beam of <code class="docutils literal notranslate"><span class="pre">BladeStiff1D</span></code> follows the skin deflection, its twist following the skin rotation <code class="docutils literal notranslate"><span class="pre">w,y</span></code>;</p></li>
-<li><p>the node on the blade line that <code class="docutils literal notranslate"><span class="pre">BladeStiff1D</span></code> enforces exactly is only approximate here: <code class="docutils literal notranslate"><span class="pre">w/max|w|</span></code> on the blade line is 0.004 for the uniform load and 0.03 for the triangular one, where the mode concentrates in the more heavily loaded half (Figures 5 and 6). For the same reason the loaded blade lowers the uniform-load result slightly (119.62 to 117.84 N/mm), in the direction the paper also reports (119.60 to 118.45). The beam gives no change at all.</p></li>
+<li><p>the node on the blade line that <code class="docutils literal notranslate"><span class="pre">BladeStiff1D</span></code> enforces exactly is only approximate here: <code class="docutils literal notranslate"><span class="pre">w/max|w|</span></code> on the blade line is 0.004 for the uniform load and 0.03 for the triangular one, where the mode concentrates in the more heavily loaded half (Figures 5 and 6). For the same reason the loaded blade lowers the uniform-load result slightly (119.51 to 117.56 N/mm), in the direction the paper also reports (119.60 to 118.45). The beam gives no change at all.</p></li>
 </ul>
 <p>Attaching the blade at a strip edge or along an interior line of a single skin domain gives the same result to within 0.6 %.</p>
-<p><strong>Ten blades.</strong> In the global mode of Figure 7 the plate blades bend with the skin, and the two blade models agree within 1.6 % over the whole sweep, while <code class="docutils literal notranslate"><span class="pre">P_cr</span></code> grows five times. The plate model becomes slightly softer than the beam for tall blades, where the blade’s own shear and lateral-torsional flexibility start to count. The heights at which each model reaches the paper’s 100 % value agree to 0.02 mm. The conclusions of the companion notebook on the stiffened branch of Figure 7
+<p><strong>Ten blades.</strong> In the global mode of Figure 7 the plate blades bend with the skin, and the two blade models agree within 1.4 % over the whole sweep, while <code class="docutils literal notranslate"><span class="pre">P_cr</span></code> grows five times. The plate model becomes slightly softer than the beam for tall blades, where the blade’s own shear and lateral-torsional flexibility start to count. The heights at which each model reaches the paper’s 100 % value agree to 0.01 mm. The conclusions of the companion notebook on the stiffened branch of Figure 7
 therefore do not depend on the blade formulation.</p>
 </section>
 <section id="Reproducing-this-notebook">

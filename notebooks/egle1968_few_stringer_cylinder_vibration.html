@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Vibration of cylinders with four and eight stringers: Egle and Sewall (1968) &#8212; panels 0.18.4 documentation</title>
+    <title>Vibration of cylinders with four and eight stringers: Egle and Sewall (1968) &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=465f61ae"></script>
+    <script src="../_static/documentation_options.js?v=e227e5b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -1791,17 +1791,17 @@ E = 2.9e+07 psi = 199.9 GPa, rho = 7.34e-04 lb-s^2/in^4 = 7844 kg/m^3, G = E/(2(
 <h3>The stringer section<a class="headerlink" href="#The-stringer-section" title="Link to this heading">#</a></h3>
 <p>The stringer is drawn in the detail of Fig. 12 of Sewall and Naumann (dimensions in in and mm): wall thickness 0.014 in (0.35 mm), base 0.197 in (5.00 mm) wide over the outer faces of the webs, height 0.394 in (10.00 mm), lips 0.098 in (2.50 mm) at the free edges of the webs, pointing away from the channel. The dimension line of the height runs from the inner face of the base to the extension line of the top of the lips, and that of the lips from the outer face of the web to the tip of the lip
 (read on the drawing, enlarged). The stringer is a hat (open channel with lips) whose base lies on the skin.</p>
-<p><strong>Plates of the model.</strong> Every wall is a plate of thickness <span class="math notranslate nohighlight">\(t\)</span> = 0.014 in along its midline (helper <code class="docutils literal notranslate"><span class="pre">fu.channel_midlines</span></code>): the base, between the midlines of the webs, <span class="math notranslate nohighlight">\(0.197 - t\)</span> = 0.183 in; the webs, from the midline of the base to the midline of the lips, <span class="math notranslate nohighlight">\(0.394 + t - t\)</span> = 0.394 in; the lips, from the midline of the web to the tip, <span class="math notranslate nohighlight">\(0.098 + t/2\)</span> = 0.105 in. The webs and lips are flat plates (<code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code>, see the notebook of the 60-stringer case for this
-choice). The base is treated in two ways:</p>
+<p><strong>Plates of the model.</strong> Every wall is a plate of thickness <span class="math notranslate nohighlight">\(t\)</span> = 0.014 in along its midline (helper <code class="docutils literal notranslate"><span class="pre">fu.channel_midlines</span></code>): the base, between the midlines of the webs, <span class="math notranslate nohighlight">\(0.197 - t\)</span> = 0.183 in; the webs, from the inner face of the base, the face away from the skin, to the midline of the lips, <span class="math notranslate nohighlight">\(0.394 + t - 3t/2\)</span> = 0.387 in; the lips, from the midline of the web to the tip, <span class="math notranslate nohighlight">\(0.098 + t/2\)</span> = 0.105 in. The webs and lips are flat plates (<code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code>, see the notebook of
+the 60-stringer case for this choice). The base is treated in two ways:</p>
 <ul class="simple">
-<li><p><strong>base as a plate</strong> (the reference model): the base is a curved panel (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>) of thickness <span class="math notranslate nohighlight">\(t\)</span> covering a strip of skin of the same width, bonded to it over its area with the skin-base connection <code class="docutils literal notranslate"><span class="pre">'SB'</span></code> (lower face of the skin to the upper face of the base); the webs stand on the edges of the base, at the middle surface of the base, <span class="math notranslate nohighlight">\(h/2 + t/2\)</span> inside the middle surface of the skin;</p></li>
-<li><p><strong>base in the skin laminate</strong> (variant): the strip of skin under the stringer has the thickness <span class="math notranslate nohighlight">\(h + t\)</span>, with the offset <span class="math notranslate nohighlight">\(-t/2\)</span> that keeps its reference surface at the middle surface of the skin, and the webs, connected at that reference surface, are <span class="math notranslate nohighlight">\(h/2 + t/2\)</span> longer, overlapping the strip.</p></li>
+<li><p><strong>base as a plate</strong> (the reference model): the base is a curved panel (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>) of thickness <span class="math notranslate nohighlight">\(t\)</span> covering a strip of skin of the same width, bonded to it over its area with the skin-base connection <code class="docutils literal notranslate"><span class="pre">'SB'</span></code> (lower face of the skin to the upper face of the base); the webs stand on the edges of the base, on its inner face, <span class="math notranslate nohighlight">\(h/2 + t\)</span> inside the middle surface of the skin (<code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> with <code class="docutils literal notranslate"><span class="pre">face='lower'</span></code>);</p></li>
+<li><p><strong>base in the skin laminate</strong> (variant): the strip of skin under the stringer has the thickness <span class="math notranslate nohighlight">\(h + t\)</span>, with the offset <span class="math notranslate nohighlight">\(-t/2\)</span> that keeps its reference surface at the middle surface of the skin, and the webs are connected to the inner face of the strip laminate, the inner face of the base, with the same width as in the reference model.</p></li>
 </ul>
-<p>The table compares the section of the plates (rectangles of thickness <span class="math notranslate nohighlight">\(t\)</span> along the midlines, overlapping at the corners) with Table 1. <span class="math notranslate nohighlight">\(\bar{z}\)</span> is the distance of the centroid from the middle surface of the skin. The radius of gyration <span class="math notranslate nohighlight">\(d'\)</span> enters the stringer strain energy of Egle and Sewall, Eq. (5), as <span class="math notranslate nohighlight">\(E A (u_{,x}^2 - 2 \bar{z} u_{,x} w_{,xx} + d'^2 w_{,xx}^2)\)</span>, which is the exact bending energy of the section only with <span class="math notranslate nohighlight">\(d'^2 A = \int z^2 dA\)</span> about the middle
-surface of the skin, so <span class="math notranslate nohighlight">\(d'\)</span> is computed so; the radius of gyration about the centroid would be 0.15 in for Table 1 (<span class="math notranslate nohighlight">\(\sqrt{d'^2 - \bar{z}^2}\)</span>, derived). The polar radius <span class="math notranslate nohighlight">\(p'\)</span> is taken about the same line, <span class="math notranslate nohighlight">\(p'^2 A = \int (y^2 + z^2) dA\)</span>. The torsion constant of the open thin-walled section is <span class="math notranslate nohighlight">\(J = \sum b t^3/3\)</span> over the midline lengths <span class="math notranslate nohighlight">\(b\)</span>. The second reading of the drawing, the height 0.394 in measured from the outer face of the base (the face on the skin),
-is listed for comparison: it matches Table 1 better in area and centroid, but contradicts the dimension line, and its effect on the frequencies is shown in the sensitivity study below.</p>
-<p><strong>Suspected error in Table 1 of Egle and Sewall.</strong> The centroid <span class="math notranslate nohighlight">\(\bar{z}_s\)</span> = 0.2082 in of Table 1 is probably measured from the inner surface of the skin, not from its middle surface, from which <span class="math notranslate nohighlight">\(z\)</span> is measured in their Eqs. (1) and (5). The evidence: the area, <span class="math notranslate nohighlight">\(d'\)</span> and <span class="math notranslate nohighlight">\(p'\)</span> of Table 1 match the drawn section about the middle surface of the skin within 1.6 to 2.1 % (table below), while its centroid, 0.2176 in from the middle surface, is 0.2176 <span class="math notranslate nohighlight">\(- h/2\)</span> = 0.2085 in
-from the inner surface, within 0.15 % of Table 1; the difference is <span class="math notranslate nohighlight">\(h/2\)</span> = 0.0091 in (4.4 %). This is a suspicion, not a fact: the section of Table 1 may also differ from the drawing. Its effect on their analysis is small (recomputed below, 0.2 percentage points or less on the mean differences with Table 3).</p>
+<p>The table compares the section of the plates (rectangles of thickness <span class="math notranslate nohighlight">\(t\)</span> along the midlines, the webs starting at the inner face of the base and overlapping the lips at the corners, the same for both models of the base) with Table 1. <span class="math notranslate nohighlight">\(\bar{z}\)</span> is the distance of the centroid from the middle surface of the skin. The radius of gyration <span class="math notranslate nohighlight">\(d'\)</span> enters the stringer strain energy of Egle and Sewall, Eq. (5), as <span class="math notranslate nohighlight">\(E A (u_{,x}^2 - 2 \bar{z} u_{,x} w_{,xx} + d'^2 w_{,xx}^2)\)</span>, which
+is the exact bending energy of the section only with <span class="math notranslate nohighlight">\(d'^2 A = \int z^2 dA\)</span> about the middle surface of the skin, so <span class="math notranslate nohighlight">\(d'\)</span> is computed so; the radius of gyration about the centroid would be 0.15 in for Table 1 (<span class="math notranslate nohighlight">\(\sqrt{d'^2 - \bar{z}^2}\)</span>, derived). The polar radius <span class="math notranslate nohighlight">\(p'\)</span> is taken about the same line, <span class="math notranslate nohighlight">\(p'^2 A = \int (y^2 + z^2) dA\)</span>. The torsion constant of the open thin-walled section is <span class="math notranslate nohighlight">\(J = \sum b t^3/3\)</span> over the midline lengths <span class="math notranslate nohighlight">\(b\)</span>. The second reading of
+the drawing, the height 0.394 in measured from the outer face of the base (the face on the skin), is listed for comparison: it matches Table 1 better in the centroid and the radii of gyration, worse in the area, but contradicts the dimension line, and its effect on the frequencies is shown in the sensitivity study below.</p>
+<p><strong>Suspected error in Table 1 of Egle and Sewall.</strong> The centroid <span class="math notranslate nohighlight">\(\bar{z}_s\)</span> = 0.2082 in of Table 1 is probably measured from the inner surface of the skin, not from its middle surface, from which <span class="math notranslate nohighlight">\(z\)</span> is measured in their Eqs. (1) and (5). The evidence: the area, <span class="math notranslate nohighlight">\(d'\)</span> and <span class="math notranslate nohighlight">\(p'\)</span> of Table 1 match the drawn section about the middle surface of the skin within 0.4 to 2.6 % (table below), while its centroid, 0.2200 in from the middle surface (5.7 % farther than Table 1), is
+0.2200 <span class="math notranslate nohighlight">\(- h/2\)</span> = 0.2109 in from the inner surface, within 1.3 % of Table 1; of the difference, 0.0118 in, <span class="math notranslate nohighlight">\(h/2\)</span> = 0.0091 in is the half thickness of the skin. This is a suspicion, not a fact: the section of Table 1 may also differ from the drawing. Its effect on their analysis is small (recomputed below, 0.2 percentage points or less on the mean differences with Table 3).</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
@@ -1813,10 +1813,9 @@ rows = []
 ref = TABLE_1
 rows.append(['Table 1 (p. 522)', '%.4e' % ref['A'], '%.4f' % abs(ref['z']), '%.4f' % ref['d'],
              '%.4f' % ref['p'], '%.2f' % ref['GJ']])
-for label, sec, base in (('drawing, base as a plate (reference)', SEC, 'plate'),
-                         ('drawing, base in the skin laminate', SEC, 'laminate'),
-                         ('height from the outer face of the base, base as a plate', SEC_OUTER, 'plate')):
-    sp = fu.section_properties(sec, H, base=base)
+for label, sec in (('drawing (both models of the base)', SEC),
+                   ('height from the outer face of the base', SEC_OUTER)):
+    sp = fu.section_properties(sec, H)
     A, z, d, p = sp['A']/IN**2, sp['z']/IN, sp['d']/IN, sp['p']/IN
     GJ = G_PSI*sp['J']/IN**4
     rows.append([label, '%.4e (%+.1f%%)' % (A, pct(A, ref['A'])), '%.4f (%+.1f%%)' % (z, pct(z, abs(ref['z']))),
@@ -1832,7 +1831,7 @@ display(markdown_table(['section', 'A, in^2', 'centroid inside the skin middle s
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-midlines, in: base 0.183, web 0.394, lip 0.105
+midlines, in: base 0.183, web 0.387, lip 0.105
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1857,26 +1856,19 @@ midlines, in: base 0.183, web 0.394, lip 0.105
 <td><p>0.2750</p></td>
 <td><p>11.31</p></td>
 </tr>
-<tr class="row-odd"><td><p>drawing, base as a plate (reference)</p></td>
-<td><p>1.6534e-02 (+1.6%)</p></td>
-<td><p>0.2176 (+4.5%)</p></td>
-<td><p>0.2625 (+1.9%)</p></td>
-<td><p>0.2807 (+2.1%)</p></td>
-<td><p>12.05 (+6.5%)</p></td>
+<tr class="row-odd"><td><p>drawing (both models of the base)</p></td>
+<td><p>1.6338e-02 (+0.4%)</p></td>
+<td><p>0.2200 (+5.7%)</p></td>
+<td><p>0.2640 (+2.5%)</p></td>
+<td><p>0.2822 (+2.6%)</p></td>
+<td><p>11.91 (+5.3%)</p></td>
 </tr>
-<tr class="row-even"><td><p>drawing, base in the skin laminate</p></td>
-<td><p>1.6986e-02 (+4.4%)</p></td>
-<td><p>0.2121 (+1.9%)</p></td>
-<td><p>0.2590 (+0.5%)</p></td>
-<td><p>0.2773 (+0.8%)</p></td>
-<td><p>12.38 (+9.4%)</p></td>
-</tr>
-<tr class="row-odd"><td><p>height from the outer face of the base, base as a plate</p></td>
-<td><p>1.6142e-02 (-0.8%)</p></td>
-<td><p>0.2106 (+1.1%)</p></td>
-<td><p>0.2541 (-1.4%)</p></td>
-<td><p>0.2729 (-0.8%)</p></td>
-<td><p>11.76 (+4.0%)</p></td>
+<tr class="row-even"><td><p>height from the outer face of the base</p></td>
+<td><p>1.5946e-02 (-2.0%)</p></td>
+<td><p>0.2129 (+2.3%)</p></td>
+<td><p>0.2556 (-0.8%)</p></td>
+<td><p>0.2744 (-0.2%)</p></td>
+<td><p>11.62 (+2.7%)</p></td>
 </tr>
 </tbody>
 </table>
@@ -1893,12 +1885,13 @@ ax = axes[0]
 t, h = SEC['t']/IN, TABLE_1['h']
 bw, web, lip = SEC['base']/IN, SEC['web']/IN, SEC['lip']/IN
 zb = h/2 + t/2
+zw = h/2 + t        # inner face of the base, root of the webs
 ax.fill_between([-0.4, 0.4], -h/2, h/2, color='0.6', label='skin')
 ax.plot([-bw/2, bw/2], [-zb, -zb], 'C0-', lw=4, solid_capstyle='butt', label='base')
 for s in (-1, 1):
-    ax.plot([s*bw/2, s*bw/2], [-zb, -zb - web], 'C1-', lw=4, solid_capstyle='butt',
+    ax.plot([s*bw/2, s*bw/2], [-zw, -zw - web], 'C1-', lw=4, solid_capstyle='butt',
             label='web' if s &lt; 0 else None)
-    ax.plot([s*bw/2, s*(bw/2 + lip)], [-zb - web, -zb - web], 'C2-', lw=4, solid_capstyle='butt',
+    ax.plot([s*bw/2, s*(bw/2 + lip)], [-zw - web, -zw - web], 'C2-', lw=4, solid_capstyle='butt',
             label='lip' if s &lt; 0 else None)
 sp = fu.section_properties(SEC, H)
 ax.plot(0, -sp['z']/IN, 'k+', ms=10, label='centroid of the model')
@@ -1913,7 +1906,7 @@ for ax, ns in zip(axes[1:], (4, 8)):
     ax.plot(TABLE_1['R']*np.cos(th), TABLE_1['R']*np.sin(th), 'k-', lw=1)
     for k in range(ns):
         thk = 2*np.pi*k/ns
-        r1, r2 = TABLE_1['R'] - zb, TABLE_1['R'] - zb - web
+        r1, r2 = TABLE_1['R'] - zw, TABLE_1['R'] - zw - web
         ax.plot([r1*np.cos(thk), r2*np.cos(thk)], [r1*np.sin(thk), r2*np.sin(thk)], 'C1-', lw=2)
     ax.plot([0, TABLE_1['R']], [0, 0], 'k:', lw=0.8)
     ax.set_aspect('equal')
@@ -1935,9 +1928,9 @@ plt.show()
 </section>
 <section id="Model">
 <h2>Model<a class="headerlink" href="#Model" title="Link to this heading">#</a></h2>
-<p><strong>Assembly.</strong> The whole cylinder is modelled with <code class="docutils literal notranslate"><span class="pre">panels.multidomain.MultiDomain</span></code> (helper <code class="docutils literal notranslate"><span class="pre">fu.build_cylinder</span></code>): the skin is divided into a strip under each stringer base and the bays between the strips, curved panels of the Sanders-Koiter model (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>) connected with <code class="docutils literal notranslate"><span class="pre">'SSycte'</span></code>; under each stringer the base (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>) is bonded to the strip with <code class="docutils literal notranslate"><span class="pre">'SB'</span></code>, the two webs stand on its edges (<code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code>, the flange normal to its base) and each lip is
-connected to the free edge of its web (<code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code>, normal to the web, pointing away from the channel). All connections are imposed exactly with <code class="docutils literal notranslate"><span class="pre">conn_method='null-space'</span></code>. The Legendre-based (Bardell) approximation functions of <code class="docutils literal notranslate"><span class="pre">panels</span></code> are those of Castro and Donadon (2017, <a class="reference external" href="https://doi.org/10.1016/j.compstruct.2016.10.026">https://doi.org/10.1016/j.compstruct.2016.10.026</a>). A sector model is not used: the planes through a stringer are planes of symmetry of the structure, but a stringer on a plane of symmetry would have to be cut in half,
-and the antisymmetric modes would need the other boundary conditions; the whole circumference, with both families in one eigenvalue problem, is simpler and checks the classification.</p>
+<p><strong>Assembly.</strong> The whole cylinder is modelled with <code class="docutils literal notranslate"><span class="pre">panels.multidomain.MultiDomain</span></code> (helper <code class="docutils literal notranslate"><span class="pre">fu.build_cylinder</span></code>): the skin is divided into a strip under each stringer base and the bays between the strips, curved panels of the Sanders-Koiter model (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>) connected with <code class="docutils literal notranslate"><span class="pre">'SSycte'</span></code>; under each stringer the base (<code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code>) is bonded to the strip with <code class="docutils literal notranslate"><span class="pre">'SB'</span></code>, the two webs stand on its edges, on its inner face (<code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> with <code class="docutils literal notranslate"><span class="pre">face='lower'</span></code>, the flange
+normal to its base) and each lip is connected to the free edge of its web (<code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code>, normal to the web, pointing away from the channel). All connections are imposed exactly with <code class="docutils literal notranslate"><span class="pre">conn_method='null-space'</span></code>. The Legendre-based (Bardell) approximation functions of <code class="docutils literal notranslate"><span class="pre">panels</span></code> are those of Castro and Donadon (2017, <a class="reference external" href="https://doi.org/10.1016/j.compstruct.2016.10.026">https://doi.org/10.1016/j.compstruct.2016.10.026</a>). A sector model is not used: the planes through a stringer are planes of symmetry of the structure, but a stringer on a plane of
+symmetry would have to be cut in half, and the antisymmetric modes would need the other boundary conditions; the whole circumference, with both families in one eigenvalue problem, is simpler and checks the classification.</p>
 <p><strong>Ends.</strong> Egle and Sewall use the “pinned-end” beam functions, for which <span class="math notranslate nohighlight">\(v = w = 0\)</span> at the shell and stringer ends, the axial force and bending moment vanishing, and call the condition “simply supported without axial constraint (or freely supported)” for the shell and the stringers (p. 520). The model has at both ends <span class="math notranslate nohighlight">\(v = w = 0\)</span>, <span class="math notranslate nohighlight">\(u\)</span> free, for the skin and the base, and for the webs and lips their two displacements in the plane of the cross-section zero (<span class="math notranslate nohighlight">\(v = w = 0\)</span> of
 each plate), <span class="math notranslate nohighlight">\(u\)</span> free (<code class="docutils literal notranslate"><span class="pre">fu.FREELY_SUPPORTED</span></code>). Sewall and Naumann call the eight-stringer shell “simply supported” (Fig. 12).</p>
 <p><strong>Symmetric and antisymmetric modes.</strong> The stringers are equally spaced, the first one at <span class="math notranslate nohighlight">\(\theta = 0\)</span> (the <span class="math notranslate nohighlight">\(x\)</span>-<span class="math notranslate nohighlight">\(z\)</span> plane of Egle and Sewall). Egle and Sewall call symmetric (antisymmetric) the modes whose normal displacement is symmetric (antisymmetric) about this plane, the unprimed (primed) coefficients of their series, <span class="math notranslate nohighlight">\(\cos n\theta\)</span> (<span class="math notranslate nohighlight">\(\sin n\theta\)</span>) terms of <span class="math notranslate nohighlight">\(w\)</span> (Eq. (9), p. 520). With the stringers distributed symmetrically the two families uncouple, and
@@ -2284,10 +2277,10 @@ LOW = {shell: RES[(shell, FINAL)]['low'] for shell in (4, 8, 'U')}
 <td><p>4800</p></td>
 <td><p>650</p></td>
 <td><p>284</p></td>
-<td><p>14034</p></td>
-<td><p>18</p></td>
+<td><p>14278</p></td>
+<td><p>20</p></td>
 <td><p>1e-02</p></td>
-<td><p>2e-14</p></td>
+<td><p>8e-15</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2297,44 +2290,44 @@ LOW = {shell: RES[(shell, FINAL)]['low'] for shell in (4, 8, 'U')}
 <td><p>12, 20, 5, 5, 4</p></td>
 <td><p>6912</p></td>
 <td><p>650</p></td>
-<td><p>366</p></td>
-<td><p>4009</p></td>
-<td><p>28</p></td>
-<td><p>1e-01</p></td>
-<td><p>8e-15</p></td>
-<td><p>7.34%</p></td>
+<td><p>365</p></td>
+<td><p>4013</p></td>
+<td><p>33</p></td>
+<td><p>2e-01</p></td>
+<td><p>4e-14</p></td>
+<td><p>7.27%</p></td>
 </tr>
 <tr class="row-even"><td><p>4 stringers</p></td>
 <td><p>14, 24, 6, 6, 5</p></td>
 <td><p>9744</p></td>
 <td><p>650</p></td>
 <td><p>418</p></td>
-<td><p>2663</p></td>
-<td><p>43</p></td>
-<td><p>2e-01</p></td>
-<td><p>3e-13</p></td>
-<td><p>1.30%</p></td>
+<td><p>2672</p></td>
+<td><p>49</p></td>
+<td><p>7e-02</p></td>
+<td><p>5e-14</p></td>
+<td><p>1.18%</p></td>
 </tr>
 <tr class="row-odd"><td><p>4 stringers</p></td>
 <td><p>16, 28, 6, 6, 5</p></td>
 <td><p>11904</p></td>
 <td><p>650</p></td>
 <td><p>468</p></td>
-<td><p>2388</p></td>
-<td><p>55</p></td>
-<td><p>6e-01</p></td>
-<td><p>5e-13</p></td>
+<td><p>2395</p></td>
+<td><p>61</p></td>
+<td><p>1e+00</p></td>
+<td><p>1e-12</p></td>
 <td><p>0.03%</p></td>
 </tr>
 <tr class="row-even"><td><p>8 stringers</p></td>
 <td><p>10, 12, 4, 4, 4</p></td>
 <td><p>8640</p></td>
 <td><p>650</p></td>
-<td><p>344</p></td>
-<td><p>4707</p></td>
-<td><p>40</p></td>
+<td><p>337</p></td>
+<td><p>4722</p></td>
+<td><p>37</p></td>
 <td><p>2e-02</p></td>
-<td><p>9e-14</p></td>
+<td><p>5e-14</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2344,21 +2337,21 @@ LOW = {shell: RES[(shell, FINAL)]['low'] for shell in (4, 8, 'U')}
 <td><p>12, 16, 5, 5, 4</p></td>
 <td><p>12672</p></td>
 <td><p>650</p></td>
-<td><p>396</p></td>
-<td><p>2798</p></td>
-<td><p>60</p></td>
-<td><p>3e-02</p></td>
-<td><p>7e-14</p></td>
-<td><p>0.54%</p></td>
+<td><p>391</p></td>
+<td><p>2811</p></td>
+<td><p>59</p></td>
+<td><p>1e-02</p></td>
+<td><p>6e-14</p></td>
+<td><p>0.52%</p></td>
 </tr>
 <tr class="row-even"><td><p>8 stringers</p></td>
 <td><p>14, 20, 6, 6, 5</p></td>
 <td><p>18144</p></td>
 <td><p>650</p></td>
-<td><p>435</p></td>
-<td><p>2381</p></td>
-<td><p>83</p></td>
-<td><p>6e-02</p></td>
+<td><p>432</p></td>
+<td><p>2395</p></td>
+<td><p>90</p></td>
+<td><p>5e-02</p></td>
 <td><p>3e-13</p></td>
 <td><p>0.00%</p></td>
 </tr>
@@ -2366,11 +2359,11 @@ LOW = {shell: RES[(shell, FINAL)]['low'] for shell in (4, 8, 'U')}
 <td><p>16, 24, 6, 6, 5</p></td>
 <td><p>22272</p></td>
 <td><p>650</p></td>
-<td><p>483</p></td>
-<td><p>2202</p></td>
-<td><p>109</p></td>
-<td><p>1e-02</p></td>
-<td><p>9e-14</p></td>
+<td><p>480</p></td>
+<td><p>2225</p></td>
+<td><p>116</p></td>
+<td><p>1e-01</p></td>
+<td><p>8e-13</p></td>
 <td><p>0.00%</p></td>
 </tr>
 <tr class="row-even"><td><p>U</p></td>
@@ -2379,9 +2372,9 @@ LOW = {shell: RES[(shell, FINAL)]['low'] for shell in (4, 8, 'U')}
 <td><p>650</p></td>
 <td><p>283</p></td>
 <td><p>22561</p></td>
-<td><p>14</p></td>
-<td><p>1e-01</p></td>
-<td><p>9e-12</p></td>
+<td><p>12</p></td>
+<td><p>5e-02</p></td>
+<td><p>6e-12</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2394,8 +2387,8 @@ LOW = {shell: RES[(shell, FINAL)]['low'] for shell in (4, 8, 'U')}
 <td><p>357</p></td>
 <td><p>6350</p></td>
 <td><p>20</p></td>
-<td><p>8e-02</p></td>
-<td><p>3e-11</p></td>
+<td><p>1e-01</p></td>
+<td><p>1e-11</p></td>
 <td><p>0.09%</p></td>
 </tr>
 <tr class="row-even"><td><p>U</p></td>
@@ -2404,9 +2397,9 @@ LOW = {shell: RES[(shell, FINAL)]['low'] for shell in (4, 8, 'U')}
 <td><p>650</p></td>
 <td><p>407</p></td>
 <td><p>2994</p></td>
-<td><p>28</p></td>
-<td><p>2e-01</p></td>
-<td><p>4e-11</p></td>
+<td><p>30</p></td>
+<td><p>8e-02</p></td>
+<td><p>1e-11</p></td>
 <td><p>0.00%</p></td>
 </tr>
 <tr class="row-odd"><td><p>U</p></td>
@@ -2415,9 +2408,9 @@ LOW = {shell: RES[(shell, FINAL)]['low'] for shell in (4, 8, 'U')}
 <td><p>650</p></td>
 <td><p>457</p></td>
 <td><p>2684</p></td>
-<td><p>36</p></td>
-<td><p>4e-02</p></td>
-<td><p>8e-12</p></td>
+<td><p>40</p></td>
+<td><p>1e-01</p></td>
+<td><p>2e-11</p></td>
 <td><p>0.00%</p></td>
 </tr>
 </tbody>
@@ -2485,7 +2478,7 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-odd"><td><p>1, 4</p></td>
 <td><p>103</p></td>
-<td><p>99.0 (-3.9%)</p></td>
+<td><p>99.1 (-3.8%)</p></td>
 <td><p>108</p></td>
 <td><p>102.9 (-4.7%)</p></td>
 <td><p>108</p></td>
@@ -2501,7 +2494,7 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-odd"><td><p>1, 6</p></td>
 <td><p>109</p></td>
-<td><p>106.9 (-1.9%)</p></td>
+<td><p>107.0 (-1.9%)</p></td>
 <td><p>116</p></td>
 <td><p>111.7 (-3.7%)</p></td>
 <td><p>117</p></td>
@@ -2509,15 +2502,15 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-even"><td><p>1, 7</p></td>
 <td><p>145</p></td>
-<td><p>140.8 (-2.9%)</p></td>
+<td><p>140.9 (-2.8%)</p></td>
 <td><p>145</p></td>
-<td><p>140.8 (-2.9%)</p></td>
+<td><p>140.9 (-2.8%)</p></td>
 <td><p>151</p></td>
 <td><p>146.3 (-3.1%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 8</p></td>
 <td><p>183</p></td>
-<td><p>181.5 (-0.8%)</p></td>
+<td><p>181.6 (-0.8%)</p></td>
 <td><p>192</p></td>
 <td><p>187.1 (-2.5%)</p></td>
 <td><p>194</p></td>
@@ -2525,15 +2518,15 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-even"><td><p>1, 9</p></td>
 <td><p>236</p></td>
-<td><p>232.7 (-1.4%)</p></td>
+<td><p>232.8 (-1.4%)</p></td>
 <td><p>236</p></td>
-<td><p>232.7 (-1.4%)</p></td>
+<td><p>232.8 (-1.4%)</p></td>
 <td><p>243</p></td>
 <td><p>239.0 (-1.7%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 10</p></td>
 <td><p>278</p></td>
-<td><p>277.0 (-0.4%)</p></td>
+<td><p>277.2 (-0.3%)</p></td>
 <td><p>297</p></td>
 <td><p>290.5 (-2.2%)</p></td>
 <td><p>300</p></td>
@@ -2541,15 +2534,15 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-even"><td><p>1, 11</p></td>
 <td><p>350</p></td>
-<td><p>348.2 (-0.5%)</p></td>
+<td><p>348.3 (-0.5%)</p></td>
 <td><p>350</p></td>
-<td><p>348.2 (-0.5%)</p></td>
+<td><p>348.3 (-0.5%)</p></td>
 <td><p>362</p></td>
 <td><p>357.7 (-1.2%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 12</p></td>
 <td><p>408</p></td>
-<td><p>410.5 (+0.6%)</p></td>
+<td><p>410.7 (+0.7%)</p></td>
 <td><p>425</p></td>
 <td><p>418.2 (-1.6%)</p></td>
 <td><p>431</p></td>
@@ -2557,15 +2550,15 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-even"><td><p>2, 3</p></td>
 <td><p>591</p></td>
-<td><p>556.1 (-5.9%)</p></td>
+<td><p>556.2 (-5.9%)</p></td>
 <td><p>591</p></td>
-<td><p>556.1 (-5.9%)</p></td>
+<td><p>556.2 (-5.9%)</p></td>
 <td><p>602</p></td>
 <td><p>567.9 (-5.7%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 4</p></td>
 <td><p>346</p></td>
-<td><p>335.8 (-2.9%)</p></td>
+<td><p>335.9 (-2.9%)</p></td>
 <td><p>365</p></td>
 <td><p>350.1 (-4.1%)</p></td>
 <td><p>365</p></td>
@@ -2581,7 +2574,7 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-odd"><td><p>2, 6</p></td>
 <td><p>194</p></td>
-<td><p>190.6 (-1.7%)</p></td>
+<td><p>190.7 (-1.7%)</p></td>
 <td><p>202</p></td>
 <td><p>196.8 (-2.6%)</p></td>
 <td><p>203</p></td>
@@ -2589,17 +2582,17 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-even"><td><p>2, 7</p></td>
 <td><p>191</p></td>
-<td><p>188.2 (-1.5%)</p></td>
+<td><p>188.2 (-1.4%)</p></td>
 <td><p>191</p></td>
-<td><p>188.2 (-1.5%)</p></td>
+<td><p>188.2 (-1.4%)</p></td>
 <td><p>196</p></td>
 <td><p>191.6 (-2.2%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 8</p></td>
 <td><p>209</p></td>
-<td><p>207.6 (-0.7%)</p></td>
+<td><p>207.7 (-0.6%)</p></td>
 <td><p>217</p></td>
-<td><p>211.9 (-2.4%)</p></td>
+<td><p>211.9 (-2.3%)</p></td>
 <td><p>218</p></td>
 <td><p>213.6 (-2.0%)</p></td>
 </tr>
@@ -2613,7 +2606,7 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-odd"><td><p>2, 10</p></td>
 <td><p>297</p></td>
-<td><p>296.4 (-0.2%)</p></td>
+<td><p>296.5 (-0.2%)</p></td>
 <td><p>306</p></td>
 <td><p>300.9 (-1.7%)</p></td>
 <td><p>309</p></td>
@@ -2621,15 +2614,15 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-even"><td><p>2, 11</p></td>
 <td><p>358</p></td>
-<td><p>355.8 (-0.6%)</p></td>
+<td><p>355.9 (-0.6%)</p></td>
 <td><p>358</p></td>
-<td><p>355.8 (-0.6%)</p></td>
+<td><p>355.9 (-0.6%)</p></td>
 <td><p>369</p></td>
 <td><p>364.5 (-1.2%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 12</p></td>
 <td><p>424</p></td>
-<td><p>424.1 (+0.0%)</p></td>
+<td><p>424.2 (+0.0%)</p></td>
 <td><p>430</p></td>
 <td><p>424.4 (-1.3%)</p></td>
 <td><p>436</p></td>
@@ -2645,23 +2638,23 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-odd"><td><p>3, 4</p></td>
 <td><p>688</p></td>
-<td><p>671.5 (-2.4%)</p></td>
+<td><p>671.8 (-2.4%)</p></td>
 <td><p>733</p></td>
-<td><p>703.3 (-4.1%)</p></td>
+<td><p>703.4 (-4.0%)</p></td>
 <td><p>735</p></td>
 <td><p>710.6 (-3.3%)</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 5</p></td>
 <td><p>490</p></td>
-<td><p>480.3 (-2.0%)</p></td>
+<td><p>480.5 (-1.9%)</p></td>
 <td><p>490</p></td>
-<td><p>480.3 (-2.0%)</p></td>
+<td><p>480.5 (-1.9%)</p></td>
 <td><p>508</p></td>
 <td><p>496.7 (-2.2%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 6</p></td>
 <td><p>371</p></td>
-<td><p>364.9 (-1.7%)</p></td>
+<td><p>364.9 (-1.6%)</p></td>
 <td><p>379</p></td>
 <td><p>371.6 (-2.0%)</p></td>
 <td><p>380</p></td>
@@ -2677,7 +2670,7 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-odd"><td><p>3, 8</p></td>
 <td><p>297</p></td>
-<td><p>293.2 (-1.3%)</p></td>
+<td><p>293.3 (-1.2%)</p></td>
 <td><p>290</p></td>
 <td><p>285.7 (-1.5%)</p></td>
 <td><p>292</p></td>
@@ -2693,7 +2686,7 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-odd"><td><p>3, 10</p></td>
 <td><p>341</p></td>
-<td><p>339.5 (-0.4%)</p></td>
+<td><p>339.8 (-0.4%)</p></td>
 <td><p>334</p></td>
 <td><p>330.2 (-1.1%)</p></td>
 <td><p>338</p></td>
@@ -2701,47 +2694,47 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-even"><td><p>3, 11</p></td>
 <td><p>386</p></td>
-<td><p>383.2 (-0.7%)</p></td>
+<td><p>383.3 (-0.7%)</p></td>
 <td><p>386</p></td>
-<td><p>383.2 (-0.7%)</p></td>
+<td><p>383.3 (-0.7%)</p></td>
 <td><p>388</p></td>
 <td><p>383.8 (-1.1%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 12</p></td>
 <td><p>443</p></td>
-<td><p>443.4 (+0.1%)</p></td>
+<td><p>443.7 (+0.2%)</p></td>
 <td><p>444</p></td>
-<td><p>438.9 (-1.1%)</p></td>
+<td><p>439.0 (-1.1%)</p></td>
 <td><p>450</p></td>
 <td><p>445.5 (-1.0%)</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 3</p></td>
 <td><p>1643</p></td>
-<td><p>1594.0 (-3.0%)</p></td>
+<td><p>1594.4 (-3.0%)</p></td>
 <td><p>1643</p></td>
-<td><p>1594.0 (-3.0%)</p></td>
+<td><p>1594.4 (-3.0%)</p></td>
 <td><p>1675</p></td>
 <td><p>1597.5 (-4.6%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 4</p></td>
 <td><p>1089</p></td>
-<td><p>1057.5 (-2.9%)</p></td>
+<td><p>1057.9 (-2.9%)</p></td>
 <td><p>1144</p></td>
-<td><p>1092.4 (-4.5%)</p></td>
+<td><p>1093.2 (-4.4%)</p></td>
 <td><p>1147</p></td>
 <td><p>1110.7 (-3.2%)</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 5</p></td>
 <td><p>801</p></td>
-<td><p>781.6 (-2.4%)</p></td>
+<td><p>781.8 (-2.4%)</p></td>
 <td><p>801</p></td>
-<td><p>781.6 (-2.4%)</p></td>
+<td><p>781.8 (-2.4%)</p></td>
 <td><p>819</p></td>
 <td><p>801.4 (-2.2%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 6</p></td>
 <td><p>604</p></td>
-<td><p>594.9 (-1.5%)</p></td>
+<td><p>595.1 (-1.5%)</p></td>
 <td><p>615</p></td>
 <td><p>607.2 (-1.3%)</p></td>
 <td><p>615</p></td>
@@ -2773,7 +2766,7 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-odd"><td><p>4, 10</p></td>
 <td><p>428</p></td>
-<td><p>422.7 (-1.2%)</p></td>
+<td><p>422.8 (-1.2%)</p></td>
 <td><p>393</p></td>
 <td><p>389.7 (-0.8%)</p></td>
 <td><p>396</p></td>
@@ -2781,15 +2774,15 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 </tr>
 <tr class="row-even"><td><p>4, 11</p></td>
 <td><p>444</p></td>
-<td><p>439.3 (-1.1%)</p></td>
+<td><p>439.4 (-1.0%)</p></td>
 <td><p>444</p></td>
-<td><p>439.3 (-1.1%)</p></td>
+<td><p>439.4 (-1.0%)</p></td>
 <td><p>428</p></td>
 <td><p>423.7 (-1.0%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 12</p></td>
 <td><p>513</p></td>
-<td><p>507.4 (-1.1%)</p></td>
+<td><p>507.8 (-1.0%)</p></td>
 <td><p>472</p></td>
 <td><p>468.8 (-0.7%)</p></td>
 <td><p>478</p></td>
@@ -2818,9 +2811,9 @@ D_T3 = table3_comparison(LOW[4], LOW['U'], 'panels')
 <tr class="row-even"><td><p>panels, a</p></td>
 <td><p>40</p></td>
 <td><p>-1.7%</p></td>
-<td><p>1.8%</p></td>
+<td><p>1.7%</p></td>
 <td><p>-5.9%</p></td>
-<td><p>+0.6%</p></td>
+<td><p>+0.7%</p></td>
 </tr>
 <tr class="row-odd"><td><p>panels, b</p></td>
 <td><p>40</p></td>
@@ -2924,15 +2917,15 @@ display(markdown_table(['n', 'Table 3 column'] + STATS, rows))
 <td><p>24</p></td>
 <td><p>-0.9%</p></td>
 <td><p>0.9%</p></td>
-<td><p>-2.9%</p></td>
-<td><p>+0.6%</p></td>
+<td><p>-2.8%</p></td>
+<td><p>+0.7%</p></td>
 </tr>
 <tr class="row-odd"><td><p>n = 7 to 12</p></td>
 <td><p>b</p></td>
 <td><p>24</p></td>
-<td><p>-1.4%</p></td>
-<td><p>1.4%</p></td>
-<td><p>-2.9%</p></td>
+<td><p>-1.3%</p></td>
+<td><p>1.3%</p></td>
+<td><p>-2.8%</p></td>
 <td><p>-0.5%</p></td>
 </tr>
 <tr class="row-even"><td><p>n = 7 to 12</p></td>
@@ -2991,7 +2984,7 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-odd"><td><p>1, 4</p></td>
 <td><p>103</p></td>
-<td><p>101.7 (-1.2%)</p></td>
+<td><p>101.8 (-1.2%)</p></td>
 <td><p>108</p></td>
 <td><p>106.1 (-1.8%)</p></td>
 <td><p>108</p></td>
@@ -3007,7 +3000,7 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-odd"><td><p>1, 6</p></td>
 <td><p>109</p></td>
-<td><p>108.2 (-0.7%)</p></td>
+<td><p>108.3 (-0.7%)</p></td>
 <td><p>116</p></td>
 <td><p>113.2 (-2.4%)</p></td>
 <td><p>117</p></td>
@@ -3015,15 +3008,15 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>1, 7</p></td>
 <td><p>145</p></td>
-<td><p>142.4 (-1.8%)</p></td>
+<td><p>142.5 (-1.7%)</p></td>
 <td><p>145</p></td>
-<td><p>142.4 (-1.8%)</p></td>
+<td><p>142.5 (-1.7%)</p></td>
 <td><p>151</p></td>
 <td><p>147.8 (-2.1%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 8</p></td>
 <td><p>183</p></td>
-<td><p>182.9 (-0.0%)</p></td>
+<td><p>183.0 (+0.0%)</p></td>
 <td><p>192</p></td>
 <td><p>188.6 (-1.8%)</p></td>
 <td><p>194</p></td>
@@ -3031,15 +3024,15 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>1, 9</p></td>
 <td><p>236</p></td>
-<td><p>234.2 (-0.8%)</p></td>
+<td><p>234.3 (-0.7%)</p></td>
 <td><p>236</p></td>
-<td><p>234.2 (-0.8%)</p></td>
+<td><p>234.3 (-0.7%)</p></td>
 <td><p>243</p></td>
 <td><p>240.4 (-1.1%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 10</p></td>
 <td><p>278</p></td>
-<td><p>280.2 (+0.8%)</p></td>
+<td><p>280.4 (+0.9%)</p></td>
 <td><p>297</p></td>
 <td><p>292.2 (-1.6%)</p></td>
 <td><p>300</p></td>
@@ -3047,15 +3040,15 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>1, 11</p></td>
 <td><p>350</p></td>
-<td><p>349.7 (-0.1%)</p></td>
+<td><p>349.8 (-0.1%)</p></td>
 <td><p>350</p></td>
-<td><p>349.7 (-0.1%)</p></td>
+<td><p>349.8 (-0.1%)</p></td>
 <td><p>362</p></td>
 <td><p>359.1 (-0.8%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 12</p></td>
 <td><p>408</p></td>
-<td><p>412.0 (+1.0%)</p></td>
+<td><p>412.1 (+1.0%)</p></td>
 <td><p>425</p></td>
 <td><p>419.6 (-1.3%)</p></td>
 <td><p>431</p></td>
@@ -3063,15 +3056,15 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>2, 3</p></td>
 <td><p>591</p></td>
-<td><p>584.2 (-1.1%)</p></td>
+<td><p>584.4 (-1.1%)</p></td>
 <td><p>591</p></td>
-<td><p>584.2 (-1.1%)</p></td>
+<td><p>584.4 (-1.1%)</p></td>
 <td><p>602</p></td>
 <td><p>602.2 (+0.0%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 4</p></td>
 <td><p>346</p></td>
-<td><p>344.9 (-0.3%)</p></td>
+<td><p>345.0 (-0.3%)</p></td>
 <td><p>365</p></td>
 <td><p>361.6 (-0.9%)</p></td>
 <td><p>365</p></td>
@@ -3079,15 +3072,15 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>2, 5</p></td>
 <td><p>241</p></td>
-<td><p>239.6 (-0.6%)</p></td>
+<td><p>239.7 (-0.5%)</p></td>
 <td><p>241</p></td>
-<td><p>239.6 (-0.6%)</p></td>
+<td><p>239.7 (-0.5%)</p></td>
 <td><p>251</p></td>
 <td><p>250.6 (-0.2%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 6</p></td>
 <td><p>194</p></td>
-<td><p>193.0 (-0.5%)</p></td>
+<td><p>193.1 (-0.5%)</p></td>
 <td><p>202</p></td>
 <td><p>199.6 (-1.2%)</p></td>
 <td><p>203</p></td>
@@ -3095,15 +3088,15 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>2, 7</p></td>
 <td><p>191</p></td>
-<td><p>190.0 (-0.5%)</p></td>
+<td><p>190.1 (-0.5%)</p></td>
 <td><p>191</p></td>
-<td><p>190.0 (-0.5%)</p></td>
+<td><p>190.1 (-0.5%)</p></td>
 <td><p>196</p></td>
 <td><p>193.7 (-1.2%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 8</p></td>
 <td><p>209</p></td>
-<td><p>209.0 (+0.0%)</p></td>
+<td><p>209.2 (+0.1%)</p></td>
 <td><p>217</p></td>
 <td><p>213.6 (-1.6%)</p></td>
 <td><p>218</p></td>
@@ -3119,7 +3112,7 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-odd"><td><p>2, 10</p></td>
 <td><p>297</p></td>
-<td><p>297.8 (+0.3%)</p></td>
+<td><p>298.0 (+0.3%)</p></td>
 <td><p>306</p></td>
 <td><p>302.4 (-1.2%)</p></td>
 <td><p>309</p></td>
@@ -3127,15 +3120,15 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>2, 11</p></td>
 <td><p>358</p></td>
-<td><p>357.3 (-0.2%)</p></td>
+<td><p>357.4 (-0.2%)</p></td>
 <td><p>358</p></td>
-<td><p>357.3 (-0.2%)</p></td>
+<td><p>357.4 (-0.2%)</p></td>
 <td><p>369</p></td>
 <td><p>366.0 (-0.8%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 12</p></td>
 <td><p>424</p></td>
-<td><p>426.6 (+0.6%)</p></td>
+<td><p>426.7 (+0.6%)</p></td>
 <td><p>430</p></td>
 <td><p>425.9 (-1.0%)</p></td>
 <td><p>436</p></td>
@@ -3143,25 +3136,25 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>3, 3</p></td>
 <td><p>1137</p></td>
-<td><p>1133.3 (-0.3%)</p></td>
+<td><p>1133.4 (-0.3%)</p></td>
 <td><p>1137</p></td>
-<td><p>1133.3 (-0.3%)</p></td>
+<td><p>1133.4 (-0.3%)</p></td>
 <td><p>1146</p></td>
 <td><p>1145.5 (-0.0%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 4</p></td>
 <td><p>688</p></td>
-<td><p>687.7 (-0.0%)</p></td>
+<td><p>688.1 (+0.0%)</p></td>
 <td><p>733</p></td>
-<td><p>724.1 (-1.2%)</p></td>
+<td><p>724.3 (-1.2%)</p></td>
 <td><p>735</p></td>
 <td><p>735.0 (-0.0%)</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 5</p></td>
 <td><p>490</p></td>
-<td><p>488.1 (-0.4%)</p></td>
+<td><p>488.3 (-0.3%)</p></td>
 <td><p>490</p></td>
-<td><p>488.1 (-0.4%)</p></td>
+<td><p>488.3 (-0.3%)</p></td>
 <td><p>508</p></td>
 <td><p>507.7 (-0.1%)</p></td>
 </tr>
@@ -3175,15 +3168,15 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>3, 7</p></td>
 <td><p>313</p></td>
-<td><p>311.6 (-0.4%)</p></td>
+<td><p>311.7 (-0.4%)</p></td>
 <td><p>313</p></td>
-<td><p>311.6 (-0.4%)</p></td>
+<td><p>311.7 (-0.4%)</p></td>
 <td><p>314</p></td>
 <td><p>312.0 (-0.6%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 8</p></td>
 <td><p>297</p></td>
-<td><p>295.4 (-0.6%)</p></td>
+<td><p>295.5 (-0.5%)</p></td>
 <td><p>290</p></td>
 <td><p>288.0 (-0.7%)</p></td>
 <td><p>292</p></td>
@@ -3191,31 +3184,31 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>3, 9</p></td>
 <td><p>304</p></td>
-<td><p>302.6 (-0.5%)</p></td>
+<td><p>302.6 (-0.4%)</p></td>
 <td><p>304</p></td>
-<td><p>302.6 (-0.5%)</p></td>
+<td><p>302.6 (-0.4%)</p></td>
 <td><p>303</p></td>
 <td><p>300.6 (-0.8%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 10</p></td>
 <td><p>341</p></td>
-<td><p>341.1 (+0.0%)</p></td>
+<td><p>341.3 (+0.1%)</p></td>
 <td><p>334</p></td>
-<td><p>331.8 (-0.6%)</p></td>
+<td><p>331.9 (-0.6%)</p></td>
 <td><p>338</p></td>
 <td><p>335.0 (-0.9%)</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 11</p></td>
 <td><p>386</p></td>
-<td><p>384.8 (-0.3%)</p></td>
+<td><p>384.9 (-0.3%)</p></td>
 <td><p>386</p></td>
-<td><p>384.8 (-0.3%)</p></td>
+<td><p>384.9 (-0.3%)</p></td>
 <td><p>388</p></td>
 <td><p>385.4 (-0.7%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 12</p></td>
 <td><p>443</p></td>
-<td><p>444.9 (+0.4%)</p></td>
+<td><p>445.2 (+0.5%)</p></td>
 <td><p>444</p></td>
 <td><p>440.5 (-0.8%)</p></td>
 <td><p>450</p></td>
@@ -3223,31 +3216,31 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>4, 3</p></td>
 <td><p>1643</p></td>
-<td><p>1653.7 (+0.6%)</p></td>
+<td><p>1653.8 (+0.7%)</p></td>
 <td><p>1643</p></td>
-<td><p>1653.7 (+0.6%)</p></td>
+<td><p>1653.8 (+0.7%)</p></td>
 <td><p>1675</p></td>
 <td><p>1675.1 (+0.0%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 4</p></td>
 <td><p>1089</p></td>
-<td><p>1083.4 (-0.5%)</p></td>
+<td><p>1083.9 (-0.5%)</p></td>
 <td><p>1144</p></td>
-<td><p>1115.2 (-2.5%)</p></td>
+<td><p>1116.6 (-2.4%)</p></td>
 <td><p>1147</p></td>
 <td><p>1146.7 (-0.0%)</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 5</p></td>
 <td><p>801</p></td>
-<td><p>796.3 (-0.6%)</p></td>
+<td><p>796.6 (-0.6%)</p></td>
 <td><p>801</p></td>
-<td><p>796.3 (-0.6%)</p></td>
+<td><p>796.6 (-0.6%)</p></td>
 <td><p>819</p></td>
 <td><p>818.9 (-0.0%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 6</p></td>
 <td><p>604</p></td>
-<td><p>602.9 (-0.2%)</p></td>
+<td><p>603.1 (-0.2%)</p></td>
 <td><p>615</p></td>
 <td><p>614.1 (-0.1%)</p></td>
 <td><p>615</p></td>
@@ -3265,7 +3258,7 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 <td><p>432</p></td>
 <td><p>429.8 (-0.5%)</p></td>
 <td><p>415</p></td>
-<td><p>414.0 (-0.3%)</p></td>
+<td><p>414.0 (-0.2%)</p></td>
 <td><p>418</p></td>
 <td><p>415.9 (-0.5%)</p></td>
 </tr>
@@ -3279,7 +3272,7 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-odd"><td><p>4, 10</p></td>
 <td><p>428</p></td>
-<td><p>424.8 (-0.7%)</p></td>
+<td><p>424.9 (-0.7%)</p></td>
 <td><p>393</p></td>
 <td><p>391.7 (-0.3%)</p></td>
 <td><p>396</p></td>
@@ -3287,17 +3280,17 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 </tr>
 <tr class="row-even"><td><p>4, 11</p></td>
 <td><p>444</p></td>
-<td><p>441.3 (-0.6%)</p></td>
+<td><p>441.4 (-0.6%)</p></td>
 <td><p>444</p></td>
-<td><p>441.3 (-0.6%)</p></td>
+<td><p>441.4 (-0.6%)</p></td>
 <td><p>428</p></td>
 <td><p>425.5 (-0.6%)</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 12</p></td>
 <td><p>513</p></td>
-<td><p>509.2 (-0.7%)</p></td>
+<td><p>509.5 (-0.7%)</p></td>
 <td><p>472</p></td>
-<td><p>470.4 (-0.3%)</p></td>
+<td><p>470.5 (-0.3%)</p></td>
 <td><p>478</p></td>
 <td><p>475.5 (-0.5%)</p></td>
 </tr>
@@ -3323,7 +3316,7 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 <tbody>
 <tr class="row-even"><td><p>panels, no in-surface inertia, a</p></td>
 <td><p>40</p></td>
-<td><p>-0.4%</p></td>
+<td><p>-0.3%</p></td>
 <td><p>0.5%</p></td>
 <td><p>-2.0%</p></td>
 <td><p>+1.0%</p></td>
@@ -3331,9 +3324,9 @@ display(markdown_table(['unstiffened, no in-surface inertia, against the closed 
 <tr class="row-odd"><td><p>panels, no in-surface inertia, b</p></td>
 <td><p>40</p></td>
 <td><p>-0.8%</p></td>
-<td><p>0.9%</p></td>
-<td><p>-2.5%</p></td>
-<td><p>+0.6%</p></td>
+<td><p>0.8%</p></td>
+<td><p>-2.4%</p></td>
+<td><p>+0.7%</p></td>
 </tr>
 <tr class="row-even"><td><p>panels, no in-surface inertia, c</p></td>
 <td><p>40</p></td>
@@ -3409,19 +3402,19 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'panels: sym. - antisym., 
 </tr>
 <tr class="row-odd"><td><p>1, 6</p></td>
 <td><p>-7</p></td>
-<td><p>-5.0</p></td>
+<td><p>-4.9</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 8</p></td>
 <td><p>-9</p></td>
-<td><p>-5.7</p></td>
+<td><p>-5.6</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 10</p></td>
 <td><p>-19</p></td>
-<td><p>-12.0</p></td>
+<td><p>-11.8</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 12</p></td>
 <td><p>-17</p></td>
-<td><p>-7.6</p></td>
+<td><p>-7.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 4</p></td>
 <td><p>-19</p></td>
@@ -3429,15 +3422,15 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'panels: sym. - antisym., 
 </tr>
 <tr class="row-even"><td><p>2, 6</p></td>
 <td><p>-8</p></td>
-<td><p>-6.6</p></td>
+<td><p>-6.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 8</p></td>
 <td><p>-8</p></td>
-<td><p>-4.5</p></td>
+<td><p>-4.4</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 10</p></td>
 <td><p>-9</p></td>
-<td><p>-4.6</p></td>
+<td><p>-4.4</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 12</p></td>
 <td><p>-6</p></td>
@@ -3445,7 +3438,7 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'panels: sym. - antisym., 
 </tr>
 <tr class="row-even"><td><p>3, 4</p></td>
 <td><p>-45</p></td>
-<td><p>-36.4</p></td>
+<td><p>-36.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 6</p></td>
 <td><p>-8</p></td>
@@ -3453,23 +3446,23 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'panels: sym. - antisym., 
 </tr>
 <tr class="row-even"><td><p>3, 8</p></td>
 <td><p>+7</p></td>
-<td><p>+7.3</p></td>
+<td><p>+7.4</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 10</p></td>
 <td><p>+7</p></td>
-<td><p>+9.3</p></td>
+<td><p>+9.5</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 12</p></td>
 <td><p>-1</p></td>
-<td><p>+4.4</p></td>
+<td><p>+4.7</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 4</p></td>
 <td><p>-55</p></td>
-<td><p>-31.8</p></td>
+<td><p>-32.7</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 6</p></td>
 <td><p>-11</p></td>
-<td><p>-11.2</p></td>
+<td><p>-11.0</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 8</p></td>
 <td><p>+17</p></td>
@@ -3477,18 +3470,18 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'panels: sym. - antisym., 
 </tr>
 <tr class="row-even"><td><p>4, 10</p></td>
 <td><p>+35</p></td>
-<td><p>+33.1</p></td>
+<td><p>+33.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 12</p></td>
 <td><p>+41</p></td>
-<td><p>+38.7</p></td>
+<td><p>+39.1</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
-<p><strong>The analysis of Egle and Sewall, recomputed.</strong> The splitting of <code class="docutils literal notranslate"><span class="pre">panels</span></code> is smaller than that of Table 3 mainly because its antisymmetric frequencies are lower (e.g. <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>: 1115.2 Hz against 1144 Hz, while the symmetric 1083.4 Hz is within 0.5 % of 1089 Hz). To find which assumption of Egle and Sewall causes this, their analysis is recomputed (<code class="docutils literal notranslate"><span class="pre">fu.egle_sewall</span></code>): the energies of their Eqs. (1), (2), (5), (6) and (8) with the beam functions of the freely supported
+<p><strong>The analysis of Egle and Sewall, recomputed.</strong> The splitting of <code class="docutils literal notranslate"><span class="pre">panels</span></code> is smaller than that of Table 3 mainly because its antisymmetric frequencies are lower (e.g. <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>: 1116.6 Hz against 1144 Hz, while the symmetric 1083.9 Hz is within 0.5 % of 1089 Hz). To find which assumption of Egle and Sewall causes this, their analysis is recomputed (<code class="docutils literal notranslate"><span class="pre">fu.egle_sewall</span></code>): the energies of their Eqs. (1), (2), (5), (6) and (8) with the beam functions of the freely supported
 shell, the harmonics coupled by their Eq. (13), the 20-term series of p. 523 and the properties of Table 1, in-surface inertia of the shell neglected. Three versions are compared with Table 3:</p>
 <ul class="simple">
 <li><p><strong>Eq. (8) as printed</strong>: the kinetic energy of the stringers with <span class="math notranslate nohighlight">\(\dot{u}\)</span> and <span class="math notranslate nohighlight">\(\dot{v}\)</span>, the translation of the stringer with the skin along the axis and along the circumference;</p></li>
@@ -3664,77 +3657,77 @@ for name in ('Eq. (8) as printed', 'no in-surface inertia of the stringers'):
 <tbody>
 <tr class="row-even"><td><p>1, 4</p></td>
 <td><p>-5</p></td>
-<td><p>101.7 / 106.1</p></td>
+<td><p>101.8 / 106.1</p></td>
 <td><p>102.7 / 107.1</p></td>
 <td><p>102.7 / 108.1</p></td>
 <td><p>102.5 / 108.1</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 6</p></td>
 <td><p>-7</p></td>
-<td><p>108.2 / 113.2</p></td>
+<td><p>108.3 / 113.2</p></td>
 <td><p>109.4 / 115.6</p></td>
 <td><p>109.4 / 116.3</p></td>
 <td><p>109.3 / 116.3</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 8</p></td>
 <td><p>-9</p></td>
-<td><p>182.9 / 188.6</p></td>
+<td><p>183.0 / 188.6</p></td>
 <td><p>183.0 / 190.8</p></td>
 <td><p>183.0 / 191.7</p></td>
 <td><p>182.9 / 191.7</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 10</p></td>
 <td><p>-19</p></td>
-<td><p>280.2 / 292.2</p></td>
+<td><p>280.4 / 292.2</p></td>
 <td><p>278.1 / 293.4</p></td>
 <td><p>278.1 / 295.2</p></td>
 <td><p>278.0 / 295.0</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 12</p></td>
 <td><p>-17</p></td>
-<td><p>412.0 / 419.6</p></td>
+<td><p>412.1 / 419.6</p></td>
 <td><p>407.5 / 419.3</p></td>
 <td><p>407.5 / 421.0</p></td>
 <td><p>407.5 / 420.7</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 4</p></td>
 <td><p>-19</p></td>
-<td><p>344.9 / 361.6</p></td>
+<td><p>345.0 / 361.6</p></td>
 <td><p>345.0 / 360.6</p></td>
 <td><p>345.0 / 364.1</p></td>
 <td><p>344.2 / 364.1</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 6</p></td>
 <td><p>-8</p></td>
-<td><p>193.0 / 199.6</p></td>
+<td><p>193.1 / 199.6</p></td>
 <td><p>193.8 / 200.3</p></td>
 <td><p>193.8 / 201.5</p></td>
 <td><p>192.9 / 201.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 8</p></td>
 <td><p>-8</p></td>
-<td><p>209.0 / 213.6</p></td>
+<td><p>209.2 / 213.6</p></td>
 <td><p>209.1 / 214.9</p></td>
 <td><p>209.1 / 216.1</p></td>
 <td><p>208.4 / 216.0</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 10</p></td>
 <td><p>-9</p></td>
-<td><p>297.8 / 302.4</p></td>
+<td><p>298.0 / 302.4</p></td>
 <td><p>296.4 / 303.3</p></td>
 <td><p>296.4 / 304.6</p></td>
 <td><p>296.2 / 304.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 12</p></td>
 <td><p>-6</p></td>
-<td><p>426.6 / 425.9</p></td>
+<td><p>426.7 / 425.9</p></td>
 <td><p>423.6 / 425.4</p></td>
 <td><p>423.6 / 426.7</p></td>
 <td><p>423.7 / 426.4</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 4</p></td>
 <td><p>-45</p></td>
-<td><p>687.7 / 724.1</p></td>
+<td><p>688.1 / 724.3</p></td>
 <td><p>685.2 / 717.9</p></td>
 <td><p>685.1 / 729.4</p></td>
 <td><p>683.7 / 728.9</p></td>
@@ -3748,35 +3741,35 @@ for name in ('Eq. (8) as printed', 'no in-surface inertia of the stringers'):
 </tr>
 <tr class="row-even"><td><p>3, 8</p></td>
 <td><p>+7</p></td>
-<td><p>295.4 / 288.0</p></td>
+<td><p>295.5 / 288.0</p></td>
 <td><p>296.5 / 287.6</p></td>
 <td><p>296.5 / 289.2</p></td>
 <td><p>294.8 / 289.1</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 10</p></td>
 <td><p>+7</p></td>
-<td><p>341.1 / 331.8</p></td>
+<td><p>341.3 / 331.9</p></td>
 <td><p>340.7 / 330.9</p></td>
 <td><p>340.7 / 332.9</p></td>
 <td><p>339.1 / 332.7</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 12</p></td>
 <td><p>-1</p></td>
-<td><p>444.9 / 440.5</p></td>
+<td><p>445.2 / 440.5</p></td>
 <td><p>442.1 / 438.6</p></td>
 <td><p>442.1 / 440.6</p></td>
 <td><p>441.3 / 440.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 4</p></td>
 <td><p>-55</p></td>
-<td><p>1083.4 / 1115.2</p></td>
+<td><p>1083.9 / 1116.6</p></td>
 <td><p>1080.7 / 1105.6</p></td>
 <td><p>1080.4 / 1154.2</p></td>
 <td><p>1078.4 / 1153.8</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 6</p></td>
 <td><p>-11</p></td>
-<td><p>602.9 / 614.1</p></td>
+<td><p>603.1 / 614.1</p></td>
 <td><p>604.1 / 614.4</p></td>
 <td><p>603.9 / 614.7</p></td>
 <td><p>600.0 / 614.7</p></td>
@@ -3790,14 +3783,14 @@ for name in ('Eq. (8) as printed', 'no in-surface inertia of the stringers'):
 </tr>
 <tr class="row-even"><td><p>4, 10</p></td>
 <td><p>+35</p></td>
-<td><p>424.8 / 391.7</p></td>
+<td><p>424.9 / 391.7</p></td>
 <td><p>426.7 / 388.7</p></td>
 <td><p>426.7 / 390.9</p></td>
 <td><p>425.1 / 390.6</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 12</p></td>
 <td><p>+41</p></td>
-<td><p>509.2 / 470.4</p></td>
+<td><p>509.5 / 470.5</p></td>
 <td><p>509.8 / 467.4</p></td>
 <td><p>509.7 / 469.0</p></td>
 <td><p>507.1 / 468.7</p></td>
@@ -3934,14 +3927,14 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <td><p>panels, no in-surface inertia</p></td>
 <td><p>18</p></td>
 <td><p>-1.0%</p></td>
-<td><p>1.1%</p></td>
+<td><p>1.0%</p></td>
 <td><p>-5.0%</p></td>
 <td><p>+0.2%</p></td>
 </tr>
 <tr class="row-even"><td><p>Egle and Sewall Fig. 4, symmetric</p></td>
 <td><p>panels</p></td>
 <td><p>36</p></td>
-<td><p>-1.5%</p></td>
+<td><p>-1.4%</p></td>
 <td><p>2.1%</p></td>
 <td><p>-8.1%</p></td>
 <td><p>+8.9%</p></td>
@@ -3949,17 +3942,17 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <tr class="row-odd"><td><p>Egle and Sewall Fig. 4, symmetric</p></td>
 <td><p>panels, no in-surface inertia</p></td>
 <td><p>36</p></td>
-<td><p>-0.1%</p></td>
+<td><p>-0.0%</p></td>
 <td><p>1.1%</p></td>
-<td><p>-3.5%</p></td>
+<td><p>-3.4%</p></td>
 <td><p>+9.9%</p></td>
 </tr>
 <tr class="row-even"><td><p>Sewall and Naumann Fig. 12, Present paper</p></td>
 <td><p>panels</p></td>
 <td><p>37</p></td>
-<td><p>-1.2%</p></td>
+<td><p>-1.1%</p></td>
 <td><p>2.3%</p></td>
-<td><p>-10.2%</p></td>
+<td><p>-10.1%</p></td>
 <td><p>+6.0%</p></td>
 </tr>
 <tr class="row-odd"><td><p>Sewall and Naumann Fig. 12, Present paper</p></td>
@@ -3967,7 +3960,7 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <td><p>37</p></td>
 <td><p>+0.2%</p></td>
 <td><p>2.4%</p></td>
-<td><p>-8.4%</p></td>
+<td><p>-8.3%</p></td>
 <td><p>+9.7%</p></td>
 </tr>
 <tr class="row-even"><td><p>Sewall and Naumann Fig. 12, Ref. 13 and app. B</p></td>
@@ -3981,7 +3974,7 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <tr class="row-odd"><td><p>Sewall and Naumann Fig. 12, Ref. 13 and app. B</p></td>
 <td><p>panels, no in-surface inertia</p></td>
 <td><p>37</p></td>
-<td><p>-5.1%</p></td>
+<td><p>-5.0%</p></td>
 <td><p>6.0%</p></td>
 <td><p>-14.1%</p></td>
 <td><p>+9.7%</p></td>
@@ -3989,18 +3982,18 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <tr class="row-even"><td><p>Egle and Sewall Fig. 6 (printed values)</p></td>
 <td><p>panels</p></td>
 <td><p>4</p></td>
-<td><p>-0.5%</p></td>
+<td><p>-0.4%</p></td>
 <td><p>1.2%</p></td>
 <td><p>-3.1%</p></td>
-<td><p>+1.0%</p></td>
+<td><p>+1.2%</p></td>
 </tr>
 <tr class="row-odd"><td><p>Egle and Sewall Fig. 6 (printed values)</p></td>
 <td><p>panels, no in-surface inertia</p></td>
 <td><p>4</p></td>
 <td><p>+0.5%</p></td>
-<td><p>0.8%</p></td>
-<td><p>-0.8%</p></td>
-<td><p>+1.7%</p></td>
+<td><p>0.9%</p></td>
+<td><p>-0.7%</p></td>
+<td><p>+1.8%</p></td>
 </tr>
 </tbody>
 </table>
@@ -4033,7 +4026,7 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <td><p>351.6</p></td>
 <td><p>324.0</p></td>
 <td><p>324.0</p></td>
-<td><p>323.2</p></td>
+<td><p>323.1</p></td>
 <td><p>355.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 3</p></td>
@@ -4054,126 +4047,126 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <td><p>93.5</p></td>
 <td><p>89.0</p></td>
 <td><p>94.6</p></td>
-<td><p>88.7</p></td>
+<td><p>88.8</p></td>
 <td><p>90.3</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 6</p></td>
 <td><p>108.3</p></td>
 <td><p>110.6</p></td>
 <td><p>110.6</p></td>
-<td><p>106.2</p></td>
-<td><p>107.5</p></td>
+<td><p>106.3</p></td>
+<td><p>107.6</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 7</p></td>
 <td><p>140.6</p></td>
 <td><p>140.1</p></td>
 <td><p>140.1</p></td>
-<td><p>137.8</p></td>
-<td><p>139.0</p></td>
+<td><p>137.9</p></td>
+<td><p>139.2</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 8</p></td>
 <td><p>171.4</p></td>
 <td><p>179.4</p></td>
 <td><p>179.4</p></td>
-<td><p>172.1</p></td>
-<td><p>173.1</p></td>
+<td><p>172.3</p></td>
+<td><p>173.4</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 9</p></td>
 <td><p>227.9</p></td>
 <td><p>223.9</p></td>
 <td><p>224.5</p></td>
-<td><p>225.8</p></td>
-<td><p>227.0</p></td>
+<td><p>225.9</p></td>
+<td><p>227.2</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 10</p></td>
 <td><p>275.5</p></td>
 <td><p>275.4</p></td>
 <td><p>280.1</p></td>
-<td><p>270.7</p></td>
-<td><p>274.3</p></td>
+<td><p>271.0</p></td>
+<td><p>274.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 11</p></td>
 <td><p>347.5</p></td>
 <td><p>333.3</p></td>
 <td><p>338.5</p></td>
-<td><p>340.4</p></td>
-<td><p>342.2</p></td>
+<td><p>340.6</p></td>
+<td><p>342.4</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 12</p></td>
 <td></td>
 <td><p>394.2</p></td>
 <td><p>401.6</p></td>
-<td><p>397.8</p></td>
-<td><p>399.5</p></td>
+<td><p>398.1</p></td>
+<td><p>399.8</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 3</p></td>
 <td><p>578.9</p></td>
 <td><p>550.8</p></td>
 <td><p>577.1</p></td>
 <td><p>555.9</p></td>
-<td><p>583.2</p></td>
+<td><p>583.3</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 4</p></td>
 <td><p>316.6</p></td>
 <td><p>347.0</p></td>
 <td><p>364.1</p></td>
-<td><p>311.6</p></td>
-<td><p>317.9</p></td>
+<td><p>311.9</p></td>
+<td><p>318.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 5</p></td>
 <td><p>234.8</p></td>
 <td><p>241.2</p></td>
 <td><p>257.5</p></td>
 <td><p>232.0</p></td>
-<td><p>236.0</p></td>
+<td><p>236.1</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 6</p></td>
 <td><p>194.3</p></td>
 <td><p>191.2</p></td>
 <td><p>207.2</p></td>
-<td><p>189.8</p></td>
-<td><p>192.1</p></td>
+<td><p>189.9</p></td>
+<td><p>192.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 7</p></td>
 <td><p>189.4</p></td>
 <td><p>186.7</p></td>
 <td><p>201.3</p></td>
-<td><p>185.6</p></td>
-<td><p>187.3</p></td>
+<td><p>185.7</p></td>
+<td><p>187.4</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 8</p></td>
 <td><p>204.2</p></td>
 <td><p>206.5</p></td>
 <td><p>217.0</p></td>
-<td><p>204.0</p></td>
-<td><p>205.3</p></td>
+<td><p>204.2</p></td>
+<td><p>205.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 9</p></td>
 <td><p>248.9</p></td>
 <td><p>242.8</p></td>
 <td><p>253.0</p></td>
-<td><p>244.7</p></td>
-<td><p>246.1</p></td>
+<td><p>244.9</p></td>
+<td><p>246.2</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 10</p></td>
 <td><p>295.0</p></td>
 <td><p>290.8</p></td>
 <td><p>301.0</p></td>
-<td><p>292.4</p></td>
-<td><p>293.7</p></td>
+<td><p>292.6</p></td>
+<td><p>293.9</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 11</p></td>
 <td><p>349.4</p></td>
 <td><p>345.4</p></td>
 <td><p>354.5</p></td>
-<td><p>346.6</p></td>
-<td><p>348.2</p></td>
+<td><p>346.8</p></td>
+<td><p>348.4</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 12</p></td>
 <td><p>390.8</p></td>
 <td><p>401.6</p></td>
 <td><p>412.1</p></td>
-<td><p>425.5</p></td>
+<td><p>425.6</p></td>
 <td><p>429.6</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 4</p></td>
@@ -4181,35 +4174,35 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <td><p>679.7</p></td>
 <td><p>732.8</p></td>
 <td><p>663.3</p></td>
-<td><p>680.5</p></td>
+<td><p>680.6</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 5</p></td>
 <td><p>473.3</p></td>
 <td><p>486.4</p></td>
 <td><p>520.3</p></td>
-<td><p>461.9</p></td>
-<td><p>467.9</p></td>
+<td><p>462.2</p></td>
+<td><p>468.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 6</p></td>
 <td><p>367.1</p></td>
 <td><p>361.8</p></td>
 <td><p>405.8</p></td>
 <td><p>362.1</p></td>
-<td><p>366.8</p></td>
+<td><p>366.9</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 7</p></td>
 <td><p>314.4</p></td>
 <td><p>309.2</p></td>
 <td><p>346.7</p></td>
-<td><p>310.6</p></td>
-<td><p>312.9</p></td>
+<td><p>310.8</p></td>
+<td><p>313.1</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 8</p></td>
 <td><p>300.0</p></td>
 <td><p>296.2</p></td>
 <td><p>324.4</p></td>
-<td><p>298.5</p></td>
-<td><p>300.5</p></td>
+<td><p>298.7</p></td>
+<td><p>300.7</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 9</p></td>
 <td><p>304.9</p></td>
@@ -4222,78 +4215,78 @@ display(markdown_table(['m, n', 'Egle Fig. 4', 'Sewall Fig. 12 present', 'Sewall
 <td><p>333.3</p></td>
 <td><p>339.2</p></td>
 <td><p>359.6</p></td>
-<td><p>336.9</p></td>
-<td><p>338.5</p></td>
+<td><p>337.1</p></td>
+<td><p>338.7</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 11</p></td>
 <td><p>380.4</p></td>
 <td><p>383.0</p></td>
 <td><p>399.8</p></td>
-<td><p>381.6</p></td>
-<td><p>383.0</p></td>
+<td><p>381.8</p></td>
+<td><p>383.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 12</p></td>
 <td></td>
 <td><p>436.4</p></td>
 <td><p>452.5</p></td>
-<td><p>438.1</p></td>
-<td><p>439.5</p></td>
+<td><p>438.7</p></td>
+<td><p>440.1</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 5</p></td>
 <td><p>787.4</p></td>
 <td></td>
 <td></td>
-<td><p>769.7</p></td>
-<td><p>784.1</p></td>
+<td><p>769.9</p></td>
+<td><p>784.4</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 6</p></td>
 <td><p>600.4</p></td>
 <td><p>603.9</p></td>
 <td><p>666.7</p></td>
-<td><p>590.8</p></td>
-<td><p>597.7</p></td>
+<td><p>591.1</p></td>
+<td><p>598.1</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 7</p></td>
 <td><p>497.6</p></td>
 <td><p>501.7</p></td>
 <td><p>557.2</p></td>
-<td><p>490.6</p></td>
-<td><p>495.3</p></td>
+<td><p>490.8</p></td>
+<td><p>495.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 8</p></td>
 <td><p>460.8</p></td>
 <td><p>446.0</p></td>
 <td><p>501.1</p></td>
-<td><p>451.9</p></td>
-<td><p>455.1</p></td>
+<td><p>452.1</p></td>
+<td><p>455.3</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 9</p></td>
 <td><p>413.2</p></td>
 <td><p>426.5</p></td>
 <td><p>477.2</p></td>
-<td><p>407.4</p></td>
-<td><p>410.0</p></td>
+<td><p>407.5</p></td>
+<td><p>410.1</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 10</p></td>
 <td><p>420.3</p></td>
 <td><p>437.3</p></td>
 <td><p>478.7</p></td>
-<td><p>418.9</p></td>
-<td><p>420.9</p></td>
+<td><p>419.0</p></td>
+<td><p>421.1</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 11</p></td>
 <td><p>444.3</p></td>
 <td><p>466.1</p></td>
 <td><p>501.3</p></td>
-<td><p>443.9</p></td>
-<td><p>445.6</p></td>
+<td><p>444.0</p></td>
+<td><p>445.7</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 12</p></td>
 <td><p>529.8</p></td>
 <td><p>509.3</p></td>
 <td><p>538.2</p></td>
-<td><p>530.6</p></td>
-<td><p>532.2</p></td>
+<td><p>531.2</p></td>
+<td><p>532.8</p></td>
 </tr>
 </tbody>
 </table>
@@ -4435,20 +4428,20 @@ plt.show()
 <tr class="row-even"><td><p>4</p></td>
 <td><p>1, 4</p></td>
 <td><p>102.8</p></td>
-<td><p>99.0 (-3.7%)</p></td>
-<td><p>101.7 (-1.0%)</p></td>
+<td><p>99.1 (-3.6%)</p></td>
+<td><p>101.8 (-1.0%)</p></td>
 <td><p>0.0618</p></td>
-<td><p>0.0463</p></td>
-<td><p>0.0503</p></td>
+<td><p>0.0458</p></td>
+<td><p>0.0497</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>1, 8</p></td>
 <td><p>183.0</p></td>
-<td><p>181.5 (-0.8%)</p></td>
-<td><p>182.9 (-0.0%)</p></td>
+<td><p>181.6 (-0.8%)</p></td>
+<td><p>183.0 (+0.0%)</p></td>
 <td><p>0.194</p></td>
-<td><p>0.166</p></td>
-<td><p>0.178</p></td>
+<td><p>0.164</p></td>
+<td><p>0.177</p></td>
 </tr>
 <tr class="row-even"><td><p>4</p></td>
 <td><p>2, 9</p></td>
@@ -4456,59 +4449,59 @@ plt.show()
 <td><p>252.4 (-1.6%)</p></td>
 <td><p>255.0 (-0.6%)</p></td>
 <td><p>0.72</p></td>
-<td><p>0.541</p></td>
-<td><p>0.674</p></td>
+<td><p>0.537</p></td>
+<td><p>0.669</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>2, 15</p></td>
 <td><p>659.0</p></td>
-<td><p>656.8 (-0.3%)</p></td>
-<td><p>661.0 (+0.3%)</p></td>
+<td><p>656.9 (-0.3%)</p></td>
+<td><p>661.1 (+0.3%)</p></td>
 <td><p>0.247</p></td>
-<td><p>0.232</p></td>
-<td><p>0.349</p></td>
+<td><p>0.23</p></td>
+<td><p>0.346</p></td>
 </tr>
 <tr class="row-even"><td><p>8</p></td>
 <td><p>1, 4</p></td>
 <td><p>98.9</p></td>
 <td><p>95.8 (-3.1%)</p></td>
-<td><p>98.2 (-0.8%)</p></td>
+<td><p>98.2 (-0.7%)</p></td>
 <td><p>0.0178</p></td>
-<td><p>0.0101</p></td>
-<td><p>0.0108</p></td>
+<td><p>0.00991</p></td>
+<td><p>0.0106</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>1, 8</p></td>
 <td><p>170.3</p></td>
-<td><p>172.1 (+1.0%)</p></td>
-<td><p>173.1 (+1.7%)</p></td>
+<td><p>172.3 (+1.2%)</p></td>
+<td><p>173.4 (+1.8%)</p></td>
 <td><p>0.00228</p></td>
-<td><p>0.00235</p></td>
-<td><p>0.00232</p></td>
+<td><p>0.00237</p></td>
+<td><p>0.00234</p></td>
 </tr>
 <tr class="row-even"><td><p>8</p></td>
 <td><p>1, 13</p></td>
 <td><p>475.1</p></td>
-<td><p>474.1 (-0.2%)</p></td>
-<td><p>475.6 (+0.1%)</p></td>
+<td><p>474.3 (-0.2%)</p></td>
+<td><p>475.8 (+0.1%)</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>0.13</p></td>
-<td><p>0.134</p></td>
+<td><p>0.129</p></td>
+<td><p>0.133</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>2, 13</p></td>
 <td><p>475.7</p></td>
-<td><p>477.2 (+0.3%)</p></td>
-<td><p>479.7 (+0.8%)</p></td>
+<td><p>477.5 (+0.4%)</p></td>
+<td><p>480.0 (+0.9%)</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
 <td><p>0.235</p></td>
-<td><p>0.192</p></td>
+<td><p>0.191</p></td>
 </tr>
 </tbody>
 </table>
@@ -4599,7 +4592,7 @@ if outliers:
 </pre></div>
 </div>
 </div>
-<div class="nboutput docutils container">
+<div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
@@ -4618,9 +4611,9 @@ if outliers:
 <tr class="row-even"><td><p>4</p></td>
 <td><p>base in the skin laminate</p></td>
 <td><p>80</p></td>
-<td><p>-0.1%</p></td>
-<td><p>0.1%</p></td>
-<td><p>-0.2%</p></td>
+<td><p>-0.0%</p></td>
+<td><p>0.0%</p></td>
+<td><p>-0.0%</p></td>
 <td><p>+0.0%</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
@@ -4635,9 +4628,9 @@ if outliers:
 <td><p>base in the skin laminate</p></td>
 <td><p>80</p></td>
 <td><p>-0.0%</p></td>
-<td><p>0.2%</p></td>
-<td><p>-0.4%</p></td>
-<td><p>+8.1%</p></td>
+<td><p>0.0%</p></td>
+<td><p>-0.0%</p></td>
+<td><p>+0.0%</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>height from the outer face of the base</p></td>
@@ -4652,46 +4645,10 @@ if outliers:
 </div>
 </div>
 </div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<p>Differences above 2 %:</p>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>stringers</p></th>
-<th class="head"><p>variant</p></th>
-<th class="head"><p>symmetry</p></th>
-<th class="head"><p>m, n</p></th>
-<th class="head"><p>reference, Hz</p></th>
-<th class="head"><p>variant, Hz</p></th>
-<th class="head"><p>sym. fraction (reference, variant)</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>8</p></td>
-<td><p>base in the skin laminate</p></td>
-<td><p>antisym</p></td>
-<td><p>4, 4</p></td>
-<td><p>1051.9</p></td>
-<td><p>1137.3</p></td>
-<td><p>0.00, 0.00</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
 <section id="Section-scaled-to-the-area-of-Table-1">
 <h3>Section scaled to the area of Table 1<a class="headerlink" href="#Section-scaled-to-the-area-of-Table-1" title="Link to this heading">#</a></h3>
-<p>The section of the drawing has 1.6 % more area than <span class="math notranslate nohighlight">\(A_s\)</span> of Table 1 (the section table above). In this variant the wall thickness <span class="math notranslate nohighlight">\(t\)</span> of the channel is scaled, the outer dimensions of the drawing kept, until the area of the plates (<code class="docutils literal notranslate"><span class="pre">fu.section_properties</span></code>, base as a plate) equals <span class="math notranslate nohighlight">\(A_s\)</span> = 1.627e-2 in<span class="math notranslate nohighlight">\(^2\)</span>; the other properties follow. The model is solved at the last step of the convergence study, with and without the in-surface inertia of the skin, and compared with
-the reference model (the drawn section) and with Table 3.</p>
+<p>The section of the drawing has 0.4 % more area than <span class="math notranslate nohighlight">\(A_s\)</span> of Table 1 (the section table above). In this variant the wall thickness <span class="math notranslate nohighlight">\(t\)</span> of the channel is scaled, the outer dimensions of the drawing kept, until the area of the plates (<code class="docutils literal notranslate"><span class="pre">fu.section_properties</span></code>) equals <span class="math notranslate nohighlight">\(A_s\)</span> = 1.627e-2 in<span class="math notranslate nohighlight">\(^2\)</span>; the other properties follow. The model is solved at the last step of the convergence study, with and without the in-surface inertia of the skin, and compared with the reference model
+(the drawn section) and with Table 3.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
@@ -4782,19 +4739,19 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'drawn section, Hz', 'scal
 </tr>
 <tr class="row-odd"><td><p>drawing (reference model)</p></td>
 <td><p>0.01400</p></td>
-<td><p>1.6534e-02 (+1.6%)</p></td>
-<td><p>0.2176 (+4.5%)</p></td>
-<td><p>0.2625 (+1.9%)</p></td>
-<td><p>0.2807 (+2.1%)</p></td>
-<td><p>12.05 (+6.5%)</p></td>
+<td><p>1.6338e-02 (+0.4%)</p></td>
+<td><p>0.2200 (+5.7%)</p></td>
+<td><p>0.2640 (+2.5%)</p></td>
+<td><p>0.2822 (+2.6%)</p></td>
+<td><p>11.91 (+5.3%)</p></td>
 </tr>
 <tr class="row-even"><td><p>scaled to A of Table 1</p></td>
-<td><p>0.01378</p></td>
+<td><p>0.01394</p></td>
 <td><p>1.6270e-02 (+0.0%)</p></td>
-<td><p>0.2174 (+4.4%)</p></td>
-<td><p>0.2623 (+1.8%)</p></td>
-<td><p>0.2806 (+2.0%)</p></td>
-<td><p>11.48 (+1.5%)</p></td>
+<td><p>0.2199 (+5.6%)</p></td>
+<td><p>0.2640 (+2.5%)</p></td>
+<td><p>0.2821 (+2.6%)</p></td>
+<td><p>11.76 (+3.9%)</p></td>
 </tr>
 </tbody>
 </table>
@@ -4829,32 +4786,32 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'drawn section, Hz', 'scal
 <td><p>80</p></td>
 <td><p>+0.0%</p></td>
 <td><p>0.0%</p></td>
-<td><p>-0.1%</p></td>
-<td><p>+0.1%</p></td>
+<td><p>-0.0%</p></td>
+<td><p>+0.0%</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>without</p></td>
 <td><p>80</p></td>
 <td><p>+0.0%</p></td>
 <td><p>0.0%</p></td>
-<td><p>-0.1%</p></td>
-<td><p>+0.1%</p></td>
+<td><p>-0.0%</p></td>
+<td><p>+0.0%</p></td>
 </tr>
 <tr class="row-even"><td><p>8</p></td>
 <td><p>with</p></td>
 <td><p>80</p></td>
 <td><p>+0.0%</p></td>
-<td><p>0.1%</p></td>
-<td><p>-0.1%</p></td>
-<td><p>+0.2%</p></td>
+<td><p>0.0%</p></td>
+<td><p>-0.0%</p></td>
+<td><p>+0.1%</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>without</p></td>
 <td><p>80</p></td>
 <td><p>+0.0%</p></td>
-<td><p>0.1%</p></td>
-<td><p>-0.1%</p></td>
-<td><p>+0.2%</p></td>
+<td><p>0.0%</p></td>
+<td><p>-0.0%</p></td>
+<td><p>+0.1%</p></td>
 </tr>
 </tbody>
 </table>
@@ -4881,9 +4838,9 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'drawn section, Hz', 'scal
 <td><p>drawn section</p></td>
 <td><p>40</p></td>
 <td><p>-1.7%</p></td>
-<td><p>1.8%</p></td>
+<td><p>1.7%</p></td>
 <td><p>-5.9%</p></td>
-<td><p>+0.6%</p></td>
+<td><p>+0.7%</p></td>
 </tr>
 <tr class="row-odd"><td><p>Table 3 a</p></td>
 <td><p>scaled section</p></td>
@@ -4896,7 +4853,7 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'drawn section, Hz', 'scal
 <tr class="row-even"><td><p>Table 3 a</p></td>
 <td><p>drawn section, no in-surface inertia</p></td>
 <td><p>40</p></td>
-<td><p>-0.4%</p></td>
+<td><p>-0.3%</p></td>
 <td><p>0.5%</p></td>
 <td><p>-2.0%</p></td>
 <td><p>+1.0%</p></td>
@@ -4929,16 +4886,16 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'drawn section, Hz', 'scal
 <td><p>drawn section, no in-surface inertia</p></td>
 <td><p>40</p></td>
 <td><p>-0.8%</p></td>
-<td><p>0.9%</p></td>
-<td><p>-2.5%</p></td>
-<td><p>+0.6%</p></td>
+<td><p>0.8%</p></td>
+<td><p>-2.4%</p></td>
+<td><p>+0.7%</p></td>
 </tr>
 <tr class="row-odd"><td><p>Table 3 b</p></td>
 <td><p>scaled section, no in-surface inertia</p></td>
 <td><p>40</p></td>
 <td><p>-0.8%</p></td>
 <td><p>0.8%</p></td>
-<td><p>-2.5%</p></td>
+<td><p>-2.4%</p></td>
 <td><p>+0.7%</p></td>
 </tr>
 </tbody>
@@ -4973,98 +4930,98 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'drawn section, Hz', 'scal
 </tr>
 <tr class="row-odd"><td><p>1, 6</p></td>
 <td><p>-7</p></td>
-<td><p>-5.0</p></td>
+<td><p>-4.9</p></td>
 <td><p>-4.9</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 8</p></td>
 <td><p>-9</p></td>
-<td><p>-5.7</p></td>
+<td><p>-5.6</p></td>
 <td><p>-5.6</p></td>
 </tr>
 <tr class="row-odd"><td><p>1, 10</p></td>
 <td><p>-19</p></td>
-<td><p>-12.0</p></td>
+<td><p>-11.8</p></td>
 <td><p>-11.8</p></td>
 </tr>
 <tr class="row-even"><td><p>1, 12</p></td>
 <td><p>-17</p></td>
-<td><p>-7.6</p></td>
 <td><p>-7.5</p></td>
+<td><p>-7.4</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 4</p></td>
 <td><p>-19</p></td>
 <td><p>-16.6</p></td>
-<td><p>-16.4</p></td>
+<td><p>-16.5</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 6</p></td>
 <td><p>-8</p></td>
-<td><p>-6.6</p></td>
+<td><p>-6.5</p></td>
 <td><p>-6.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 8</p></td>
 <td><p>-8</p></td>
-<td><p>-4.5</p></td>
+<td><p>-4.4</p></td>
 <td><p>-4.4</p></td>
 </tr>
 <tr class="row-even"><td><p>2, 10</p></td>
 <td><p>-9</p></td>
-<td><p>-4.6</p></td>
-<td><p>-4.5</p></td>
+<td><p>-4.4</p></td>
+<td><p>-4.4</p></td>
 </tr>
 <tr class="row-odd"><td><p>2, 12</p></td>
 <td><p>-6</p></td>
 <td><p>+0.8</p></td>
-<td><p>+0.7</p></td>
+<td><p>+0.8</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 4</p></td>
 <td><p>-45</p></td>
-<td><p>-36.4</p></td>
-<td><p>-36.0</p></td>
+<td><p>-36.2</p></td>
+<td><p>-36.1</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 6</p></td>
 <td><p>-8</p></td>
 <td><p>-7.3</p></td>
-<td><p>-7.2</p></td>
+<td><p>-7.3</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 8</p></td>
 <td><p>+7</p></td>
-<td><p>+7.3</p></td>
-<td><p>+7.3</p></td>
+<td><p>+7.4</p></td>
+<td><p>+7.4</p></td>
 </tr>
 <tr class="row-odd"><td><p>3, 10</p></td>
 <td><p>+7</p></td>
-<td><p>+9.3</p></td>
-<td><p>+9.2</p></td>
+<td><p>+9.5</p></td>
+<td><p>+9.5</p></td>
 </tr>
 <tr class="row-even"><td><p>3, 12</p></td>
 <td><p>-1</p></td>
-<td><p>+4.4</p></td>
-<td><p>+4.5</p></td>
+<td><p>+4.7</p></td>
+<td><p>+4.7</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 4</p></td>
 <td><p>-55</p></td>
-<td><p>-31.8</p></td>
-<td><p>-31.3</p></td>
+<td><p>-32.7</p></td>
+<td><p>-32.6</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 6</p></td>
 <td><p>-11</p></td>
-<td><p>-11.2</p></td>
-<td><p>-11.1</p></td>
+<td><p>-11.0</p></td>
+<td><p>-11.0</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 8</p></td>
 <td><p>+17</p></td>
 <td><p>+15.8</p></td>
-<td><p>+15.7</p></td>
+<td><p>+15.8</p></td>
 </tr>
 <tr class="row-even"><td><p>4, 10</p></td>
 <td><p>+35</p></td>
-<td><p>+33.1</p></td>
-<td><p>+32.8</p></td>
+<td><p>+33.2</p></td>
+<td><p>+33.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>4, 12</p></td>
 <td><p>+41</p></td>
-<td><p>+38.7</p></td>
-<td><p>+38.4</p></td>
+<td><p>+39.1</p></td>
+<td><p>+39.0</p></td>
 </tr>
 </tbody>
 </table>
@@ -5076,25 +5033,25 @@ display(markdown_table(['m, n', 'Table 3: a - b, Hz', 'drawn section, Hz', 'scal
 <section id="Discussion">
 <h2>Discussion<a class="headerlink" href="#Discussion" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Convergence.</strong> In the last step the compared frequencies change by at most 0.03 % (four stringers) and less than 0.01 % (eight stringers, unstiffened shell). The eigenpairs have backward errors of <span class="math notranslate nohighlight">\(10^{-11}\)</span> or less; their relative residuals reach <span class="math notranslate nohighlight">\(10^{-1}\)</span> because the matrices reduced by the null-space method are ill-conditioned, not because the eigenpairs are inaccurate.</p></li>
+<li><p><strong>Convergence.</strong> In the last step the compared frequencies change by at most 0.03 % (four stringers) and less than 0.01 % (eight stringers, unstiffened shell). The eigenpairs have backward errors of <span class="math notranslate nohighlight">\(2 \times 10^{-11}\)</span> or less; their relative residuals reach 1 because the matrices reduced by the null-space method are ill-conditioned, not because the eigenpairs are inaccurate.</p></li>
 <li><p><strong>Unstiffened shell and in-surface inertia.</strong> Column c of Table 3 is the Donnell frequency without in-surface inertia (closed form within 0.3 %). <code class="docutils literal notranslate"><span class="pre">panels</span></code>, with the inertia of all displacements, is 2.3 % below it on average and 4.4 % below at <span class="math notranslate nohighlight">\(n\)</span> = 3 and 4; with the in-surface inertia of the skin removed the mean difference falls to <span class="math notranslate nohighlight">\(-0.7\)</span> % (<span class="math notranslate nohighlight">\(-2.5\)</span> to 0.0 %). The remainder is the difference between the Sanders-Koiter kinematics of the model and Donnell’s: the
 circumferential bending term <span class="math notranslate nohighlight">\((\lambda^2 + n^2)^2\)</span> of Donnell becomes approximately <span class="math notranslate nohighlight">\((\lambda^2 + n^2 - 1)^2\)</span>, which lowers the frequency where bending dominates, e.g. by 2.3 % at <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 5\)</span> (estimate, derived from the closed form), against <span class="math notranslate nohighlight">\(-2.4\)</span> % in the table.</p></li>
 <li><p><strong>Four stringers, Table 3.</strong> <code class="docutils literal notranslate"><span class="pre">panels</span></code> is below Table 3 by 1.7 % (symmetric), 2.2 % (antisymmetric) and 2.3 % (unstiffened) on average, by 3.8 to 4.5 % at <span class="math notranslate nohighlight">\(n\)</span> = 3 and 4 and by 0.9 to 1.5 % for <span class="math notranslate nohighlight">\(n \ge 7\)</span>: the stiffened shells follow the unstiffened one, so the difference is that of the in-surface inertia neglected by Egle and Sewall (“the frequencies for low values of <span class="math notranslate nohighlight">\(n\)</span> should be expected to be somewhat higher than the correct values”, p. 522) and of the shell kinematics.
-Without the in-surface inertia of the skin, <code class="docutils literal notranslate"><span class="pre">panels</span></code> agrees with columns a and b within <span class="math notranslate nohighlight">\(-0.4\)</span> % and <span class="math notranslate nohighlight">\(-0.8\)</span> % on average (largest <span class="math notranslate nohighlight">\(-2.5\)</span> %, antisymmetric <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>). The equal frequencies of odd <span class="math notranslate nohighlight">\(n\)</span> and the splitting of even <span class="math notranslate nohighlight">\(n\)</span> are reproduced: symmetric below antisymmetric for <span class="math notranslate nohighlight">\(m\)</span> = 1, 2 and at <span class="math notranslate nohighlight">\(n\)</span> = 4, 6 for all <span class="math notranslate nohighlight">\(m\)</span>, above for <span class="math notranslate nohighlight">\(m\)</span> = 3, 4 and <span class="math notranslate nohighlight">\(n \ge 8\)</span> (except <span class="math notranslate nohighlight">\(m = 3\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span>, where Table 3 has
-<span class="math notranslate nohighlight">\(-1\)</span> Hz and <code class="docutils literal notranslate"><span class="pre">panels</span></code> <span class="math notranslate nohighlight">\(+4.4\)</span> Hz). The splitting of <code class="docutils literal notranslate"><span class="pre">panels</span></code> is smaller where it is large in Table 3 (<span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n\)</span> = 10, 12: <span class="math notranslate nohighlight">\(-12.0\)</span> and <span class="math notranslate nohighlight">\(-7.6\)</span> Hz against <span class="math notranslate nohighlight">\(-19\)</span> and <span class="math notranslate nohighlight">\(-17\)</span> Hz; <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>: <span class="math notranslate nohighlight">\(-31.8\)</span> against <span class="math notranslate nohighlight">\(-55\)</span> Hz), because the antisymmetric frequencies are lower (1115.2 against 1144 Hz at <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>), the symmetric ones agreeing (1083.4 against 1089 Hz).</p></li>
+Without the in-surface inertia of the skin, <code class="docutils literal notranslate"><span class="pre">panels</span></code> agrees with columns a and b within <span class="math notranslate nohighlight">\(-0.3\)</span> % and <span class="math notranslate nohighlight">\(-0.8\)</span> % on average (largest <span class="math notranslate nohighlight">\(-2.4\)</span> %, antisymmetric <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>). The equal frequencies of odd <span class="math notranslate nohighlight">\(n\)</span> and the splitting of even <span class="math notranslate nohighlight">\(n\)</span> are reproduced: symmetric below antisymmetric for <span class="math notranslate nohighlight">\(m\)</span> = 1, 2 and at <span class="math notranslate nohighlight">\(n\)</span> = 4, 6 for all <span class="math notranslate nohighlight">\(m\)</span>, above for <span class="math notranslate nohighlight">\(m\)</span> = 3, 4 and <span class="math notranslate nohighlight">\(n \ge 8\)</span> (except <span class="math notranslate nohighlight">\(m = 3\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span>, where Table 3 has
+<span class="math notranslate nohighlight">\(-1\)</span> Hz and <code class="docutils literal notranslate"><span class="pre">panels</span></code> <span class="math notranslate nohighlight">\(+4.7\)</span> Hz). The splitting of <code class="docutils literal notranslate"><span class="pre">panels</span></code> is smaller where it is large in Table 3 (<span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n\)</span> = 10, 12: <span class="math notranslate nohighlight">\(-11.8\)</span> and <span class="math notranslate nohighlight">\(-7.5\)</span> Hz against <span class="math notranslate nohighlight">\(-19\)</span> and <span class="math notranslate nohighlight">\(-17\)</span> Hz; <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>: <span class="math notranslate nohighlight">\(-32.7\)</span> against <span class="math notranslate nohighlight">\(-55\)</span> Hz), because the antisymmetric frequencies are lower (1116.6 against 1144 Hz at <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>), the symmetric ones agreeing (1083.9 against 1089 Hz).</p></li>
 <li><p><strong>The splitting and the inertia of the stringers.</strong> The recomputed analysis of Egle and Sewall identifies the cause. With their Eq. (8) as printed, whose kinetic energy of the stringers contains the translation <span class="math notranslate nohighlight">\(\dot{v}\)</span> along the circumference with the skin, the recomputed antisymmetric frequencies fall below Table 3 like those of <code class="docutils literal notranslate"><span class="pre">panels</span></code> (1105.6 Hz at <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>, <span class="math notranslate nohighlight">\(-3.4\)</span> %; mean <span class="math notranslate nohighlight">\(-0.8\)</span> %). With <span class="math notranslate nohighlight">\(\dot{u}\)</span> and <span class="math notranslate nohighlight">\(\dot{v}\)</span> also dropped from Eq.
 (8), the recomputation reproduces column a within <span class="math notranslate nohighlight">\(-0.8\)</span> to <span class="math notranslate nohighlight">\(+0.4\)</span> % (mean <span class="math notranslate nohighlight">\(-0.2\)</span> %), column b within <span class="math notranslate nohighlight">\(-0.9\)</span> to <span class="math notranslate nohighlight">\(+0.9\)</span> % (mean <span class="math notranslate nohighlight">\(-0.2\)</span> %) and column c within <span class="math notranslate nohighlight">\(-0.2\)</span> to <span class="math notranslate nohighlight">\(+0.3\)</span> %. Egle and Sewall therefore most probably neglected the in-surface inertia of the stringers as well (their “in-surface inertias”, p. 522), which removes from the antisymmetric modes, where the stringers lie at the nodes of <span class="math notranslate nohighlight">\(w\)</span> and move with the largest <span class="math notranslate nohighlight">\(v\)</span> of the
 skin, most of the inertia of the stringers; this is an inference from the recomputation, which their paper does not state. <code class="docutils literal notranslate"><span class="pre">panels</span></code>, like Eq. (8) as printed, keeps that inertia. The number of terms does not explain the difference: without the in-surface inertia of the stringers 20 and 40 terms differ by 0.16 % at most; with Eq. (8) as printed the 20-term series is less converged (up to 4.8 %), but with 40 terms its antisymmetric frequencies remain below Table 3 (mean <span class="math notranslate nohighlight">\(-0.7\)</span> %, down to
-<span class="math notranslate nohighlight">\(-2.2\)</span> %, computed in the bfsccylinder implementation of this case with the same function). Nor does the plate model of the hat: bfsccylinder, with plate elements and the base as a layer of the skin, gives the same splitting (1083.5 / 1114.0 Hz at <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span> without the in-surface inertia of the skin, against 1083.4 / 1115.2 Hz here), and the section scaled to the area of Table 1 changes it by 0.5 Hz at most.</p></li>
-<li><p><strong>Mode coupling and classification.</strong> The modes of <code class="docutils literal notranslate"><span class="pre">panels</span></code> classified by their dominant harmonic and symmetry are the modes of Egle and Sewall: the modes of Figs. 5 and 6 are found with the printed frequencies within <span class="math notranslate nohighlight">\(-3.7\)</span> to <span class="math notranslate nohighlight">\(+1.0\)</span> % (<span class="math notranslate nohighlight">\(-1.0\)</span> to <span class="math notranslate nohighlight">\(+1.7\)</span> % without the in-surface inertia), with the same pattern (stringers at the antinodes of the symmetric even modes, the fifth harmonic strong in the mode <span class="math notranslate nohighlight">\(m = 2\)</span>, <span class="math notranslate nohighlight">\(n = 9\)</span>, the third in <span class="math notranslate nohighlight">\(m = 2\)</span>,
-<span class="math notranslate nohighlight">\(n = 15\)</span>). The coupling ratios are of the same size but mostly smaller: four stringers 0.046 against 0.0618, 0.166 against 0.194, 0.54 (0.67 without in-surface inertia) against 0.720, 0.23 (0.35) against 0.247; eight stringers 0.010 against 0.0178 and 0.00235 against 0.00228. Egle and Sewall relate the coupling strength to the closeness of the frequencies of the coupled harmonics (p. 525), which the in-surface inertia changes at low <span class="math notranslate nohighlight">\(n\)</span>; their ratio is that of the coefficients of a
-20-term series, ours that of the Fourier coefficients of the computed <span class="math notranslate nohighlight">\(w\)</span> of the skin. Where a mode is strongly coupled, its classification by the dominant harmonic is a convention, and the papers and <code class="docutils literal notranslate"><span class="pre">panels</span></code> may label a mode differently: the curves <span class="math notranslate nohighlight">\(m = 1\)</span> and <span class="math notranslate nohighlight">\(m = 2\)</span> of Egle and Sewall’s Fig. 4 cross near <span class="math notranslate nohighlight">\(n = 11\)</span> (reading notes of the CSV file), and the digitised <span class="math notranslate nohighlight">\(m = 2\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span> value, 390.8 Hz, is 8.9 % below <code class="docutils literal notranslate"><span class="pre">panels</span></code> (425.5 Hz), whereas
-<span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span> of <code class="docutils literal notranslate"><span class="pre">panels</span></code> is 397.8 Hz.</p></li>
-<li><p><strong>Averaged analyses of Fig. 12.</strong> <code class="docutils literal notranslate"><span class="pre">panels</span></code> is 1.2 % below Sewall and Naumann’s averaged analysis with eccentricity on average (<span class="math notranslate nohighlight">\(-10.2\)</span> to <span class="math notranslate nohighlight">\(+6.0\)</span> %) and 6.4 % below the equivalent shell of Ref. 13 (<span class="math notranslate nohighlight">\(-14.6\)</span> to <span class="math notranslate nohighlight">\(+3.3\)</span> %), which “does not explicitly account for stiffener eccentricity” (p. 20) and is the highest of the analyses for <span class="math notranslate nohighlight">\(m\)</span> = 3, 4; Sewall and Naumann conclude from the same comparison that the eccentricity effect is considerably smaller for this shell than
-for their integrally stiffened shells (p. 20). Averaged analyses cannot split the frequencies of a pair: the largest differences with the averaged curve are at the even <span class="math notranslate nohighlight">\(n\)</span> where the discrete stringers split them (e.g. <span class="math notranslate nohighlight">\(m = 2\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>: 311.6 Hz symmetric, 346.9 Hz antisymmetric, against 347.0 Hz).</p></li>
-<li><p><strong>Section idealisation and base attachment.</strong> The section drawn in Fig. 12 has 1.6 % more area, a centroid 4.5 % farther from the skin, <span class="math notranslate nohighlight">\(d'\)</span> and <span class="math notranslate nohighlight">\(p'\)</span> about 2 % larger and a torsion constant 6.5 % larger than Table 1; reading the height from the outer face of the base matches Table 1 better (area <span class="math notranslate nohighlight">\(-0.8\)</span> %, centroid +1.1 %) but contradicts the dimension line. Both readings, and the base as part of the skin laminate instead of a bonded plate, change the frequencies by 0.1 to 0.3
-% on average; the single larger difference, +8.1 % for the antisymmetric <span class="math notranslate nohighlight">\((m, n) = (4, 4)\)</span> of eight stringers with the base in the laminate (1137.3 against 1051.9 Hz, a value no paper gives), is the only one above 2 %; whether the same mode changed or another mode took the label (4, 4) was not investigated. With the wall thickness scaled to the area of Table 1 (0.01378 in instead of 0.014 in, the outer dimensions kept), the frequencies change by <span class="math notranslate nohighlight">\(-0.1\)</span> to <span class="math notranslate nohighlight">\(+0.2\)</span> % (mean 0.0
-%, both shells, with and without the in-surface inertia of the skin), the mean differences with Table 3 by 0.1 percentage point at most, and the splitting of the even <span class="math notranslate nohighlight">\(n\)</span> by 0.5 Hz at most: the area of the stringer does not explain the differences with Egle and Sewall. The <span class="math notranslate nohighlight">\(\bar{z}_s\)</span> of Table 1 is probably measured from the inner surface of the skin (see the stringer section above); recomputed with <span class="math notranslate nohighlight">\(|\bar{z}_s| + h/2\)</span>, the analysis of Egle and Sewall changes by 0.2
+<span class="math notranslate nohighlight">\(-2.2\)</span> %, computed in the bfsccylinder implementation of this case with the same function). Nor does the plate model of the hat: bfsccylinder, with plate elements and the base as a layer of the skin, gives the same splitting (1083.5 / 1114.0 Hz at <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span> without the in-surface inertia of the skin, against 1083.9 / 1116.6 Hz here), and the section scaled to the area of Table 1 changes it by 0.1 Hz at most.</p></li>
+<li><p><strong>Mode coupling and classification.</strong> The modes of <code class="docutils literal notranslate"><span class="pre">panels</span></code> classified by their dominant harmonic and symmetry are the modes of Egle and Sewall: the modes of Figs. 5 and 6 are found with the printed frequencies within <span class="math notranslate nohighlight">\(-3.6\)</span> to <span class="math notranslate nohighlight">\(+1.2\)</span> % (<span class="math notranslate nohighlight">\(-1.0\)</span> to <span class="math notranslate nohighlight">\(+1.8\)</span> % without the in-surface inertia), with the same pattern (stringers at the antinodes of the symmetric even modes, the fifth harmonic strong in the mode <span class="math notranslate nohighlight">\(m = 2\)</span>, <span class="math notranslate nohighlight">\(n = 9\)</span>, the third in <span class="math notranslate nohighlight">\(m = 2\)</span>,
+<span class="math notranslate nohighlight">\(n = 15\)</span>). The coupling ratios are of the same size but mostly smaller: four stringers 0.046 against 0.0618, 0.164 against 0.194, 0.54 (0.67 without in-surface inertia) against 0.720, 0.23 (0.35) against 0.247; eight stringers 0.0099 against 0.0178 and 0.00237 against 0.00228. Egle and Sewall relate the coupling strength to the closeness of the frequencies of the coupled harmonics (p. 525), which the in-surface inertia changes at low <span class="math notranslate nohighlight">\(n\)</span>; their ratio is that of the coefficients of
+a 20-term series, ours that of the Fourier coefficients of the computed <span class="math notranslate nohighlight">\(w\)</span> of the skin. Where a mode is strongly coupled, its classification by the dominant harmonic is a convention, and the papers and <code class="docutils literal notranslate"><span class="pre">panels</span></code> may label a mode differently: the curves <span class="math notranslate nohighlight">\(m = 1\)</span> and <span class="math notranslate nohighlight">\(m = 2\)</span> of Egle and Sewall’s Fig. 4 cross near <span class="math notranslate nohighlight">\(n = 11\)</span> (reading notes of the CSV file), and the digitised <span class="math notranslate nohighlight">\(m = 2\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span> value, 390.8 Hz, is 8.9 % below <code class="docutils literal notranslate"><span class="pre">panels</span></code> (425.6 Hz), whereas
+<span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span> of <code class="docutils literal notranslate"><span class="pre">panels</span></code> is 398.1 Hz.</p></li>
+<li><p><strong>Averaged analyses of Fig. 12.</strong> <code class="docutils literal notranslate"><span class="pre">panels</span></code> is 1.1 % below Sewall and Naumann’s averaged analysis with eccentricity on average (<span class="math notranslate nohighlight">\(-10.1\)</span> to <span class="math notranslate nohighlight">\(+6.0\)</span> %) and 6.4 % below the equivalent shell of Ref. 13 (<span class="math notranslate nohighlight">\(-14.6\)</span> to <span class="math notranslate nohighlight">\(+3.3\)</span> %), which “does not explicitly account for stiffener eccentricity” (p. 20) and is the highest of the analyses for <span class="math notranslate nohighlight">\(m\)</span> = 3, 4; Sewall and Naumann conclude from the same comparison that the eccentricity effect is considerably smaller for this shell than
+for their integrally stiffened shells (p. 20). Averaged analyses cannot split the frequencies of a pair: the largest differences with the averaged curve are at the even <span class="math notranslate nohighlight">\(n\)</span> where the discrete stringers split them (e.g. <span class="math notranslate nohighlight">\(m = 2\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>: 311.9 Hz symmetric, 347.0 Hz antisymmetric, against 347.0 Hz).</p></li>
+<li><p><strong>Section idealisation and base attachment.</strong> The section drawn in Fig. 12, with the webs from the inner face of the base, has 0.4 % more area, a centroid 5.7 % farther from the skin, <span class="math notranslate nohighlight">\(d'\)</span> and <span class="math notranslate nohighlight">\(p'\)</span> about 2.5 % larger and a torsion constant 5.3 % larger than Table 1; reading the height from the outer face of the base matches Table 1 better in the centroid and the radii of gyration (centroid +2.3 %, <span class="math notranslate nohighlight">\(d'\)</span> <span class="math notranslate nohighlight">\(-0.8\)</span> %, <span class="math notranslate nohighlight">\(p'\)</span> <span class="math notranslate nohighlight">\(-0.2\)</span> %), worse in the area
+(<span class="math notranslate nohighlight">\(-2.0\)</span> %), but contradicts the dimension line. That reading changes the frequencies by 0.1 % (four stringers) and 0.3 % (eight stringers) on average, at most <span class="math notranslate nohighlight">\(-1.2\)</span> %. The base as part of the skin laminate instead of a bonded plate, the webs tied in both to the inner face of the base, gives the same frequencies within 0.05 %. With the wall thickness scaled to the area of Table 1 (0.01394 in instead of 0.014 in, the outer dimensions kept), the frequencies change by +0.1 % at most
+(mean 0.0 %, both shells, with and without the in-surface inertia of the skin), the mean differences with Table 3 by 0.1 percentage point at most, and the splitting of the even <span class="math notranslate nohighlight">\(n\)</span> by 0.1 Hz at most: the area of the stringer does not explain the differences with Egle and Sewall. The <span class="math notranslate nohighlight">\(\bar{z}_s\)</span> of Table 1 is probably measured from the inner surface of the skin (see the stringer section above); recomputed with <span class="math notranslate nohighlight">\(|\bar{z}_s| + h/2\)</span>, the analysis of Egle and Sewall changes by 0.2
 percentage points or less in the mean. The corner radii of the formed section and the way the stringers are fastened are not given in the two papers.</p></li>
 <li><p><strong>The other implementation.</strong> The bfsccylinder implementation of the few-stringer shells is compared in the last section; the 60-stringer shell of Egle and Sewall (Table 2) is the ES shell of the notebook <a class="reference internal" href="sewall1968_blade_cylinder_vibration.html"><span class="doc">sewall1968_blade_cylinder_vibration</span></a>.</p></li>
 </ul>
@@ -5120,7 +5077,7 @@ percentage points or less in the mean. The corner radii of the formed section an
 <tbody>
 <tr class="row-even"><td><p>Table 3 a, symmetric</p></td>
 <td><p>−1.5 % (−5.9, +0.6)</p></td>
-<td><p>−1.7 % (−5.9, +0.6)</p></td>
+<td><p>−1.7 % (−5.9, +0.7)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Table 3 b, antisymmetric</p></td>
 <td><p>−2.0 % (−5.9, −0.3)</p></td>
@@ -5132,11 +5089,11 @@ percentage points or less in the mean. The corner radii of the formed section an
 </tr>
 <tr class="row-odd"><td><p>Table 3 a/b/c, no in-surface inertia of the skin</p></td>
 <td><p>−0.1 / −0.6 / −0.5 %</p></td>
-<td><p>−0.4 / −0.8 / −0.7 %</p></td>
+<td><p>−0.3 / −0.8 / −0.7 %</p></td>
 </tr>
 <tr class="row-even"><td><p>Fig. 12, “Present paper” curve</p></td>
 <td><p>−1.0 % (−5.1, +5.1)</p></td>
-<td><p>−1.2 % (−10.2, +6.0)</p></td>
+<td><p>−1.1 % (−10.1, +6.0)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Fig. 12, “Ref. 13 and app. B” curve</p></td>
 <td><p>−6.2 % (−14.3, +2.4)</p></td>
@@ -5145,9 +5102,9 @@ percentage points or less in the mean. The corner radii of the formed section an
 </tbody>
 </table>
 </div>
-<p>The two implementations agree within 0.3 percentage points on average, and both find the outlier at <span class="math notranslate nohighlight">\((m, n) = (2, 12)\)</span> of Fig. 4 (+9.0 % and +8.9 %), where the <span class="math notranslate nohighlight">\(m = 1\)</span> and <span class="math notranslate nohighlight">\(m = 2\)</span> curves cross. The section of the bfsccylinder model has 4.4 % more area than Table 1 (its webs overlap the skin and the base), against +1.6 % here; scaled to the area of Table 1 (wall thickness 0.01342 in there, 0.01378 in here) the frequencies change by −0.2 to +0.6 % there and −0.1 to +0.2 % here.
-The splitting of the symmetric and antisymmetric frequencies at even <span class="math notranslate nohighlight">\(n\)</span> is the same in both, and smaller than in Table 3 where Table 3 splits most: without the in-surface inertia of the skin, at <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>, 1083.5 / 1114.0 Hz in bfsccylinder and 1083.4 / 1115.2 Hz here, against 1089 / 1144 Hz. Both notebooks recompute the analysis of Egle and Sewall with the same function and find that Table 3 is reproduced only with the in-surface inertia of the stringers neglected too
-(see the discussion above).</p>
+<p>The two implementations agree within 0.2 percentage points on average, and both find the outlier at <span class="math notranslate nohighlight">\((m, n) = (2, 12)\)</span> of Fig. 4 (+9.0 % and +8.9 %), where the <span class="math notranslate nohighlight">\(m = 1\)</span> and <span class="math notranslate nohighlight">\(m = 2\)</span> curves cross. The section of the bfsccylinder model has 4.4 % more area than Table 1 (its webs overlap the skin and the base), against +0.4 % here, where the webs start at the inner face of the base; scaled to the area of Table 1 (wall thickness 0.01342 in there, 0.01394 in here) the frequencies
+change by −0.2 to +0.6 % there and by +0.1 % at most here. The splitting of the symmetric and antisymmetric frequencies at even <span class="math notranslate nohighlight">\(n\)</span> is the same in both, and smaller than in Table 3 where Table 3 splits most: without the in-surface inertia of the skin, at <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 4\)</span>, 1083.5 / 1114.0 Hz in bfsccylinder and 1083.9 / 1116.6 Hz here, against 1089 / 1144 Hz. Both notebooks recompute the analysis of Egle and Sewall with the same function and find that Table 3 is reproduced only
+with the in-surface inertia of the stringers neglected too (see the discussion above).</p>
 </section>
 </section>
 

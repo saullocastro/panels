@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Model database (panels.modelDB) &#8212; panels 0.18.4 documentation</title>
+    <title>Model database (panels.modelDB) &#8212; panels 0.18.5 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=465f61ae"></script>
+    <script src="_static/documentation_options.js?v=e227e5b7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -52,7 +52,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.4" />
+  <meta name="docsearch:version" content="0.18.5" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -120,7 +120,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.4 documentation</p>
+    <p class="title logo__title">panels 0.18.5 documentation</p>
   
 </a></div>
     
@@ -1917,7 +1917,10 @@ Donnell or the Sanders kinematics, see <a class="reference internal" href="stiff
 <code class="xref py py-mod docutils literal notranslate"><span class="pre">panels.stiffener.models</span></code>. On a curved bay the two differ in the
 rotation of the normal of the skin about <span class="math notranslate nohighlight">\(x\)</span> that the flange follows,
 <span class="math notranslate nohighlight">\(w_{,y} - v/r\)</span> with Sanders’ kinematics and <span class="math notranslate nohighlight">\(w_{,y}\)</span> with Donnell’s; the
-base of the stiffener has the kinematics of its skin.</p>
+base of the stiffener has the kinematics of its skin. The kernels of
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">panels.stiffener.models.bladestiff2d_clt_face</span></code> connect the flange to
+the face of the base, or of the skin, for both models, see
+<a class="reference internal" href="stiffened_panels.html#bladestiff2d-face"><span class="std std-ref">Flange at the face of the base</span></a>.</p>
 </section>
 
 
