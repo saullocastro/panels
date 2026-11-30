@@ -1,6 +1,99 @@
 # Changelog
 
-## 0.18.4 (2026-11-28)
+## 0.18.5 (2026-11-30)
+
+### Added: `BladeStiff2D` flange at the face of the base
+
+- `BladeStiff2D(..., face=None, kinematics=None)`, also
+  `StiffPanelBay.add_bladestiff2d(..., face=None, kinematics=None)`: with
+  `face='lower'` the edge of the flange is tied to the face of the base, or
+  of the skin without base, on the side of the flange, `z_f = -(h/2 + h_b)`
+  or `-h/2`, and `bf` is the height of the flange from that face; the
+  default, `face=None`, ties it to the middle surface of the skin, the
+  matrices being unchanged bit for bit. The name and the values follow the
+  key `'face'` of the connection `'BFycte'` of `MultiDomain`
+  (`'upper'` is refused: the flange lies on the side of negative `z`), and
+  `kinematics` its key `'kinematics'`: the face follows the Sanders-Koiter
+  kinematics on a curved bay with both stiffener models by default, and
+  `kinematics='model'` drops the terms `z_f v/r` and `v/r` with
+  `'bladestiff2d_clt_donnell'`, with a `UserWarning` (residual of the rigid
+  rotation about the axis). Saved and loaded by `StiffPanelBay.save` and
+  `load` (keys `'face'` and `'kinematics'`).
+- New kernels `panels.stiffener.models.bladestiff2d_clt_face`
+  (`fkCss_face`, `fkCsf_face`, for both models), written by the sympy
+  script `theory/multidomain_panels/bladestiff2d_clt_face/bladestiff2d_clt_face.py`,
+  which checks that `z_f = 0` gives the kernels at the middle surface and
+  that the six rigid motions leave no residual at the face.
+- Test `tests/tests_stiffpanelbay/test_bladestiff2d_face.py`: rigid motions
+  of free flat and curved bays, with and without base, free of energy at
+  the face; the energy of the Donnell kinematics of the model; the bay
+  without base against `MultiDomain` with `'BFycte'` at the lower face (the
+  same stiffness and mass matrices to round-off with the penalty method,
+  the five lowest frequencies within 0.1 % with the null-space method); the
+  default; save and load; invalid options. Section "Flange at the face of
+  the base" of the page `stiffened_panels`.
+- `tests/tests_stiffpanelbay/test_bladestiff2d_vibration.py` and the
+  `BladeStiff2D` sector of the notebook `sewall1968_blade_cylinder_vibration`
+  use `face='lower'` with the stringer height of Sewall and Naumann from the
+  inner face of the skin, 0.2754 in, as the `MultiDomain` blades.
+
+### Changed: blades on a foot, a base or a skin tied to its face in the notebooks and tests
+
+- `notebooks/few_stringer_cylinder_utils.py` (notebook
+  `egle1968_few_stringer_cylinder_vibration`): the webs of the hat
+  stringers are tied to the inner face of the base, or of the strip
+  laminate with `base='laminate'` (`'BFycte'` with `face='lower'`), the web
+  width measured from that face (0.387 in); `section_properties(sec, h)`
+  without overlap of webs and base, the same for both models of the base.
+- `notebooks/posicoss_utils.py` (notebooks `abramovich2009_blade_panels`,
+  `lanzi2003_torsion_cylinder`): option `blade_root='face'` (default) of
+  `blade_panel` and `l_cylinder`, the blade on the inner face of the foot,
+  or of the skin without feet, its width from that face; `'reference'`
+  keeps the blade on the reference surface of the foot for the variant of
+  the bfsccylinder implementation. Abramovich group A/B/C 96.8/90.3/146.2
+  -> 95.8/89.3/144.5 kN; Lanzi 240.8 -> 238.2 kN, 17.65 -> 17.66 kNm.
+- `tests/multidomain/test_stamatelos_labeas_2023_multidomain.py` and its
+  notebook: the blade domains stand on the lower face of the skin with the
+  blade height (`'BFycte'`/`'BFxcte'` with `face='lower'`).
+- `notebooks/moore1944_utils.py` (notebook `moore1944_stiffened_cylinders`,
+  results `notebooks/results/moore1944_stage2.json`) and the builder of
+  `tests/multidomain/test_moore1944_torsion.py`: the webs of the channel
+  stringers are tied to the outer face of the strip laminate, skin and
+  base (`'BFycte'` with `face='upper'`), the web height 0.592 in from that
+  face to the middle plane of the lip and the lip width 0.299 in, for the
+  measured area; converged first-buckling stresses of specimens 19, 14, 20,
+  15 and 21: 2580, 3050, 3943, 4061 and 4361 psi.
+- New test `test_specimen19_rings_stringers` (rings and 8 channel
+  stringers of Moore and Wescoat, specimen 19) on a coarse mesh, within 5 %
+  of the converged value of the same model (marked `slow`, about 140 s).
+
+### Removed: reading of the files of earlier versions
+
+- `panels.json_io` no longer accepts the key `'ABD'` of a `Shell` nor the
+  key `'T_tol'` of a `MultiDomain` (the tolerance of the null-space basis
+  is `'Z_tol'`); the tests of these keys, of the sentinel `-1` of the
+  integration limits and of the former penalty of `'SB'` are removed. The
+  error messages of `load` and of `get_reduced_functions` name no version.
+
+### Changed: warnings of `'CZM'`
+
+- The warnings of `BilinearLaw` and `CohesiveInterface` state the
+  condition, e.g. `GIc/GoI = GIIc/GoII` and `tauII =
+  tauI*sqrt((KII/KI)*(GIIc/GIc))`, instead of citing the notes and an
+  equation of the paper.
+
+### Tests and documentation
+
+- `tests/tests_shell/kernel_references.npz` regenerated with the present
+  kernels; `test_kernel_references.py` compares with it to `1e-13`.
+- `Examples` of `create_coupon` and `solve_coupon`.
+- `panels.bardell`, page `bardell`, `tests/test_bardell_accuracy.py`: the
+  machine epsilon written `epsilon = 2**-52`; the errors of the sum of
+  monomials and of Horner's rule as evaluated (relative `1.6e-5` for the
+  first derivative of `P_29`); page `tabulation` without timings; page
+  `fsdt_tsdt_tl`: why the third-order term of `cylshell_tsdt_tl` keeps the
+  normal not normalized; Notes of `skin_base`, notebook
+  `mmb_ratcliffe2014_im78552` and test docstrings without former versions.
 
 ### Fixed: upload of a release to PyPI
 
