@@ -2611,7 +2611,7 @@ class Shell(object):
         of [2]_ is reversed, a mistake of the paper: added with a positive
         sign to the stiffness it stiffens the shell, whereas Krumhaar's
         correction softens it, as derived independently from the potential
-        flow over a cylinder in pyfe3d; panels keeps the softening term.
+        flow over a cylinder in structfea; panels keeps the softening term.
 
         The term `\gamma w` is Krumhaar's correction of the piston theory for
         the external flow over a cylinder [1]_, with `w` positive outwards:
