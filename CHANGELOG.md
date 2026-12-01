@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.18.5 (2026-11-30)
+## 0.18.6 (2026-12-01)
 
 ### Added: `BladeStiff2D` flange at the face of the base
 
@@ -214,6 +214,8 @@ On by default; **results change at round-off level** with respect to 0.17.0.
 
 ### Documentation
 
+- The mentions of pyfe3d are renamed to structfea, the new name of its
+  package and repository.
 - Docstrings completed (summary, `Parameters` with type, dimension, shape
   and default, `Returns`, `Raises`, `Attributes`) in
   `panels.multidomain.connections.czm` (`BilinearLaw`, `CohesiveInterface`
@@ -1933,7 +1935,7 @@ On by default; **results change at round-off level** with respect to 0.17.0.
   Eqs. (32)-(35), whose Table 3 lists the ring values 3, 4 and 4.5 `EI/R^3`;
   the TSDT of the Sanders cylinders as in Reddy and Liu (1985), Eqs. (5),
   (7) and (11).
-- Notation of `structsolve` and `pyfe3d`: the linear constitutive stiffness
+- Notation of `structsolve` and `structfea`: the linear constitutive stiffness
   matrix `K_C0` (was `K_0`), the non-linear one `K_CNL = K_0L + K_L0 +
   K_LL`, with the terms of `B_NL` only, and the diagonal scaling vector `d`
   of Crisfield's criterion (was `D`).
@@ -2670,7 +2672,7 @@ geometry, `r` resets, `n` and `p` select the next and previous outputs and
   and flags that tie a wheel to the CPU that built it, such as
   `-march=native`, are deliberately not used.
 
-The same changes made `pyfe3d` and `composites` up to 2.8 times and 24%
+The same changes made `structfea` and `composites` up to 2.8 times and 24%
 faster, but not `panels`. Its memoryviews are local variables, which Cython
 already knows to be assigned, so the generated code had almost no checks for
 `initializedcheck=False` to remove (2 per model), and each matrix is built by
