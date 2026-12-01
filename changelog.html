@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; panels 0.18.5 documentation</title>
+    <title>Changelog &#8212; panels 0.18.6 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=e227e5b7"></script>
+    <script src="_static/documentation_options.js?v=d5df6fdd"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -50,7 +50,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.5" />
+  <meta name="docsearch:version" content="0.18.6" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   
   
   
-    <p class="title logo__title">panels 0.18.5 documentation</p>
+    <p class="title logo__title">panels 0.18.6 documentation</p>
   
 </a></div>
     
@@ -1710,7 +1710,7 @@
 <a class="reference external" href="https://github.com/saullocastro/panels/blob/main/CHANGELOG.md">repository</a>:</p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># Changelog</span>
 
-<span class="gu">## 0.18.5 (2026-11-30)</span>
+<span class="gu">## 0.18.6 (2026-12-01)</span>
 
 <span class="gu">### Added: `BladeStiff2D` flange at the face of the base</span>
 
@@ -1924,6 +1924,8 @@ On by default; <span class="gs">**results change at round-off level**</span> wit
 
 <span class="gu">### Documentation</span>
 
+<span class="k">-</span><span class="w"> </span>The mentions of pyfe3d are renamed to structfea, the new name of its
+  package and repository.
 <span class="k">-</span><span class="w"> </span>Docstrings completed (summary, <span class="sb">`Parameters`</span> with type, dimension, shape
   and default, <span class="sb">`Returns`</span>, <span class="sb">`Raises`</span>, <span class="sb">`Attributes`</span>) in
   <span class="sb">`panels.multidomain.connections.czm`</span> (<span class="sb">`BilinearLaw`</span>, <span class="sb">`CohesiveInterface`</span>
@@ -3643,7 +3645,7 @@ On by default; <span class="gs">**results change at round-off level**</span> wit
   Eqs. (32)-(35), whose Table 3 lists the ring values 3, 4 and 4.5 <span class="sb">`EI/R^3`</span>;
   the TSDT of the Sanders cylinders as in Reddy and Liu (1985), Eqs. (5),
   (7) and (11).
-<span class="k">-</span><span class="w"> </span>Notation of <span class="sb">`structsolve`</span> and <span class="sb">`pyfe3d`</span>: the linear constitutive stiffness
+<span class="k">-</span><span class="w"> </span>Notation of <span class="sb">`structsolve`</span> and <span class="sb">`structfea`</span>: the linear constitutive stiffness
   matrix <span class="sb">`K_C0`</span> (was <span class="sb">`K_0`</span>), the non-linear one `K_CNL = K<span class="ge">_0L + K_</span>L0 +
   K<span class="ge">_LL`, with the terms of `B_</span>NL` only, and the diagonal scaling vector <span class="sb">`d`</span>
   of Crisfield's criterion (was <span class="sb">`D`</span>).
@@ -4380,7 +4382,7 @@ geometry, <span class="sb">`r`</span> resets, <span class="sb">`n`</span> and <s
   and flags that tie a wheel to the CPU that built it, such as
   <span class="sb">`-march=native`</span>, are deliberately not used.
 
-The same changes made <span class="sb">`pyfe3d`</span> and <span class="sb">`composites`</span> up to 2.8 times and 24%
+The same changes made <span class="sb">`structfea`</span> and <span class="sb">`composites`</span> up to 2.8 times and 24%
 faster, but not <span class="sb">`panels`</span>. Its memoryviews are local variables, which Cython
 already knows to be assigned, so the generated code had almost no checks for
 <span class="sb">`initializedcheck=False`</span> to remove (2 per model), and each matrix is built by
